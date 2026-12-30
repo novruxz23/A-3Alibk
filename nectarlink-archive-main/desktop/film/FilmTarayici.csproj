@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- exe adı, ikonu ve bilgileri -->
+    <AssemblyName>FilmGecesi</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Film Gecesi</Product>
+    <AssemblyTitle>Film Gecesi</AssemblyTitle>
+    <Version>1.0.0</Version>
+
+    <!-- tek dosya, kurulum gerektirmez: .NET içinde gömülü, sıkıştırılmış -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ui\index.html" LogicalName="ui.index.html" />
+    <EmbeddedResource Include="ui\cam.html" LogicalName="ui.cam.html" />
+    <EmbeddedResource Include="data\blocklist.txt" LogicalName="blocklist.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2592.51" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Gecesi</title>
+<style>
+:root{
+  --ink:#6b1048;
+  --ink-soft:#a0457a;
+  --pink-1:#ff9cc8;
+  --pink-2:#ff5fa2;
+  --pink-3:#ff3d8b;
+  --pink-deep:#c2185b;
+  --rasp-1:#f0508f;
+  --rasp-2:#c4166a;
+  --rasp-deep:#8e0f4d;
+  --glass:rgba(255,255,255,.74);
+  --glass-edge:rgba(255,255,255,.85);
+  --font:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--font);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:
+    radial-gradient(900px 600px at 12% 8%, #fff0f7 0%, transparent 60%),
+    radial-gradient(800px 600px at 92% 90%, #ff8fc0 0%, transparent 62%),
+    linear-gradient(135deg,#ffd6e8 0%,#ffb3d4 45%,#ff86bb 100%);
+}
+input{user-select:text;-webkit-user-select:text}
+
+/* ---------- arka plan kalpleri ---------- */
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bg svg{position:absolute;bottom:-60px;will-change:transform,opacity;
+  animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0) rotate(var(--r0)) scale(var(--s));opacity:0}
+  10%{opacity:var(--o)}
+  50%{transform:translate3d(var(--dx),-55vh,0) rotate(0deg) scale(var(--s))}
+  90%{opacity:var(--o)}
+  100%{transform:translate3d(calc(var(--dx)*-1),-120vh,0) rotate(var(--r1)) scale(var(--s));opacity:0}
+}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
+.glow.a{left:-160px;top:-160px;background:#fff}
+.glow.b{right:-180px;bottom:-200px;background:#ff5fa2;opacity:.4}
+
+/* ---------- ekranlar ---------- */
+.stage{position:relative;height:100%;display:flex;padding:52px 24px 24px;overflow-y:auto;overflow-x:hidden}
+.stage::-webkit-scrollbar{width:0}
+.card{
+  width:min(680px,100%);margin:auto;padding:34px 38px 30px;border-radius:34px;position:relative;
+  background:var(--glass);border:1.5px solid var(--glass-edge);
+  box-shadow:0 30px 70px -20px rgba(194,24,91,.45),0 2px 0 rgba(255,255,255,.9) inset;
+  animation:pop .55s cubic-bezier(.2,1.3,.4,1) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.screen{display:none}
+body[data-screen=mode] #s-mode,
+body[data-screen=host] #s-host,
+body[data-screen=join] #s-join{display:block;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
+.logo .heart{width:78px;height:70px;animation:beat 1.5s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(.98)}}
+h1{margin:10px 0 2px;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(180deg,#e0307f,#a3125f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;font-size:16px;color:var(--ink-soft);font-weight:600}
+
+h2{margin:0 0 4px;font-size:24px;font-weight:800}
+.lead{margin:0 0 18px;color:var(--ink-soft);font-weight:600;font-size:15px}
+
+/* ---------- 3D butonlar ---------- */
+.btn{
+  position:relative;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;letter-spacing:.2px;
+  border-radius:18px;padding:15px 26px;font-size:17px;
+  background:linear-gradient(180deg,#ff86bb 0%,var(--pink-3) 100%);
+  box-shadow:0 7px 0 var(--pink-deep),0 14px 22px rgba(194,24,91,.35),inset 0 2px 0 rgba(255,255,255,.5);
+  text-shadow:0 1px 2px rgba(120,0,60,.35);
+  transition:transform .09s ease,box-shadow .09s ease,filter .15s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 0 var(--pink-deep),0 18px 26px rgba(194,24,91,.38),inset 0 2px 0 rgba(255,255,255,.55);filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:translateY(6px);box-shadow:0 1px 0 var(--pink-deep),0 4px 8px rgba(194,24,91,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.55) brightness(1.12);opacity:.6;transform:none;box-shadow:0 4px 0 #b0708f,0 6px 10px rgba(120,40,80,.2),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn.block{width:100%}
+.btn.soft{
+  color:var(--pink-deep);text-shadow:none;background:linear-gradient(180deg,#fff,#ffe3f0);
+  box-shadow:0 5px 0 #f2a9c9,0 10px 16px rgba(194,24,91,.22),inset 0 2px 0 #fff;
+}
+.btn.soft:hover:not(:disabled){box-shadow:0 7px 0 #f2a9c9,0 14px 20px rgba(194,24,91,.25),inset 0 2px 0 #fff}
+.btn.soft:active:not(:disabled){box-shadow:0 1px 0 #f2a9c9,0 3px 6px rgba(194,24,91,.2),inset 0 2px 0 #fff}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:13px;box-shadow:0 4px 0 var(--pink-deep),0 7px 12px rgba(194,24,91,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.btn.sm:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 0 var(--pink-deep),0 9px 14px rgba(194,24,91,.32),inset 0 2px 0 rgba(255,255,255,.55)}
+.btn.sm:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--pink-deep),0 2px 5px rgba(194,24,91,.3),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn.sm.soft{box-shadow:0 4px 0 #f2a9c9,0 7px 12px rgba(194,24,91,.2),inset 0 2px 0 #fff}
+.btn.sm.soft:active:not(:disabled){box-shadow:0 1px 0 #f2a9c9,inset 0 2px 0 #fff}
+.btn.icon{padding:12px 14px;font-size:18px}
+
+/* iki büyük seçim butonu: gerçek 3B, fareyle eğilir, basınca çöker */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:26px;perspective:900px;margin:6px 4px 10px}
+.choice{
+  --rx:0deg;--ry:0deg;--press:0px;
+  position:relative;height:218px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#fff;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .18s ease-out;
+}
+.choice.live{transition:transform .06s linear}
+.choice .back,.choice .face{position:absolute;inset:0;border-radius:28px}
+.choice .back{background:var(--back);transform:translateZ(-22px);box-shadow:0 34px 40px -8px rgba(142,15,77,.5)}
+.choice .side{position:absolute;inset:0;border-radius:28px;background:var(--back);transform:translateZ(-11px);filter:brightness(1.08)}
+.choice .face{
+  background:var(--face);transform:translateZ(calc(0px - var(--press)));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -8px 18px rgba(142,15,77,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:transform .1s;
+}
+.choice .face::after{ /* parlama */
+  content:"";position:absolute;left:10%;right:10%;top:7px;height:38%;border-radius:22px 22px 60% 60%/22px 22px 40% 40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.choice:active .face{--press:16px}
+.choice.p1{--face:linear-gradient(160deg,#ff9fcb 0%,#ff4d94 100%);--back:#b3135c}
+.choice.p2{--face:linear-gradient(160deg,#ee6aa7 0%,#b5155f 100%);--back:#6f0b3b}
+.choice .num{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--pink-deep);
+  background:linear-gradient(180deg,#fff,#ffe1ee);box-shadow:0 5px 0 rgba(142,15,77,.35),0 10px 14px rgba(0,0,0,.15);transform:translateZ(26px);
+}
+.choice .t{font-size:24px;font-weight:800;text-shadow:0 2px 3px rgba(100,0,50,.35);transform:translateZ(20px)}
+.choice .d{font-size:14.5px;font-weight:600;opacity:.95;text-shadow:0 1px 2px rgba(100,0,50,.35);transform:translateZ(14px)}
+.choice:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:30px}
+
+/* ---------- form elemanları ---------- */
+.label{display:block;margin:0 0 8px 6px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft)}
+.field{
+  width:100%;border:2px solid rgba(255,255,255,.9);outline:0;border-radius:18px;padding:15px 18px;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  background:rgba(255,255,255,.82);box-shadow:inset 0 3px 6px rgba(194,24,91,.12),0 1px 0 #fff;transition:border-color .15s,box-shadow .15s;
+}
+.field::placeholder{color:#c78aa9;font-weight:600}
+.field:focus{border-color:var(--pink-2);box-shadow:inset 0 3px 6px rgba(194,24,91,.1),0 0 0 5px rgba(255,95,162,.25)}
+.field:disabled{opacity:.65}
+.code{font-size:34px;letter-spacing:9px;text-align:center;text-transform:uppercase;font-weight:900;padding:16px 12px 16px 21px}
+.row{display:flex;gap:12px;align-items:center}
+.row>.grow{flex:1;min-width:0}
+.gap{height:18px}.gap.s{height:10px}
+.divider{height:2px;margin:22px 0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(194,24,91,.22),transparent)}
+
+.pill{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;font-weight:800;font-size:15px;
+  background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 4px 12px rgba(194,24,91,.12);min-height:46px;
+}
+.dot{width:12px;height:12px;border-radius:50%;background:#c9a0b6;flex:none}
+.pill[data-kind=wait] .dot,.pill[data-kind=busy] .dot{background:#ffb020;animation:pulse 1.1s infinite}
+.pill[data-kind=ok]{color:#0d7a4a}.pill[data-kind=ok] .dot{background:#22c97a;box-shadow:0 0 0 4px rgba(34,201,122,.25)}
+.pill[data-kind=err]{color:#b3123f}.pill[data-kind=err] .dot{background:#ff3b6b}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,176,32,.6)}100%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+.hint{margin:12px 6px 0;text-align:center;font-weight:700;color:var(--ink-soft);font-size:15px}
+.hint:empty{display:none}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.kbd{display:inline-block;padding:1px 7px;border-radius:7px;background:#fff;border:1px solid #f2a9c9;box-shadow:0 2px 0 #f2a9c9;font-size:12px;font-weight:800;color:var(--pink-deep)}
+.tip{margin-top:20px;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft)}
+
+.drag{position:fixed;left:0;right:0;top:0;height:44px;z-index:5}
+.win{position:fixed;top:10px;right:14px;z-index:6;display:flex;gap:8px}
+.wb{width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;font:inherit;font-size:14px;font-weight:900;line-height:1;
+  color:var(--pink-deep);background:linear-gradient(180deg,#fff,#ffe3f0);
+  box-shadow:0 3px 0 #f2a9c9,0 5px 8px rgba(194,24,91,.2),inset 0 2px 0 #fff;transition:transform .08s,box-shadow .08s}
+.wb:hover{transform:translateY(-1px)}
+.wb:active{transform:translateY(2px);box-shadow:0 1px 0 #f2a9c9,inset 0 2px 0 #fff}
+.wb.x{color:#fff;background:linear-gradient(180deg,#ff7aa8,#e0245e);box-shadow:0 3px 0 #a3123f,0 5px 8px rgba(163,18,63,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.wb.x:active{box-shadow:0 1px 0 #a3123f}
+body.bar .drag,body.bar .win{display:none}
+#bar .win2{display:flex;gap:8px;margin-left:4px}
+
+/* ---------- film sırasında üst şerit (film üstünde yüzer; film oynarken kendiliğinden saklanır) ---------- */
+#bar{display:none}
+body.bar{background:linear-gradient(180deg,#ff94c2 0%,#ff5fa6 52%,#ee3a89 100%)}
+body.bar .stage,body.bar .bg,body.bar .glow{display:none}
+body.bar #bar{display:flex;align-items:center;gap:12px;position:relative;height:100%;box-sizing:border-box;padding:0 10px 0 12px;
+  background:linear-gradient(180deg,#ffd9ea,#ffabcf);
+  color:#8e0f4d;border-bottom:3px solid #ff7db5;user-select:none;z-index:20}
+#bar svg.i{width:25px;height:25px;flex:none;fill:none;stroke:#8e0f4d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cw{fill:#fff}.cp{fill:#ff77b0}.cy{fill:#ffe27a}.cd{fill:#8e0f4d;stroke:none}
+#bar .brand,#bar .room{display:none}
+#bar .chip{flex:1;min-width:0;display:flex;align-items:center;font-size:13.5px;font-weight:800;color:#8e0f4d}
+#bar .chip .led{width:10px;height:10px;border-radius:50%;flex:none;background:#c98aa8;border:2px solid #fff;margin-right:8px}
+#bar .chip[data-mine=true] .led{background:#2fd391}
+#bar .chip[data-off=true] .led{background:#ffb020}
+#bar .chip #barTxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.75)}
+#bar .chip #barTxt:empty{display:none}
+#bar .grp{display:flex;align-items:center;gap:7px;flex:none}
+#bar .slot{flex:none}
+#bar:not(.more) .slot:not(:last-child):not(:has(#heartBtn)){display:none!important}
+#bar:not(.more):has(#ready.ping) #more{outline:3px solid #ff3d8b;outline-offset:1px}
+#bar .pb{height:38px;min-width:38px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;
+  background:#fff;box-shadow:0 3px 0 #e8649c;color:#8e0f4d;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
+#bar .pb:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 #e8649c;background:#fff4f9}
+#bar .pb:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #e8649c}
+#bar .pb:focus-visible{outline:2px solid #8e0f4d;outline-offset:2px}
+#bar .pb:disabled{opacity:.5;cursor:default}
+#bar .btxt{display:none}
+#bar #ready .btxt,#bar #startstop .btxt{display:inline}
+#bar #ready,#bar #startstop{padding:0 14px 0 10px}
+#bar #ready.on{background:#a8f0cf;box-shadow:0 3px 0 #4bbd8c}
+#bar #ready.ping{outline:3px solid #ff3d8b;outline-offset:1px}
+#bar #startstop,#bar #startstop:hover:not(:disabled){background:linear-gradient(180deg,#ff6faa,#f02f7f);color:#fff;box-shadow:0 3px 0 #b01560;text-shadow:0 1px 1px #8e0f4d}
+#bar .win2{display:flex;gap:6px;padding-left:4px}
+#bar .wb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 0 #e8649c;color:#8e0f4d;font-size:12px}
+#bar .wb:hover{background:#fff4f9}
+#bar .wb.x{background:#f02f7f;color:#fff;box-shadow:0 2px 0 #b01560}
+@media (max-width:900px){#bar #ready .btxt{display:none}#bar #ready{padding:0 6px}}
+
+/* ---------- 2. PC bekleme ekranı ---------- */
+body[data-screen=wait] #s-wait{display:block;text-align:center;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+body[data-screen=wait] .logo{display:none}
+#s-wait h2{margin:14px 0 6px;font-size:28px}
+.pop{width:170px;height:170px;overflow:visible;stroke:#8e0f4d;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pop .body{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.dots{display:flex;justify-content:center;gap:10px;margin:4px 0 22px}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--pink-3);animation:hop 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-10px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop .body,.dots i{animation:none}}
+
+/* mod seçimi dışındaki ekranlarda başlık küçülür */
+body[data-screen=search] #s-search{display:block;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.center{text-align:center}
+#s-search h2{margin-top:18px;font-size:30px}
+.searchbox{display:flex;align-items:center;gap:10px;margin:6px 0 6px;padding:9px 10px 9px 20px;border-radius:26px;
+  background:rgba(255,255,255,.9);border:2px solid #fff;box-shadow:inset 0 3px 6px rgba(194,24,91,.12),0 12px 28px -10px rgba(194,24,91,.4);transition:box-shadow .15s,border-color .15s}
+.searchbox:focus-within{border-color:var(--pink-2);box-shadow:0 0 0 5px rgba(255,95,162,.25),0 12px 28px -10px rgba(194,24,91,.4)}
+.searchbox .mag{font-size:22px;opacity:.7}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:19px;font-weight:700;color:var(--ink);padding:12px 4px}
+.searchbox input::placeholder{color:#c78aa9;font-weight:600}
+.searchbox .go{padding:13px 24px;font-size:17px;border-radius:18px}
+body[data-screen=search] .logo,body[data-screen=host] .logo,body[data-screen=join] .logo{flex-direction:row;justify-content:center;gap:14px;margin-bottom:6px}
+body[data-screen=search] .logo .heart{width:46px;height:42px}
+body[data-screen=search] h1{font-size:32px;margin:0}
+body[data-screen=search] .sub{display:none}
+body[data-screen=search] .card{width:min(760px,100%)}
+body[data-screen=host] .logo,body[data-screen=join] .logo{flex-direction:row;justify-content:center;gap:14px;margin-bottom:14px}
+body[data-screen=host] .logo .heart,body[data-screen=join] .logo .heart{width:46px;height:42px}
+body[data-screen=host] h1,body[data-screen=join] h1{font-size:32px;margin:0}
+body[data-screen=host] .sub,body[data-screen=join] .sub{display:none}
+body[data-screen=host] .card{padding:24px 34px 22px}
+body[data-screen=host] .lead{margin-bottom:12px}
+body[data-screen=host] .divider{margin:14px 0}
+body[data-screen=host] .gap{height:14px}
+body[data-screen=host] .code{font-size:30px;padding:12px 12px 12px 21px}
+body[data-screen=host] .foot{margin-top:16px}
+@media (max-width:760px){
+  .choices{grid-template-columns:1fr}.choice{height:150px}
+  .card{padding:24px 20px}h1{font-size:34px}.code{font-size:26px;letter-spacing:6px}
+}
+@media (max-height:640px){
+  .card{padding:20px 26px}.logo{margin-bottom:12px}.logo .heart{width:56px;height:50px}h1{font-size:32px}.choice{height:170px}
+}
+@media (prefers-reduced-motion:reduce){.bg svg,.logo .heart{animation:none}}
+</style>
+</head>
+<body data-screen="mode">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3d6"/><stop offset=".55" stop-color="#ff4d94"/><stop offset="1" stop-color="#d81b78"/>
+    </linearGradient>
+    <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd0e5"/>
+    </linearGradient>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-hrt" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.2C1.6 8 3.6 4.8 7 4.8c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.2 4.2 6.5-1.7 4.6-9.2 9.2-9.2 9.2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.2-1.7h6.6l1.2 1.7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6A9.7 9.7 0 0 1 12 5.5C18.3 5.5 22 12 22 12a17 17 0 0 1-3.2 4M6.6 7.3A17 17 0 0 0 2 12s3.7 6.5 10 6.5a9.7 9.7 0 0 0 4-.9"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="c-check" viewBox="0 0 24 24"><path class="cw" d="M12 20.6C7 17.4 2.6 13.8 2.6 9.3c0-2.8 2.100-4.8 4.700-4.8 2 0 3.600 1.100 4.700 2.900 1.100-1.8 2.700-2.9 4.700-2.900 2.600 0 4.700 2 4.700 4.800 0 4.500-4.4 8.100-9.400 11.3z"/><path d="M8 11.500l2.700 2.700 5.300-5.200"/></symbol>
+    <symbol id="c-hrt" viewBox="0 0 24 24"><path class="cp" d="M12 20.6C7 17.4 2.6 13.8 2.6 9.3c0-2.8 2.100-4.8 4.700-4.8 2 0 3.600 1.100 4.700 2.900 1.100-1.8 2.700-2.9 4.700-2.900 2.600 0 4.700 2 4.700 4.800 0 4.500-4.4 8.100-9.400 11.3z"/><circle class="cd" cx="9" cy="10.5" r="1"/><circle class="cd" cx="15" cy="10.5" r="1"/><path d="M10.600 12.1q1.400 1.300 2.800 0"/></symbol>
+    <symbol id="c-timer" viewBox="0 0 24 24"><circle class="cw" cx="12" cy="13" r="8.500"/><path class="cp" d="M4.500 8C2 6.500 3.500 2.500 6.500 3.200q1.500.6 1.800 1.800zM19.500 8c2.500-1.5 1-5.500-2-4.800q-1.500.6-1.8 1.800z"/><circle class="cd" cx="9" cy="12.5" r="1"/><circle class="cd" cx="15" cy="12.5" r="1"/><path d="M10.600 14.1q1.400 1.300 2.800 0"/></symbol>
+    <symbol id="c-pause" viewBox="0 0 24 24"><rect class="cw" x="5" y="4" width="5.500" height="16" rx="2.750"/><rect class="cw" x="13.500" y="4" width="5.500" height="16" rx="2.750"/></symbol>
+    <symbol id="c-cam" viewBox="0 0 24 24"><path class="cw" d="M3 10a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><circle class="cp" cx="12" cy="13.500" r="3.800"/><circle class="cw" cx="13.300" cy="12.200" r=".6"/><path class="cp" d="M12 6.500L8 3.800v5zM12 6.500l4-2.7v5z"/></symbol>
+    <symbol id="c-swap" viewBox="0 0 24 24"><path d="M4 8.500h13M13.500 4.500l4 4-4 4M20 16.500H9M11.500 13l-3.5 3.500 3.500 3.500"/></symbol>
+    <symbol id="c-eye" viewBox="0 0 24 24"><path class="cw" d="M2.500 12.500Q12 2.500 21.500 12.500 12 22.500 2.500 12.500z"/><circle class="cd" cx="12" cy="12.500" r="3.200"/><circle cx="13.200" cy="11.300" r=".5" style="fill:#fff;stroke:#fff"/></symbol>
+    <symbol id="c-eyeoff" viewBox="0 0 24 24"><path d="M3 10q9 9 18 0M6 14l-1.8 2.500M12 16.800V20M18 14l1.800 2.500"/></symbol>
+    <symbol id="c-sync" viewBox="0 0 24 24"><path d="M19.500 10A8 8 0 0 0 5.500 7.500M5 3.500v4.500h4.500M4.500 14a8 8 0 0 0 14 2.500M19 20.500V16h-4.500"/></symbol>
+    <symbol id="c-film" viewBox="0 0 24 24"><path class="cw" d="M6 10h12l-1.5 10.500h-9z"/><path d="M10 10.500l.5 9.500M14 10.500l-.5 9.500"/><path class="cp" d="M5.500 10a3 3 0 0 1 1.700-5.300 3.200 3.200 0 0 1 5-1.2 3.200 3.200 0 0 1 4.800 1.400A3 3 0 0 1 18.500 10z"/></symbol>
+    <symbol id="c-home" viewBox="0 0 24 24"><path class="cw" d="M5 11v7.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V11l-7-6z"/><path d="M2.800 11.800L12 4l9.200 7.800"/><path class="cp" d="M12 17.500c-4-2.5-3-5.500-1.200-5.5q.8 0 1.200.9.4-.9 1.200-.9c1.800 0 2.8 3-1.2 5.500z"/></symbol>
+    <symbol id="c-star" viewBox="0 0 24 24"><path class="cy" d="M12 3l2.7 5.400 6 .9-4.3 4.200 1 6-5.4-2.800-5.4 2.800 1-6-4.3-4.200 6-.9z"/><circle class="cd" cx="9" cy="11.5" r="1"/><circle class="cd" cx="15" cy="11.5" r="1"/><path d="M10.600 13.1q1.400 1.300 2.800 0"/></symbol>
+    <symbol id="c-expand" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M20 9V6a2 2 0 0 0-2-2h-3M4 15v3a2 2 0 0 0 2 2h3M20 15v3a2 2 0 0 1-2 2h-3"/></symbol>
+    <symbol id="c-more" viewBox="0 0 24 24"><circle class="cp" cx="5" cy="12" r="2.600"/><circle class="cw" cx="12" cy="12" r="2.600"/><circle class="cp" cx="19" cy="12" r="2.600"/></symbol>
+    <symbol id="heart" viewBox="0 0 32 29">
+      <path d="M23.6 0c-3.4 0-6.3 1.9-7.6 4.7C14.7 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.9 16 20.6 6.5-8.7 16-11.2 16-20.6C32 3.8 28.2 0 23.6 0z"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="bg" id="bg"></div>
+<div class="drag" id="drag"></div>
+<div class="win">
+  <button class="wb" data-act="min" type="button" title="Küçült">–</button>
+  <button class="wb" data-act="max" type="button" title="Büyüt">▢</button>
+  <button class="wb x" data-act="close" type="button" title="Kapat">✕</button>
+</div>
+
+<!-- ======== ana ekran ======== -->
+<div class="stage">
+  <main class="card">
+    <div class="logo">
+      <svg class="heart" viewBox="0 0 32 29"><use href="#heart" fill="url(#hg)"/></svg>
+      <h1>Film Gecesi</h1>
+      <p class="sub" id="sub">Hadi birlikte film izleyelimmm 🍿</p>
+    </div>
+
+    <!-- 1) rol seçimi -->
+    <section class="screen" id="s-mode">
+      <div class="choices">
+        <button class="choice p1" id="pc1" type="button">
+          <span class="back"></span><span class="side"></span>
+          <span class="face"><span class="num">1</span><span class="t">1. PC</span><span class="d">Filmi ben seçerim 🎬</span></span>
+        </button>
+        <button class="choice p2" id="pc2" type="button">
+          <span class="back"></span><span class="side"></span>
+          <span class="face"><span class="num">2</span><span class="t">2. PC</span><span class="d">Ben sadece izlerim 🍿</span></span>
+        </button>
+      </div>
+      <p class="tip">İzlerken <span class="kbd">F11</span> ile tam ekran olur ✨</p>
+    </section>
+
+    <!-- 2) 1. PC: oda aç + link -->
+    <section class="screen" id="s-host">
+      <h2>Odamızı açalım mı? 💞</h2>
+      <p class="lead">Bu kodu sevgiline ver, o da "2. PC" diyerek gelsin 🥰</p>
+      <span class="label">Oda kodu</span>
+      <div class="row">
+        <input class="field code grow" id="roomH" maxlength="12" autocomplete="off" spellcheck="false" placeholder="FILM42">
+        <button class="btn soft icon" id="dice" type="button" title="Yeni kod">🎲</button>
+        <button class="btn soft icon" id="copy" type="button" title="Kopyala">📋</button>
+      </div>
+      <div class="gap"></div>
+      <button class="btn block" id="connH" type="button">Odayı Açalım 💞</button>
+      <div class="gap"></div>
+      <div class="pill" id="pillH" data-kind="idle"><span class="dot"></span><span id="stH">Henüz bağlanmadık 🥺</span></div>
+      <p class="hint" id="hintH"></p>
+      <div class="foot"><button class="btn sm soft" id="backH" type="button">← Geri</button><span></span></div>
+    </section>
+
+    <!-- 2b) 1. PC: bağlandıktan sonra ortada arama / link kutusu -->
+    <section class="screen" id="s-search">
+      <div class="pill" id="pillS" data-kind="ok" style="justify-content:center"><span class="dot"></span><span id="stS">Bağlandı 💖</span></div>
+      <h2 class="center">Ne izleyelimmmm? 🍿</h2>
+      <p class="lead center">Linki yapıştır ya da canın ne istiyorsa yaz, ikimize birden açayım 💕</p>
+      <input class="field" id="fn" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Filmin adı 🎬" style="width:100%;box-sizing:border-box;margin-bottom:12px">
+      <div class="searchbox">
+        <span class="mag">🔍</span>
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Linki yapıştır ya da bir şey ara… 🔍">
+        <button class="btn go" id="go" type="button">Hadi ▶</button>
+      </div>
+      <div class="foot"><button class="btn sm soft" id="backS" type="button">← Odadan çık</button><span class="tip" style="margin:0">Enter'a basman da yeter 😉</span></div>
+    </section>
+
+    <!-- 3b) 2. PC: bağlandı, filmi bekliyor -->
+    <section class="screen" id="s-wait">
+      <svg class="pop" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="body">
+          <path fill="#fff" d="M28 52h64l-9 60H37z"/>
+          <path fill="#ff77b0" stroke="none" d="M42 54h11l2 56h-8zM67 54h11l-5 56h-8z"/>
+          <path fill="none" d="M28 52h64l-9 60H37z"/>
+          <path fill="#ffe9a8" d="M26 53a13 13 0 0 1 8-23 15 15 0 0 1 22-10 15 15 0 0 1 24 7 13 13 0 0 1 14 26z"/>
+          <rect x="40" y="67" width="40" height="24" rx="12" fill="#fff" stroke="none"/>
+          <circle cx="50" cy="76" r="2.5" fill="#8e0f4d"/><circle cx="70" cy="76" r="2.5" fill="#8e0f4d"/>
+          <path fill="none" d="M55 81q5 5 10 0"/>
+        </g>
+      </svg>
+      <h2>Odadasın, hoş geldin 💖</h2>
+      <p class="lead" id="waitTxt"></p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="btn sm soft" id="backW" type="button">← Odadan çık</button>
+    </section>
+
+    <!-- 3) 2. PC: katıl -->
+    <section class="screen" id="s-join">
+      <h2>Gel odaya, seni bekliyorum 💘</h2>
+      <p class="lead">Sevgilinin verdiği oda kodunu yaz bakalım 🥰</p>
+      <span class="label">Oda kodu</span>
+      <input class="field code" id="roomJ" maxlength="12" autocomplete="off" spellcheck="false" placeholder="FILM42">
+      <div class="gap"></div>
+      <button class="btn block" id="connJ" type="button">Odaya Gel 💘</button>
+      <div class="gap"></div>
+      <div class="pill" id="pillJ" data-kind="idle"><span class="dot"></span><span id="stJ">Henüz bağlanmadık 🥺</span></div>
+      <p class="hint" id="hintJ"></p>
+      <div class="foot"><button class="btn sm soft" id="backJ" type="button">← Geri</button><span></span></div>
+    </section>
+  </main>
+</div>
+
+<!-- ======== film sırasında üst şerit ======== -->
+<div id="bar">
+  <div class="brand"><svg class="mini" viewBox="0 0 32 29"><use href="#heart" fill="url(#hw)"/></svg><span class="word">Film Gecesi</span></div>
+  <div class="chip" id="chip" data-mine="false"><span class="led"></span><span id="barTxt"></span><span class="room" id="roomTag"></span></div>
+  <div class="grp">
+    <div class="slot" style="display:none"><button class="pb" id="ready" type="button" aria-label="Hazırım"><svg class="i"><use href="#c-check"/></svg><span class="btxt" id="readyt">Hazırım</span></button></div>
+    <div class="slot big" style="display:none"><button class="pb main" id="startstop" type="button" aria-label="3 saniyede başlat"><svg class="i" id="ssIco"><use href="#c-timer"/></svg><span class="btxt" id="sst">3 sn'de Başlat</span></button></div>
+    <div class="slot"><button class="pb" id="heartBtn" type="button" title="Kalp gönder (Ctrl+H)" aria-label="Kalp gönder"><svg class="i"><use href="#c-hrt"/></svg><span class="btxt">Kalp gönder · Ctrl+H</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="cam2" type="button" title="Kamera" aria-label="Kamera"><svg class="i"><use href="#c-cam"/></svg><span class="btxt" id="cam2t">Kamerayı Aç</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="camcorner" type="button" title="Kamera köşesi" aria-label="Kamera köşesi"><svg class="i"><use href="#c-swap"/></svg><span class="btxt">Kamerayı sol/sağ alta taşı</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="camhide" type="button" title="Kamera gizle" aria-label="Kamera gizle"><svg class="i" id="camhideIco"><use href="#c-eyeoff"/></svg><span class="btxt" id="camhidet">Gizle</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="resync" type="button" title="Eşitle" aria-label="Eşitle"><svg class="i"><use href="#c-sync"/></svg><span class="btxt">Videoyu şimdi eşitle</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="home" type="button" title="Başka film" aria-label="Başka film"><svg class="i" id="homeIco"><use href="#c-film"/></svg><span class="btxt" id="homet">Başka Film</span></button></div>
+    <div class="slot sec" style="display:none"><button class="pb" id="rate" type="button" title="Film bitti" aria-label="Film bitti"><svg class="i"><use href="#c-star"/></svg><span class="btxt">Film Bitti · Puanla</span></button></div>
+    <div class="slot sec"><button class="pb" id="fs" type="button" title="Tam ekran" aria-label="Tam ekran"><svg class="i"><use href="#c-expand"/></svg><span class="btxt">Tam ekran · F11</span></button></div>
+    <div class="slot"><button class="pb" id="more" type="button" title="Diğer" aria-label="Diğer" aria-expanded="false"><svg class="i"><use href="#c-more"/></svg></button></div>
+  </div>
+  <div class="win2">
+    <button class="wb" data-act="min" type="button" title="Küçült">–</button>
+    <button class="wb" data-act="max" type="button" title="Büyüt">▢</button>
+    <button class="wb x" data-act="close" type="button" title="Kapat">✕</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var host = window.chrome && window.chrome.webview;
+  function vis(id, on){ var el = $(id); if (el && el.parentNode) el.parentNode.style.display = on ? '' : 'none'; }
+  function send(o){ try{ host && host.postMessage(JSON.stringify(o)); }catch(e){} }
+
+  /* ---------- yüzen kalpler ---------- */
+  (function(){
+    var bg = $('bg'), NS = 'http://www.w3.org/2000/svg', n = 7;
+    for (var i = 0; i < n; i++){
+      var s = document.createElementNS(NS,'svg');
+      var size = 18 + Math.random()*46;
+      s.setAttribute('viewBox','0 0 32 29');
+      s.setAttribute('width', size); s.setAttribute('height', size*0.906);
+      var u = document.createElementNS(NS,'use');
+      u.setAttribute('href','#heart');
+      u.setAttribute('fill', Math.random() < .35 ? 'url(#hw)' : 'url(#hg)');
+      s.appendChild(u);
+      var st = s.style;
+      st.left = (Math.random()*100) + '%';
+      st.setProperty('--s', (0.7 + Math.random()*0.6).toFixed(2));
+      st.setProperty('--o', (0.25 + Math.random()*0.4).toFixed(2));
+      st.setProperty('--dx', ((Math.random()-.5)*160).toFixed(0) + 'px');
+      st.setProperty('--r0', ((Math.random()-.5)*60).toFixed(0) + 'deg');
+      st.setProperty('--r1', ((Math.random()-.5)*60).toFixed(0) + 'deg');
+      st.animationDuration = (11 + Math.random()*14).toFixed(1) + 's';
+      st.animationDelay = (-Math.random()*20).toFixed(1) + 's';
+      bg.appendChild(s);
+    }
+  })();
+
+  /* ---------- 3B seçim butonları: fareyle eğilme ---------- */
+  [].forEach.call(document.querySelectorAll('.choice'), function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      el.classList.add('live');
+      el.style.setProperty('--ry', (px*22).toFixed(1) + 'deg');
+      el.style.setProperty('--rx', (-py*22).toFixed(1) + 'deg');
+    });
+    el.addEventListener('mouseleave', function(){
+      el.classList.remove('live');
+      el.style.setProperty('--ry','0deg'); el.style.setProperty('--rx','0deg');
+    });
+  });
+
+  /* ---------- yardımcılar ---------- */
+  function cleanCode(v){ return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12); }
+  function setPill(pill, label, kind, text){ pill.setAttribute('data-kind', kind || 'idle'); label.textContent = text || ''; }
+  [$('roomH'), $('roomJ')].forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var p = inp.selectionStart, v = cleanCode(inp.value);
+      if (inp.value !== v){ inp.value = v; try{ inp.setSelectionRange(p,p);}catch(e){} }
+    });
+  });
+
+  /* ---------- düğmeler ---------- */
+  $('pc1').addEventListener('click', function(){ send({t:'role', v:1}); });
+  $('pc2').addEventListener('click', function(){ send({t:'role', v:2}); });
+  $('backH').addEventListener('click', function(){ send({t:'back'}); });
+  $('backW').addEventListener('click', function(){ send({t:'back'}); });
+  $('backJ').addEventListener('click', function(){ send({t:'back'}); });
+  $('dice').addEventListener('click', function(){ send({t:'newroom'}); });
+  $('connH').addEventListener('click', function(){ send({t:'connect', room: cleanCode($('roomH').value)}); });
+  $('connJ').addEventListener('click', function(){ send({t:'connect', room: cleanCode($('roomJ').value)}); });
+  function goSearch(){ var v = $('q').value.trim(); if (!v) return; send({t:'open', url:v, name:$('fn').value.trim()}); $('fn').value = ''; }
+  $('go').addEventListener('click', goSearch);
+  $('q').addEventListener('keydown', function(e){ if (e.key==='Enter') goSearch(); });
+  $('fn').addEventListener('keydown', function(e){ if (e.key==='Enter') { if ($('q').value.trim()) goSearch(); else $('q').focus(); } });
+  $('backS').addEventListener('click', function(){ send({t:'back'}); });
+  $('home').addEventListener('click', function(){ send({t:'home'}); });
+  $('resync').addEventListener('click', function(){ send({t:'resync'}); });
+  $('startstop').addEventListener('click', function(){ send({t:'startstop'}); });
+  $('more').addEventListener('click', function(){ this.setAttribute('aria-expanded', $('bar').classList.toggle('more')); });
+  $('fs').addEventListener('click', function(){ send({t:'fs'}); });
+  $('cam2').addEventListener('click', function(){ send({t:'cam'}); });
+  $('ready').addEventListener('click', function(){ send({t:'imready'}); });
+  $('rate').addEventListener('click', function(){ send({t:'rate'}); });
+  $('heartBtn').addEventListener('click', function(){ send({t:'heart'}); });
+  $('camcorner').addEventListener('click', function(){ send({t:'camcorner'}); });
+  $('camhide').addEventListener('click', function(){ send({t:'camhide'}); });
+  /* çerçevesiz pencere: sürükleme + küçült/büyüt/kapat */
+  function onChrome(el){ return !!(el.closest && el.closest('button,input,a')); }
+  $('drag').addEventListener('mousedown', function(e){ if (e.button === 0) send({t:'drag'}); });
+  $('drag').addEventListener('dblclick', function(){ send({t:'max'}); });
+  $('bar').addEventListener('mousedown', function(e){ if (e.button === 0 && !onChrome(e.target)) send({t:'drag'}); });
+  $('bar').addEventListener('dblclick', function(e){ if (!onChrome(e.target)) send({t:'max'}); });
+  [].forEach.call(document.querySelectorAll('.wb'), function(b){
+    b.addEventListener('click', function(){ send({t: b.getAttribute('data-act')}); });
+  });
+  $('roomH').addEventListener('keydown', function(e){ if (e.key==='Enter') $('connH').click(); });
+  $('roomJ').addEventListener('keydown', function(e){ if (e.key==='Enter') $('connJ').click(); });
+  $('copy').addEventListener('click', function(){
+    var inp = $('roomH'), btn = $('copy'), done = false;
+    try{ if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(inp.value); done = true; } }catch(e){}
+    if (!done){ try{ inp.select(); document.execCommand('copy'); inp.setSelectionRange(inp.value.length, inp.value.length); done = true; }catch(e){} }
+    btn.textContent = '✅'; setTimeout(function(){ btn.textContent = '📋'; }, 1200);
+  });
+
+  /* ---------- C# -> arayüz durum aktarımı ---------- */
+  function render(s){
+    var viewing = s.screen === 'view';
+    document.body.classList.toggle('bar', viewing);
+    var scr = s.screen;
+    if (scr === 'host' && s.paired) scr = 'search';          // 1. PC eşleşince ortada arama kutusu çıkar
+    if (scr === 'join' && s.paired) scr = 'wait';            // 2. PC eşleşince bekleme ekranı
+    $('waitTxt').textContent = s.hint || 'Birazdan film başlayacak, bekle bakalımmm 🍿';
+    var prev = document.body.getAttribute('data-screen');
+    document.body.setAttribute('data-screen', scr);
+    if (scr === 'search' && prev !== 'search'){ $('stS').textContent = (s.status || 'Bağlandı 💖') + (s.room ? '  ·  Oda ' + s.room : ''); setTimeout(function(){ $('q').focus(); }, 350); }
+    else if (scr === 'search'){ $('stS').textContent = (s.status || 'Bağlandı 💖') + (s.room ? '  ·  Oda ' + s.room : ''); }
+    $('sub').textContent = s.sub || 'Birlikte izleyelim 🍿';
+
+    if (viewing){
+      $('barTxt').textContent = s.bar || '';
+      var chip = $('chip');
+      chip.setAttribute('data-mine', s.mine ? 'true' : 'false');
+      chip.setAttribute('data-off', s.paired ? 'false' : 'true');
+      var isHost = s.role === 1;
+      vis('home', isHost || !s.paired);   // 2. PC yalnızca bağlantı koptuysa ana ekrana dönebilir
+      $('homet').textContent = isHost ? 'Başka Film' : 'Ana Ekran';
+      $('homeIco').firstElementChild.setAttribute('href', isHost ? '#c-film' : '#c-home');
+      $('roomTag').textContent = s.room ? 'ODA ' + s.room : '';
+      vis('resync', isHost);
+      vis('rate', isHost && s.paired);
+      var rd = $('ready');
+      vis('ready', s.paired && !s.playing);
+      rd.classList.toggle('ping', !!s.peerReady && !s.myReady);
+      rd.classList.toggle('on', !!s.myReady);
+      $('readyt').textContent = s.myReady ? 'Hazırsın · bekleniyor' : (s.peerReady ? 'Hazırım (sevgilin hazır!)' : 'Hazırım');
+      $('heartBtn').disabled = !s.paired;
+      var ss = $('startstop'); vis('startstop', true);
+      $('sst').textContent = s.playing ? 'Dur bi\'' : '3 sn\'de Başlat';
+      $('ssIco').firstElementChild.setAttribute('href', s.playing ? '#c-pause' : '#c-timer');
+      ss.disabled = !s.paired;
+      // kamera: 2. PC açıp kapatır; 1. PC köşeyi seçer / gizler
+      var c2 = $('cam2');
+      vis('cam2', !isHost);
+      c2.disabled = !s.paired;
+      c2.classList.toggle('on', !!s.camOn);
+      $('cam2t').textContent = s.camOn ? 'Kamera Açık · Kapat' : 'Kamerayı Aç';
+      var live = isHost && s.camLive;
+      vis('camcorner', live);
+      $('camcorner').title = s.camCorner === 1 ? 'Kamerayı sağ alta taşı' : 'Kamerayı sol alta taşı';
+      vis('camhide', live);
+      $('camhidet').textContent = s.camHidden ? 'Göster' : 'Gizle';
+      $('camhideIco').firstElementChild.setAttribute('href', s.camHidden ? '#c-eye' : '#c-eyeoff');
+      return;
+    }
+    var busy = !!s.connecting;
+    if (s.screen === 'host'){
+      var rh = $('roomH');
+      if (document.activeElement !== rh || rh.value === '') rh.value = s.room || '';
+      rh.disabled = busy; $('dice').disabled = busy; $('connH').disabled = busy;
+      $('connH').textContent = busy ? 'Bağlanıyorrr… 💫' : (s.kind === 'err' ? '🔁 Bir daha deneyelim' : 'Odayı Açalım 💞');
+      setPill($('pillH'), $('stH'), s.kind, s.status || 'Henüz bağlanmadık 🥺');
+      $('hintH').textContent = 'Sevgilin gelince arama kutusu açılacak, bekliyorum 💕';
+    } else if (s.screen === 'join'){
+      var rj = $('roomJ');
+      if (document.activeElement !== rj || rj.value === '') rj.value = s.room || rj.value;
+      rj.disabled = busy; $('connJ').disabled = busy;
+      $('connJ').textContent = busy ? 'Bağlanıyorrr… 💫' : (s.kind === 'err' ? '🔁 Bir daha deneyelim' : 'Odaya Gel 💘');
+      setPill($('pillJ'), $('stJ'), s.kind, s.status || 'Henüz bağlanmadık 🥺');
+      $('hintJ').textContent = s.hint || '';
+    }
+    if (s.clearLink) $('q').value = '';
+  }
+
+  if (host){
+    host.addEventListener('message', function(e){
+      var d = e.data;
+      if (typeof d === 'string'){ try{ d = JSON.parse(d); }catch(_){ return; } }
+      if (d && d.t === 'state') render(d);
+    });
+  }
+  window.__render = render;   // tarayıcıda önizleme için
+  send({t:'ready'});
+})();
+</script>
+<script>
+/* Film moduna giris: gul yagmuru (tiklamayi engellemez, 3.5 sn sonra silinir) */
+function gulGecisi(){
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden';
+  for (var i = 0; i < 40; i++){
+    var g = document.createElement('span');
+    g.textContent = '\ud83c\udf39';
+    g.style.cssText = 'position:absolute;top:-80px;left:' + Math.random()*100 + '%;font-size:' + (24 + Math.random()*44) + 'px';
+    d.appendChild(g);
+    g.animate([{transform:'translateY(0) rotate(0deg)'}, {transform:'translateY(' + (innerHeight + 160) + 'px) rotate(' + (Math.random()*540 - 270) + 'deg)'}],
+      {duration: 1800 + Math.random()*1100, delay: Math.random()*500, fill: 'both', easing: 'ease-in'});
+  }
+  document.body.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 3600);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>cam</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a0d1f;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;user-select:none}
+#wrap{position:fixed;inset:0;border-radius:26px;overflow:hidden;box-sizing:border-box;border:3px solid #fff;
+  background:radial-gradient(120% 120% at 30% 20%,#7a1b52 0%,#2a0d1f 70%);box-shadow:inset 0 0 0 2px rgba(255,105,170,.55)}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2a0d1f}
+video.self{transform:scaleX(-1)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#ffd6e8;font-weight:800;font-size:14px;text-align:center;padding:10px}
+#tag{position:absolute;left:10px;bottom:9px;padding:4px 11px 5px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff;
+  background:linear-gradient(180deg,#ff7fb5,#e0307f);box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 2px rgba(120,0,60,.5)}
+body.live #msg{display:none}
+</style></head>
+<body>
+<div id="wrap"><video id="v" autoplay playsinline muted></video><div id="msg">📷 Bağlanıyor…</div><div id="tag">💗 Sevgilin</div></div>
+<script>
+(function(){
+  var host = window.chrome && window.chrome.webview;
+  var v = document.getElementById('v'), tag = document.getElementById('tag'), msg = document.getElementById('msg');
+  var pc = null, stream = null, pending = [];
+  var ICE = { iceServers: [ { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' } ] };
+
+  function send(o){ try{ host && host.postMessage(JSON.stringify(o)); }catch(e){} }
+  function closePc(){ if (pc){ try{ pc.onicecandidate = pc.ontrack = pc.onconnectionstatechange = null; pc.close(); }catch(e){} pc = null; } }
+  function showLive(on){ document.body.classList.toggle('live', on); }
+
+  function mkPc(){
+    closePc();
+    pc = new RTCPeerConnection(ICE);
+    pc.onicecandidate = function(e){ if (e.candidate) send({ sig: { t: 'ice', c: e.candidate } }); };
+    pc.ontrack = function(e){
+      if (stream) return;                       // kendi önizlememizi bozma
+      v.srcObject = e.streams[0]; v.play().catch(function(){});
+    };
+    pc.onconnectionstatechange = function(){
+      if (!pc) return;
+      var st = pc.connectionState;
+      if (st === 'connected' && !stream){ showLive(true); send({ ev: 'live' }); }
+      else if (st === 'failed' || st === 'closed'){ if (!stream){ showLive(false); send({ ev: 'dead' }); } }
+    };
+  }
+  function flush(){ pending.splice(0).forEach(function(c){ try{ pc.addIceCandidate(c).catch(function(){}); }catch(e){} }); }
+
+  async function call(){
+    if (!stream) return;
+    mkPc();
+    stream.getTracks().forEach(function(t){ pc.addTrack(t, stream); });
+    var offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    send({ sig: { t: 'offer', sdp: pc.localDescription.sdp } });
+  }
+
+  async function startCam(){
+    if (stream) return;
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 24 } }, audio: false });
+    }catch(err){ stream = null; send({ ev: 'error', msg: String(err && err.name) }); return; }
+    v.srcObject = stream; v.classList.add('self'); v.play().catch(function(){});
+    tag.textContent = 'Sen 💗'; showLive(true);
+    send({ ev: 'camon' });
+    try{ await call(); }catch(e){ send({ ev: 'error', msg: 'call' }); }
+  }
+
+  function stopCam(){
+    if (stream){ stream.getTracks().forEach(function(t){ t.stop(); }); }
+    stream = null;
+    send({ sig: { t: 'bye' } });
+    closePc(); v.srcObject = null; v.classList.remove('self'); showLive(false); tag.textContent = '💗 Sevgilin';
+    send({ ev: 'camoff' });
+  }
+
+  async function onSignal(s){
+    try{
+      if (s.t === 'offer'){
+        if (stream) return;                     // kamerası açık olan taraf (2. PC) teklif almaz
+        pending = [];
+        mkPc();
+        await pc.setRemoteDescription({ type: 'offer', sdp: s.sdp });
+        flush();
+        var ans = await pc.createAnswer();
+        await pc.setLocalDescription(ans);
+        send({ sig: { t: 'answer', sdp: pc.localDescription.sdp } });
+      } else if (s.t === 'answer'){
+        if (pc && stream){ await pc.setRemoteDescription({ type: 'answer', sdp: s.sdp }); flush(); }
+      } else if (s.t === 'ice'){
+        if (pc && pc.remoteDescription) pc.addIceCandidate(s.c).catch(function(){}); else pending.push(s.c);
+      } else if (s.t === 'bye'){
+        closePc(); v.srcObject = null; showLive(false); send({ ev: 'off' });
+      }
+    }catch(e){ send({ ev: 'dead' }); }
+  }
+
+  if (host){
+    host.addEventListener('message', function(e){
+      var d = e.data;
+      if (typeof d === 'string'){ try{ d = JSON.parse(d); }catch(_){ return; } }
+      if (!d) return;
+      if (d.cmd === 'start') startCam();
+      else if (d.cmd === 'stop') stopCam();
+      else if (d.cmd === 'sig' && d.sig) onSignal(d.sig);
+      else if (d.cmd === 'reset'){ closePc(); if (!stream){ v.srcObject = null; showLive(false); } }
+    });
+  }
+})();
+</script>
+</body></html>

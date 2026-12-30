@@ -1,0 +1,12 @@
+{
+  "name": "filmtarayici-relay",
+  "version": "1.0.0",
+  "description": "Film Gecesi dusuk gecikmeli WebSocket relay sunucusu",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,35 @@
+SUNUCU KURULUMU (Farkli Ulkeler / VPN'siz)
+============================================
+
+Secenek 1: Ucretsiz Bulut Sunucu (Render.com - en kolay)
+1) Bu "relay-server" klasorunu GitHub'a yukle.
+2) render.com -> New -> Web Service -> GitHub deponu sec.
+   - Build Command: npm install
+   - Start Command: npm start
+   - Instance Type: Free
+3) Deploy bitince Render sana bir adres verir:
+   orn. https://film-relay-xxxx.onrender.com
+4) Adresi (https yerine wss) %LOCALAPPDATA%\FilmTarayici\server.txt dosyasina yaz:
+   wss://film-relay-xxxx.onrender.com
+   (Program arayuzunde sunucu kutusu yoktur; adres arka planda kullanilir.)
+
+Secenek 2: Kendi VPS'in (Ubuntu / Windows)
+1) Node.js kur (18+).
+2) relay-server klasorune girip calistir:
+   npm install
+   npm start
+3) Adresi server.txt dosyasina yaz (yukaridaki gibi):
+   ws://SUNUCU_IP:8080
+   (Guvenlik duvarinda 8080 portuna izin ver.)
+
+NOT
+- Ikiniz de ayni Oda Kodunu yazarsiniz (sunucu adresi programin icinde hazirdir).
+- Radmin VPN, Hamachi veya modem port acma gerekmez.
+- 1. PC'nin link degistirme ve fare/klavye yetkisi sunucu tarafinda da korunur.
+
+
+--- CLOUDFLARE WORKERS (film-relay...workers.dev) GUNCELLEME ---
+1) dash.cloudflare.com -> Workers & Pages -> film-relay -> "Edit code"
+2) Icindeki her seyi sil, bu klasordeki worker.js'in icerigini yapistir.
+3) "Deploy" (Dağıt) dugmesine bas. Adres degismez.
+(Yeni ozellikler icin iki PC'de de yeni exe lazim.)

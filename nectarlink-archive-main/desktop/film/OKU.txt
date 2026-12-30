@@ -1,0 +1,58 @@
+FILM GECESI 🎀 (WebView2 - Pembe Kalpli Surum)
+==============================================
+KURULUM
+1) build.bat'i cift tikla -> dist\FilmGecesi.exe olusur (tek dosya, pembe kalp ikonlu).
+   .NET 8 SDK yoksa build.bat kendisi kurmayi dener (winget). Ilk derleme birkac dakika surer.
+   Bilgisayarina hicbir sey kurmak istemezsen: bu klasorun icindekileri bir GitHub deposuna yukle,
+   Actions sekmesinden "Film Gecesi EXE" calistir, Artifacts'tan FilmGecesi.exe'yi indir.
+2) FilmGecesi.exe'yi sevgiline de gonder. Ikinizin bilgisayarinda cift tiklayip acmak yeterli (kurulum yok).
+   Windows ilk acista "Windows bilgisayarinizi korudu" diyebilir: "Daha fazla bilgi" -> "Yine de calistir".
+   Antivirus uyarirsa sebebi: program fare hareketini sevgiline aktardigi icin sistem kancasi kullanir (klavye artik kanca kullanmaz).
+   Windows Defender silerse: Windows Guvenligi > Virus ve tehdit korumasi > Koruma gecmisi > ilgili kaydi "Cihazda izin ver".
+   Surekli uyarirsa: Virus ve tehdit koruma ayarlari > Dislamalar > Dislama ekle > Klasor > FilmGecesi.exe'nin klasoru.
+3) Sunucu adresi programin icinde hazir gelir, ekranda GORUNMEZ.
+   Degistirmek istersen: %LOCALAPPDATA%\FilmTarayici\server.txt dosyasina
+   wss://... adresini yaz (dosya varsa o kullanilir).
+
+KULLANIM (VPN / Port Acma Yok)
+- 1. PC: "1. PC" dugmesine basar, otomatik olusan oda kodunu sevgilisine verir, "Odayi Ac"a basar.
+- 2. PC: "2. PC" dugmesine basar, ayni oda kodunu yazar, "Odaya Katil"a basar.
+- Eslestikten sonra 1. PC'de ortada arama kutusu acilir: linki yapistirip Enter'a basar (link degilse Google'da arar). Ayni anda iki PC'de acilir.
+  Link degistirmek sadece 1. PC'de ("Link Degistir"). 1. PC baska linke gecerse 2. PC otomatik senkronlanir.
+- Film modu: 1. PC'nin fare, tik, tekerlek ve temel tuslari 2. PC'ye aktarilir.
+  KONTROL DEVRI: 1. PC fareyi 2 saniye birakirsa kontrol otomatik 2. PC'ye gecer (2. PC kendi fareyle yonetir,
+  1. PC'de pembe imleci gorunur). 1. PC fareye/klavyeye dokunur dokunmaz kontrol hemen geri 1. PC'ye doner.
+- Pencere cerceve/baslik cubugu olmadan acilir: ustteki bos alandan surukle, kose/kenarlardan boyutlandir, sag ustteki yuvarlak dugmelerle kucult/buyut/kapat.
+- F11: izlerken pencereyi tam ekran yapar ve sayfadaki videoyu tam ekrana alir. Tekrar F11 ile geri doner.
+  (Her PC kendi F11'ini kullanir, karsiya iletilmez. Ustteki "Tam Ekran" dugmesi de ayni isi yapar.)
+- Video eslestirme (CIFT YONLU): iki PC'den hangisi videoyu oynatir, durdurur veya sarar, digeri ayni anda uygular; her 2 saniyede kayma duzeltilir.
+  "3 sn'de Baslat" dugmesi (iki PC'de de var): ekranda 3-2-1 cikar, iki PC AYNI saniyede baslar (iki PC'nin birbirine olctugu saat farkiyla, internet saati gerekmez).
+  Video oynuyorsa ayni dugme "Durdur" olur.
+  Ustteki "Esitle" dugmesi (1. PC) videoyu o an zorla esitler. Once "Esitle" sonra oynat en garantisi.
+- Reklam ve popup engelleme arka planda her zaman sessizce aciktir.
+
+REKLAM KORUMASI (her zaman acik)
+- ~50 bin reklam/takip alan adi engellenir (EasyList reklam sunuculari + yetiskin reklam aglari; data\blocklist.txt, programin icine gomulu).
+- Popup / popunder hicbir zaman acilmaz.
+- Sayfa baska siteye zorla gonderemez: sadece sizin gercekten tikladiginiz baglanti baska siteye gider.
+- "Her yere tikla reklama gider" gorunmez kaplamalar otomatik silinir.
+- Yeni bir reklam alani eklemek icin data\blocklist.txt dosyasina bir satir alan adi yazip yeniden derleyin.
+
+
+--- YENI (v1.2) ---
+* Ust serit yeniden tasarlandi (cam gibi yuvarlak dugmeler, "kontrol kimde" isigi).
+* SINEMA MODU: film OYNARKEN ust serit kendiliginden saklanir; fareyi ekranin en ustune goturunce veya film durunca geri gelir.
+  (Film artik pencerenin tamamini kaplar; serit uzerinde yuzer. Iki PC'de ayni gorunum.)
+* KAMERA: 2. PC ust seritteki "Kamerayi Ac" dugmesine basar -> 1. PC'de filmin kosesinde kucuk pencere cikar (sadece goruntu, ses yok).
+  2. PC kendi kamerasini da kucuk onizleme olarak gorur. 1. PC kamerayi sol alt / sag alta tasiyabilir (⇄) veya gizleyebilir.
+  Baglanti koparsa kamera kendiliginden kapanir. Windows'ta Ayarlar > Gizlilik > Kamera acik olmali.
+  Not: gorusme internet uzerinden dogrudan (WebRTC) kurulur; cok nadir aglarda baglanamayabilir.
+* 2. PC'nin imleci (1. PC'de gorunen) yeniden cizildi: yumusak kenarli, golgeli, "Sevgilin" etiketli, tiklayinca halka cikar.
+* Cloudflare worker'i BIR KEZ DAHA guncelle (kamera sinyali icin): relay-server/worker.js icerigini yapistirip Deploy et.
+* F11: tam ekran. Film sayfasinda videoya tiklayip F11'e basinca video buyur (iframe'li sitelerde de). Tam ekranda ust serit TAMAMEN gider
+  (fareyi uste goturunce de gelmez); sevgilinin kamerasi ekranda KALIR. Cikmak icin tekrar F11 veya Esc.
+* HAZIRIM ONAYI: film duruyorken seritte "Hazirim" dugmesi cikar. Ikiniz de basinca 3-2-1 geri sayim KENDILIGINDEN baslar (kimse "bastim mi" demez).
+  Istersen eskisi gibi "3 sn'de Basla" ile tek basina da baslatabilirsin.
+* UCAN KALPLER: seritteki kalp dugmesi (veya Ctrl+H) -> iki ekranda da kalpler suzulup kaybolur. Tam ekranda da calisir (Ctrl+H).
+* EKRAN UYUMASIN: film ekranindayken Windows ekrani karartmaz / uykuya gecmez; ana ekrana donunce normale doner.
+* SERIT DUGMELERI artik sadece ikon (3 sn'de Basla = zaman ikonu). Fareyi uzerine getirince yazisi yan tarafa dogru animasyonla acilir.
