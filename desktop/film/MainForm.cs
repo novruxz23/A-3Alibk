@@ -568,7 +568,6 @@ partial class MainForm : Form
         var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(DataDir, "profile"), opts);
         await web.EnsureCoreWebView2Async(env);
         await ui.EnsureCoreWebView2Async(env);
-        if (viewShown)
         // ---- arayüz (pembe HTML sayfası)
         var uc = ui.CoreWebView2;
         HookF11(ui);
