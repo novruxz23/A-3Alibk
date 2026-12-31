@@ -353,7 +353,7 @@ class AppDisplay(
         // Some of the flags are hidden ones (TRUSTED, OWN_FOCUS...), which
         // the shell may use.
         @SuppressLint("WrongConstant")
-        return manager.createVirtualDisplay("Nectarlink", w, h, d, surface, flags)
+        return manager.createVirtualDisplay("A3A", w, h, d, surface, flags)
     }
 
     /**
@@ -364,7 +364,7 @@ class AppDisplay(
     private fun ownedDisplay(w: Int, h: Int, d: Int, surface: Surface, flags: Int): VirtualDisplay? {
         val owner = VirtualDevice.create() ?: return null
         return runCatching {
-            owner.createVirtualDisplay("Nectarlink", w, h, d, surface, flags and OWN_DISPLAY_GROUP.inv())
+            owner.createVirtualDisplay("A3A", w, h, d, surface, flags and OWN_DISPLAY_GROUP.inv())
         }.onSuccess { device = owner }.onFailure {
             System.err.println("no display on the virtual device: $it")
             owner.close()

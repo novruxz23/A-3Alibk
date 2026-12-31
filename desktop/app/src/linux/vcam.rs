@@ -19,7 +19,7 @@ use std::{
 use nectarlink_vcam::{DEFAULT_MAPPING_NAME, LOCAL_MAPPING_NAME, SharedFrameMapping};
 
 pub const CLSID_STR: &str = "{8E6C3B74-5D4A-4B9E-9A12-7C8F1E2D3A40}";
-pub const FRIENDLY_NAME: &str = "NectarLink Webcam";
+pub const FRIENDLY_NAME: &str = "A<3A Webcam";
 pub const REGISTER_ARG: &str = "--register-vcam";
 pub const UNREGISTER_ARG: &str = "--unregister-vcam";
 
@@ -451,7 +451,7 @@ mod tests {
         fs::create_dir_all(&dev).unwrap();
 
         fs::write(v0.join("name"), "Integrated Camera: USB\n").unwrap();
-        fs::write(v1.join("name"), "NectarLink Webcam\n").unwrap();
+        fs::write(v1.join("name"), "A<3A Webcam\n").unwrap();
         fs::write(dev.join("video0"), b"").unwrap();
         fs::write(dev.join("video1"), b"").unwrap();
 

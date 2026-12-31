@@ -174,7 +174,7 @@ fn show(device: DeviceId, photo: &Photo) {
         key: format!("{device} {}", photo.id),
         title: if photo.screenshot { tr!("Photos", "New screenshot") } else { tr!("Photos", "New photo") },
         body: tr!("Photos", "From %1", name),
-        attribution: "NectarLink".into(),
+        attribution: "A<3A".into(),
         icon: None,
         image: preview,
         actions: vec![(ACTION_SAVE.into(), "Save".into()), (ACTION_COPY.into(), "Copy".into())],
@@ -394,7 +394,7 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
                 }
                 None => {
                     final_paths.extend(saved.iter().cloned());
-                    r"Downloads\Nectarlink".to_owned()
+                    r"Downloads\A3A".to_owned()
                 }
             };
             if let Some(node) = core_host::node() {
@@ -431,7 +431,7 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
             match final_paths.as_slice() {
                 _ if not_moved > 0 => show_message(tr!(
                     "Photos",
-                    "%1 of %2 couldn't be moved to %3. They're in Downloads\\Nectarlink.",
+                    "%1 of %2 couldn't be moved to %3. They're in Downloads\\A3A.",
                     not_moved,
                     final_paths.len(),
                     dest_label
@@ -507,7 +507,7 @@ fn copy_file_to_clipboard(path: &Path, remove_after: bool, notify_ui: bool) {
         Err(reason) => {
             tracing::warn!(reason, "can't copy a photo");
             if remove_after {
-                show_message(tr!("Photos", "The photo couldn't be copied. It's in Downloads\\Nectarlink."));
+                show_message(tr!("Photos", "The photo couldn't be copied. It's in Downloads\\A3A."));
             } else {
                 show_message(tr!("Photos", "The photo couldn't be copied to the clipboard."));
             }
@@ -837,9 +837,9 @@ pub fn view() -> View {
                 .collect(),
         );
         #[cfg(windows)]
-        const DEFAULT_SAVE_FOLDER: &str = r"Downloads\Nectarlink";
+        const DEFAULT_SAVE_FOLDER: &str = r"Downloads\A3A";
         #[cfg(not(windows))]
-        const DEFAULT_SAVE_FOLDER: &str = "Downloads/Nectarlink";
+        const DEFAULT_SAVE_FOLDER: &str = "Downloads/A3A";
         let save_folder = s
             .save_folder
             .as_deref()
@@ -1463,7 +1463,7 @@ pub fn share_items(ids: Vec<String>) {
 /// Where shared files wait for the app picked in the sheet to read them. Emptied
 /// by the next share and when the app quits.
 fn share_dir() -> PathBuf {
-    std::env::temp_dir().join("NectarLink-share")
+    std::env::temp_dir().join("A<3A-share")
 }
 
 pub fn clear_shared_files() {

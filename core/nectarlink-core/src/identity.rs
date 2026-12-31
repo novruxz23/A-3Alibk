@@ -196,7 +196,7 @@ mod dpapi {
             unsafe {
                 CryptProtectData(
                     &input,
-                    windows::core::w!("NectarLink device key"),
+                    windows::core::w!("A<3A device key"),
                     Some(&entropy),
                     None,
                     None,
@@ -328,7 +328,7 @@ mod keychain {
     fn failure(what: &str, status: i32) -> io::Error {
         if matches!(status, ERR_AUTH_FAILED | ERR_INTERACTION_NOT_ALLOWED) {
             return io::Error::other(format!(
-                "macOS Keychain {what} was refused (OSStatus {status}); allow Nectarlink access to the login Keychain, then start it again"
+                "macOS Keychain {what} was refused (OSStatus {status}); allow A3A access to the login Keychain, then start it again"
             ));
         }
         io::Error::other(format!("macOS Keychain {what} failed (OSStatus {status})"))

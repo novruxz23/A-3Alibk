@@ -36,7 +36,7 @@ fi
 STAGE_DIR="$(mktemp -d -t nectarlink-tar-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
-BUNDLE_NAME="Nectarlink-${VERSION}-linux-${ARCH}"
+BUNDLE_NAME="A3A-${VERSION}-linux-${ARCH}"
 BUNDLE_DIR="${STAGE_DIR}/${BUNDLE_NAME}"
 mkdir -p "${BUNDLE_DIR}/share/applications" "${BUNDLE_DIR}/share/metainfo" "${BUNDLE_DIR}/share/icons" "${BUNDLE_DIR}/share/nectarlink"
 
@@ -206,7 +206,7 @@ install -m 0644 "${SELF_DIR}/share/metainfo/org.nectarlink.desktop.metainfo.xml"
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database -q "${APPS_DIR}" || true
 fi
-echo "Installed NectarLink to ${PREFIX} (${BIN_LINK})"
+echo "Installed A3A to ${PREFIX} (${BIN_LINK})"
 EOF
 chmod 0755 "${BUNDLE_DIR}/install.sh"
 
@@ -230,7 +230,7 @@ else
     rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/nectarlink.svg"
     rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/512x512/apps/nectarlink.png"
 fi
-echo "Uninstalled NectarLink."
+echo "Uninstalled A3A."
 EOF
 chmod 0755 "${BUNDLE_DIR}/uninstall.sh"
 

@@ -55,28 +55,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="17"/>
-        <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <source>A&lt;3A · %1</source>
+        <translation>A&lt;3A · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="18"/>
-        <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · %1 dispositivos conectados</translation>
+        <source>A&lt;3A · %1 devices connected</source>
+        <translation>A&lt;3A · %1 dispositivos conectados</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="19"/>
-        <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · 1 dispositivo conectado</translation>
+        <source>A&lt;3A · 1 device connected</source>
+        <translation>A&lt;3A · 1 dispositivo conectado</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="20"/>
-        <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · ningún dispositivo emparejado</translation>
+        <source>A&lt;3A · no devices paired</source>
+        <translation>A&lt;3A · ningún dispositivo emparejado</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="21"/>
-        <source>NectarLink · not connected</source>
-        <translation>NectarLink · no conectado</translation>
+        <source>A&lt;3A · not connected</source>
+        <translation>A&lt;3A · no conectado</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="22"/>
@@ -85,8 +85,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="23"/>
-        <source>Open NectarLink</source>
-        <translation>Abrir NectarLink</translation>
+        <source>Open A&lt;3A</source>
+        <translation>Abrir A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="24"/>
@@ -100,8 +100,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="26"/>
-        <source>Quit NectarLink</source>
-        <translation>Salir de NectarLink</translation>
+        <source>Quit A&lt;3A</source>
+        <translation>Salir de A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="27"/>
@@ -208,8 +208,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="94"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Configura la depuración inalámbrica en NectarLink en el teléfono para abrir sus aplicaciones aquí.</translation>
+        <source>Set up Wireless debugging in A&lt;3A on the phone to open its apps here.</source>
+        <translation>Configura la depuración inalámbrica en A&lt;3A en el teléfono para abrir sus aplicaciones aquí.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="147"/>
@@ -454,8 +454,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="54"/>
-        <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>Este teléfono no deja que NectarLink acceda al sonido de sus llamadas.</translation>
+        <source>This phone doesn&apos;t let A&lt;3A reach its calls&apos; sound.</source>
+        <translation>Este teléfono no deja que A&lt;3A acceda al sonido de sus llamadas.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="55"/>
@@ -834,8 +834,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="67"/>
-        <source>Update NectarLink on %1 to send it images.</source>
-        <translation>Actualiza NectarLink en %1 para enviarle imágenes.</translation>
+        <source>Update A&lt;3A on %1 to send it images.</source>
+        <translation>Actualiza A&lt;3A en %1 para enviarle imágenes.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="68"/>
@@ -1092,8 +1092,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="109"/>
-        <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>Carpeta de grabaciones abierta. Inicia una nota de voz en NectarLink en %1 para enviarla aquí.</translation>
+        <source>Opened Recordings folder. Start a voice note in A&lt;3A on %1 to send it here.</source>
+        <translation>Carpeta de grabaciones abierta. Inicia una nota de voz en A&lt;3A en %1 para enviarla aquí.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="110"/>
@@ -1267,8 +1267,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="144"/>
-        <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>Transmite la cámara de %1 a la cámara web virtual de NectarLink</translation>
+        <source>Stream %1&apos;s camera into the A&lt;3A virtual webcam</source>
+        <translation>Transmite la cámara de %1 a la cámara web virtual de A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="145"/>
@@ -1928,13 +1928,13 @@
     <name>Doctor</name>
     <message>
         <location filename="rust_strings.h" line="194"/>
-        <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 Abre NectarLink en el teléfono y mantén ambos en la misma red. Si el teléfono pide ejecutarse en segundo plano, permíteselo.</translation>
+        <source>%1 Open A&lt;3A on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <translation>%1 Abre A&lt;3A en el teléfono y mantén ambos en la misma red. Si el teléfono pide ejecutarse en segundo plano, permíteselo.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="195"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 se anuncia en %2, que no está en un rango privado como 192.168.x.x. NectarLink se conectará en esa red cuando ambas aplicaciones estén actualizadas. Hasta entonces, activa Conectar mediante datos móviles en ambos o conéctalos con un cable USB.</translation>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. A&lt;3A connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <translation>%1 se anuncia en %2, que no está en un rango privado como 192.168.x.x. A&lt;3A se conectará en esa red cuando ambas aplicaciones estén actualizadas. Hasta entonces, activa Conectar mediante datos móviles en ambos o conéctalos con un cable USB.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="196"/>
@@ -1993,8 +1993,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="207"/>
-        <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>Una regla del firewall bloquea las conexiones entrantes de NectarLink. Permítelas y tu teléfono podrá conectarse.</translation>
+        <source>A firewall rule blocks incoming A&lt;3A connections. Allow it, and your phone can connect.</source>
+        <translation>Una regla del firewall bloquea las conexiones entrantes de A&lt;3A. Permítelas y tu teléfono podrá conectarse.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="208"/>
@@ -2063,48 +2063,48 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="221"/>
-        <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLink no puede mostrar su icono en la barra superior</translation>
+        <source>A&lt;3A can&apos;t show its icon in the top bar</source>
+        <translation>A&lt;3A no puede mostrar su icono en la barra superior</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="222"/>
-        <source>NectarLink is in the top bar</source>
-        <translation>NectarLink está en la barra superior</translation>
+        <source>A&lt;3A is in the top bar</source>
+        <translation>A&lt;3A está en la barra superior</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="223"/>
-        <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>NectarLink no está permitido a través del Firewall de Windows</translation>
+        <source>A&lt;3A isn&apos;t allowed through Windows Firewall</source>
+        <translation>A&lt;3A no está permitido a través del Firewall de Windows</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="224"/>
-        <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>El firewall no permite NectarLink</translation>
+        <source>A&lt;3A isn&apos;t allowed through the firewall</source>
+        <translation>El firewall no permite A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="225"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>En Huawei / Honor: abre Ajustes → Batería → Inicio de aplicaciones, desactiva Gestionar automáticamente para NectarLink y mantén activados Inicio automático, Inicio secundario y Ejecutar en segundo plano.</translation>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for A&lt;3A, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <translation>En Huawei / Honor: abre Ajustes → Batería → Inicio de aplicaciones, desactiva Gestionar automáticamente para A&lt;3A y mantén activados Inicio automático, Inicio secundario y Ejecutar en segundo plano.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="226"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>En OnePlus / OxygenOS: abre Ajustes → Aplicaciones → Administración de aplicaciones → NectarLink → Uso de batería y activa Permitir actividad en segundo plano y Permitir inicio automático.</translation>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → A&lt;3A → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>En OnePlus / OxygenOS: abre Ajustes → Aplicaciones → Administración de aplicaciones → A&lt;3A → Uso de batería y activa Permitir actividad en segundo plano y Permitir inicio automático.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="227"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>En Oppo / Realme: abre Ajustes → Aplicaciones → Administración de aplicaciones → NectarLink → Uso de batería y activa Permitir actividad en segundo plano y Permitir inicio automático.</translation>
+        <source>On Oppo / Realme: open Settings → Apps → App management → A&lt;3A → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>En Oppo / Realme: abre Ajustes → Aplicaciones → Administración de aplicaciones → A&lt;3A → Uso de batería y activa Permitir actividad en segundo plano y Permitir inicio automático.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="228"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>En Pixel: abre Ajustes → Aplicaciones → Ver todas las aplicaciones → NectarLink → Uso de batería de la aplicación, toca Permitir uso en segundo plano y elige Sin restricciones.</translation>
+        <source>On Pixel: open Settings → Apps → See all apps → A&lt;3A → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <translation>En Pixel: abre Ajustes → Aplicaciones → Ver todas las aplicaciones → A&lt;3A → Uso de batería de la aplicación, toca Permitir uso en segundo plano y elige Sin restricciones.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="229"/>
-        <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>En Samsung: abre Ajustes → Aplicaciones → NectarLink → Batería y elige Sin restricciones; después, en Mantenimiento del dispositivo → Batería → Límites de uso en segundo plano, asegúrate de que NectarLink nunca se suspenda.</translation>
+        <source>On Samsung: open Settings → Apps → A&lt;3A → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure A&lt;3A is never put to sleep.</source>
+        <translation>En Samsung: abre Ajustes → Aplicaciones → A&lt;3A → Batería y elige Sin restricciones; después, en Mantenimiento del dispositivo → Batería → Límites de uso en segundo plano, asegúrate de que A&lt;3A nunca se suspenda.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="230"/>
@@ -2113,13 +2113,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>En Vivo / OriginOS / Funtouch: abre Ajustes → Batería → Gestión del consumo de energía en segundo plano → NectarLink, elige Sin restricciones y permite el inicio automático.</translation>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → A&lt;3A and choose Unrestricted, and allow Autostart.</source>
+        <translation>En Vivo / OriginOS / Funtouch: abre Ajustes → Batería → Gestión del consumo de energía en segundo plano → A&lt;3A, elige Sin restricciones y permite el inicio automático.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="232"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>En Xiaomi / HyperOS / MIUI: abre Ajustes → Aplicaciones → Administrar aplicaciones → NectarLink, activa Inicio automático y pon Ahorro de batería en Sin restricciones.</translation>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → A&lt;3A, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <translation>En Xiaomi / HyperOS / MIUI: abre Ajustes → Aplicaciones → Administrar aplicaciones → A&lt;3A, activa Inicio automático y pon Ahorro de batería en Sin restricciones.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="233"/>
@@ -2158,8 +2158,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="240"/>
-        <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>Los teléfonos conectados por cable USB se conectan a través de adb. NectarLink lo inicia más o menos cada minuto; inícialo ahora si un teléfono conectado por cable no aparece.</translation>
+        <source>Phones on a USB cable connect through adb. A&lt;3A starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <translation>Los teléfonos conectados por cable USB se conectan a través de adb. A&lt;3A lo inicia más o menos cada minuto; inícialo ahora si un teléfono conectado por cable no aparece.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="241"/>
@@ -2183,8 +2183,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="245"/>
-        <source>The firewall blocks NectarLink</source>
-        <translation>El firewall bloquea NectarLink</translation>
+        <source>The firewall blocks A&lt;3A</source>
+        <translation>El firewall bloquea A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="246"/>
@@ -2223,9 +2223,9 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="253"/>
-        <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <source>To connect over a cable, A&lt;3A can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <oldsource>To connect over a cable, install Android&apos;s platform-tools or Android Studio, and turn on USB debugging on the phone. Wi-Fi works without it.</oldsource>
-        <translation>Para conectar por cable, NectarLink puede descargar por ti las herramientas USB de Android desde Google, y el teléfono necesita la depuración USB activada. El Wi-Fi funciona sin ellas.</translation>
+        <translation>Para conectar por cable, A&lt;3A puede descargar por ti las herramientas USB de Android desde Google, y el teléfono necesita la depuración USB activada. El Wi-Fi funciona sin ellas.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="254"/>
@@ -2239,8 +2239,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="256"/>
-        <source>Windows Firewall blocks NectarLink</source>
-        <translation>El Firewall de Windows bloquea NectarLink</translation>
+        <source>Windows Firewall blocks A&lt;3A</source>
+        <translation>El Firewall de Windows bloquea A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="257"/>
@@ -2541,8 +2541,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="586"/>
-        <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>Todas las funciones de NectarLink, sus requisitos y dónde encontrarlas.</translation>
+        <source>Every feature in A&lt;3A, what it needs, and where to find it.</source>
+        <translation>Todas las funciones de A&lt;3A, sus requisitos y dónde encontrarlas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="625"/>
@@ -2836,8 +2836,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="260"/>
-        <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Usa la cámara de tu teléfono como cámara virtual de NectarLink en Zoom, Teams, Meet y OBS.</translation>
+        <source>Use your phone camera as the A&lt;3A Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <translation>Usa la cámara de tu teléfono como cámara virtual de A&lt;3A en Zoom, Teams, Meet y OBS.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="261"/>
@@ -3193,15 +3193,15 @@
     <name>Guide</name>
     <message>
         <location filename="rust_strings.h" line="279"/>
-        <source>1. Install NectarLink on your PC (Windows 11 or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install A&lt;3A on your PC (Windows 11 or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the A&lt;3A Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. Instala NectarLink en tu PC (Windows 11 o Linux) y en tu teléfono Android (Android 8.0 o posterior).
+        <translation>1. Instala A&lt;3A en tu PC (Windows 11 o Linux) y en tu teléfono Android (Android 8.0 o posterior).
 2. Conecta ambos dispositivos a la misma red Wi-Fi o conecta el teléfono al PC con un cable USB.
 3. Abre el paso Emparejar de la guía de configuración o haz clic en + (Emparejar un dispositivo nuevo) al pie de la barra lateral izquierda.
-4. Escanea el código QR desde NectarLink para Android, o selecciona el teléfono en la lista de dispositivos cercanos y comprueba que el código de 6 dígitos coincida en ambas pantallas.
+4. Escanea el código QR desde A&lt;3A para Android, o selecciona el teléfono en la lista de dispositivos cercanos y comprueba que el código de 6 dígitos coincida en ambas pantallas.
 5. Elige qué funciones compartir con ese teléfono y concede únicamente los permisos de Android que quieras usar.</translation>
     </message>
     <message>
@@ -3274,15 +3274,15 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarLink through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow A&lt;3A through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarLink automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; A&lt;3A automatically sets up a local tunnel.</source>
         <translation>Si el teléfono y el PC no se encuentran:
 
 1. Abre Diagnóstico de conexión desde Ajustes › Conexión y Acerca de o desde la paleta de comandos.
-2. Comprueba que el perfil de red Wi-Fi de Windows esté configurado como Privado y no Público, o haz clic en Reparar en Diagnóstico de conexión para permitir NectarLink en el Firewall de Windows.
+2. Comprueba que el perfil de red Wi-Fi de Windows esté configurado como Privado y no Público, o haz clic en Reparar en Diagnóstico de conexión para permitir A&lt;3A en el Firewall de Windows.
 3. Comprueba que ambos dispositivos estén en la misma subred y que el aislamiento de clientes de la red Wi-Fi de invitados esté desactivado en el router.
-4. También puedes conectarlos mediante USB con la depuración USB activada; NectarLink configura automáticamente un túnel local.</translation>
+4. También puedes conectarlos mediante USB con la depuración USB activada; A&lt;3A configura automáticamente un túnel local.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="294"/>
@@ -3325,7 +3325,7 @@ Las funciones sensibles, como Compartir carpetas del PC, Entrada remota y Duplic
     </message>
     <message>
         <location filename="rust_strings.h" line="299"/>
-        <source>Most NectarLink features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most A&lt;3A features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -3334,8 +3334,8 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>La mayoría de las funciones de NectarLink funcionan en modo Estándar con los permisos habituales de Android. Dos modos opcionales permiten una integración más profunda:
+- A&lt;3A never reads screen text or logs keystrokes through the Accessibility service.</source>
+        <translation>La mayoría de las funciones de A&lt;3A funcionan en modo Estándar con los permisos habituales de Android. Dos modos opcionales permiten una integración más profunda:
 
 Modo Elevated (depuración inalámbrica o root)
 - Captura la pantalla del teléfono sin mostrar cada vez el aviso de confirmación de Android.
@@ -3344,7 +3344,7 @@ Modo Elevated (depuración inalámbrica o root)
 
 Modo Assist (servicio de accesibilidad de Android)
 - Introduce clics del ratón, desplazamientos y gestos táctiles al controlar el teléfono desde el PC.
-- NectarLink nunca lee el texto de la pantalla ni registra las pulsaciones mediante el servicio de accesibilidad.</translation>
+- A&lt;3A nunca lee el texto de la pantalla ni registra las pulsaciones mediante el servicio de accesibilidad.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="300"/>
@@ -3353,7 +3353,7 @@ Modo Assist (servicio de accesibilidad de Android)
     </message>
     <message>
         <location filename="rust_strings.h" line="301"/>
-        <source>NectarLink links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>A&lt;3A links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -3364,7 +3364,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLink conecta tu teléfono Android y tu PC directamente por la red local o mediante un cable USB.
+        <translation>A&lt;3A conecta tu teléfono Android y tu PC directamente por la red local o mediante un cable USB.
 
 Cómo funciona
 - Los dispositivos se detectan mediante Wi-Fi local (mDNS) o USB (túnel inverso ADB) y se conectan mediante QUIC (TLS 1.3).
@@ -3378,14 +3378,14 @@ Niveles de acceso en Android
     </message>
     <message>
         <location filename="rust_strings.h" line="302"/>
-        <source>NectarLink never asks for every permission up front. Each feature works independently:
+        <source>A&lt;3A never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLink no solicita todos los permisos al principio. Cada función es independiente:
+        <translation>A&lt;3A no solicita todos los permisos al principio. Cada función es independiente:
 
 - Acceso a notificaciones: solo para recibir notificaciones del teléfono, responder directamente y usar conversaciones de chat mediante notificaciones en el PC.
 - SMS y contactos: solo para leer y enviar SMS/MMS o buscar nombres de contactos en el PC.
@@ -3395,8 +3395,8 @@ Niveles de acceso en Android
     </message>
     <message>
         <location filename="rust_strings.h" line="303"/>
-        <source>NectarLink overview</source>
-        <translation>Descripción general de NectarLink</translation>
+        <source>A&lt;3A overview</source>
+        <translation>Descripción general de A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="304"/>
@@ -3568,7 +3568,7 @@ Qué necesitas
     <message>
         <location filename="rust_strings.h" line="325"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarLink actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger A&lt;3A actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -3576,7 +3576,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>Qué hace
-Ofrece una API local HTTP/JSON y Server-Sent Events en 127.0.0.1 (puerto predeterminado 53320), protegida con un token de acceso, para que scripts, herramientas de línea de comandos y complementos de Stream Deck ejecuten acciones de NectarLink. Es necesario activarla expresamente.
+Ofrece una API local HTTP/JSON y Server-Sent Events en 127.0.0.1 (puerto predeterminado 53320), protegida con un token de acceso, para que scripts, herramientas de línea de comandos y complementos de Stream Deck ejecuten acciones de A&lt;3A. Es necesario activarla expresamente.
 
 Dónde encontrarlo
 - Ajustes › Conexión y Acerca de › API de automatización local.
@@ -3594,7 +3594,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarLink input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the A&lt;3A input method, or Elevated mode on your phone.</source>
         <translation>Qué hace
 Envía las pulsaciones y el texto pegado desde el teclado del PC directamente al teléfono sin duplicar su pantalla.
 
@@ -3603,7 +3603,7 @@ Dónde encontrarlo
 - Paleta de comandos › Escribir en el teléfono con el teclado del PC.
 
 Qué necesitas
-- Assist (servicio de accesibilidad), el método de entrada de NectarLink o Elevated en el teléfono.</translation>
+- Assist (servicio de accesibilidad), el método de entrada de A&lt;3A o Elevated en el teléfono.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="327"/>
@@ -3723,7 +3723,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarLink on your Android phone.
+- Notification Access permission enabled for A&lt;3A on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation>Qué hace
 Muestra las notificaciones del teléfono en Inicio y en las ventanas emergentes de Windows. Puedes responder mensajes, usar los botones de acción, descartar notificaciones individuales o grupos y deshacer un descarte reciente.
@@ -3734,7 +3734,7 @@ Dónde encontrarlo
 - Ajustes › General › Copiar códigos de un solo uso.
 
 Qué necesitas
-- Permiso de acceso a notificaciones concedido a NectarLink en el teléfono Android.
+- Permiso de acceso a notificaciones concedido a A&lt;3A en el teléfono Android.
 - Notificaciones activadas para el dispositivo en el PC.</translation>
     </message>
     <message>
@@ -3743,7 +3743,7 @@ Qué necesitas
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarLink window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the A&lt;3A window).
 - Commands in the top bar.
 
 What it needs
@@ -3752,7 +3752,7 @@ What it needs
 Abre una barra de búsqueda con teclado para acciones, contactos, conversaciones, aplicaciones que se pueden duplicar, controles rápidos del teléfono, historial del portapapeles y páginas.
 
 Dónde encontrarlo
-- Atajo global Ctrl+Alt+Space, o Ctrl+K dentro de la ventana de NectarLink.
+- Atajo global Ctrl+Alt+Space, o Ctrl+K dentro de la ventana de A&lt;3A.
 - Comandos en la barra superior.
 
 Qué necesitas
@@ -3845,7 +3845,7 @@ Qué necesitas
     <message>
         <location filename="rust_strings.h" line="338"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarLink places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, A&lt;3A places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -3854,7 +3854,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>Qué hace
-Envía archivos, carpetas, enlaces y texto entre el teléfono y el PC a la velocidad de la red local. Si el teléfono está desconectado, NectarLink coloca el elemento en la cola Pendiente de envío y lo entrega al reconectarse.
+Envía archivos, carpetas, enlaces y texto entre el teléfono y el PC a la velocidad de la red local. Si el teléfono está desconectado, A&lt;3A coloca el elemento en la cola Pendiente de envío y lo entrega al reconectarse.
 
 Dónde encontrarlo
 - Inicio › Enviar archivos, arrastrando y soltando en la ventana, tarjeta Pendiente de envío y lista Transferencias.
@@ -3893,7 +3893,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarLink quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the A&lt;3A quick tile, or Elevated mode.</source>
         <translation>Qué hace
 Comparte texto, texto enriquecido HTML/RTF, imágenes y pequeños conjuntos de archivos copiados entre el PC y el teléfono. Conserva un historial local cifrado de hasta 50 elementos, con fijación y acciones contextuales para enlaces, teléfonos, direcciones y códigos de seguimiento.
 
@@ -3903,7 +3903,7 @@ Dónde encontrarlo
 
 Qué necesitas
 - El envío automático del portapapeles del PC al teléfono funciona mientras este está conectado.
-- En Android 10 o posterior, la sincronización en segundo plano del teléfono al PC utiliza las notificaciones, el recuadro de NectarLink en Ajustes rápidos o Elevated.</translation>
+- En Android 10 o posterior, la sincronización en segundo plano del teléfono al PC utiliza las notificaciones, el recuadro de A&lt;3A en Ajustes rápidos o Elevated.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="341"/>
@@ -3955,7 +3955,7 @@ Qué necesitas
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarLink app on your phone.
+- Started from the A&lt;3A app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -3964,7 +3964,7 @@ What it needs
 Transmite la pantalla del PC al teléfono para que puedas ver el escritorio a distancia y usar el teléfono como panel táctil o puntero láser.
 
 Dónde encontrarlo
-- Se inicia desde NectarLink en el teléfono.
+- Se inicia desde A&lt;3A en el teléfono.
 - Ajustes › Dispositivos › Compartir la pantalla del PC con el teléfono.
 
 Qué necesitas
@@ -3973,7 +3973,7 @@ Qué necesitas
     <message>
         <location filename="rust_strings.h" line="344"/>
         <source>What it does
-Streams your phone camera into the NectarLink Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the A&lt;3A Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -3983,7 +3983,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>Qué hace
-Transmite la cámara del teléfono a la cámara virtual NectarLink en Windows para que Zoom, Teams, Meet, Discord y OBS puedan usar la cámara frontal o trasera hasta en 4K.
+Transmite la cámara del teléfono a la cámara virtual A&lt;3A en Windows para que Zoom, Teams, Meet, Discord y OBS puedan usar la cámara frontal o trasera hasta en 4K.
 
 Dónde encontrarlo
 - Inicio › Teléfono como cámara web.
@@ -5148,8 +5148,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="387"/>
-        <source>Click to view in NectarLink</source>
-        <translation>Haz clic para verlo en NectarLink</translation>
+        <source>Click to view in A&lt;3A</source>
+        <translation>Haz clic para verlo en A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="390"/>
@@ -5226,8 +5226,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="362"/>
-        <source>Update NectarLink on %1.</source>
-        <translation>Actualiza NectarLink en %1.</translation>
+        <source>Update A&lt;3A on %1.</source>
+        <translation>Actualiza A&lt;3A en %1.</translation>
     </message>
 </context>
 <context>
@@ -5289,43 +5289,43 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="46"/>
-        <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation>En tu teléfono, abre NectarLink › Ajustes › Permisos › Control desde el PC y activa el servicio de Accesibilidad.</translation>
+        <source>On your phone, open A&lt;3A › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <translation>En tu teléfono, abre A&lt;3A › Ajustes › Permisos › Control desde el PC y activa el servicio de Accesibilidad.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="48"/>
-        <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Requiere Elevated: configúralo en NectarLink › Ajustes › Permisos › Control desde el PC, o conecta el teléfono por USB con la depuración USB permitida.</translation>
+        <source>Needs Elevated: set it up in A&lt;3A › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation>Requiere Elevated: configúralo en A&lt;3A › Ajustes › Permisos › Control desde el PC, o conecta el teléfono por USB con la depuración USB permitida.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="50"/>
-        <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>En tu teléfono, establece NectarLink como aplicación predeterminada de SMS/identificador de llamadas cuando se te pida.</translation>
+        <source>On your phone, set A&lt;3A as the default SMS/Caller ID app when prompted.</source>
+        <translation>En tu teléfono, establece A&lt;3A como aplicación predeterminada de SMS/identificador de llamadas cuando se te pida.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="53"/>
-        <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>En tu teléfono, abre NectarLink y permite el acceso a notificaciones.</translation>
+        <source>On your phone, open A&lt;3A and allow Notification access.</source>
+        <translation>En tu teléfono, abre A&lt;3A y permite el acceso a notificaciones.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="55"/>
-        <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>En tu teléfono, abre NectarLink y permite el acceso a No molestar.</translation>
+        <source>On your phone, open A&lt;3A and allow Do Not Disturb access.</source>
+        <translation>En tu teléfono, abre A&lt;3A y permite el acceso a No molestar.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="57"/>
-        <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>En tu teléfono, abre NectarLink y permite Modificar ajustes del sistema.</translation>
+        <source>On your phone, open A&lt;3A and allow Modify system settings.</source>
+        <translation>En tu teléfono, abre A&lt;3A y permite Modificar ajustes del sistema.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
-        <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>Abre NectarLink en tu teléfono y concede este permiso en Ajustes.</translation>
+        <source>Open A&lt;3A on your phone and grant this permission in Settings.</source>
+        <translation>Abre A&lt;3A en tu teléfono y concede este permiso en Ajustes.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation>Abre Ajustes › Cámara y audio para configurar el complemento de cámara virtual de NectarLink.</translation>
+        <source>Open Settings › Camera &amp; Audio to set up the A&lt;3A virtual camera add-on.</source>
+        <translation>Abre Ajustes › Cámara y audio para configurar el complemento de cámara virtual de A&lt;3A.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
@@ -5895,13 +5895,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="374"/>
-        <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>Grabación de %1, guardada en Downloads/Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads/A3A</source>
+        <translation>Grabación de %1, guardada en Downloads/A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="375"/>
-        <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>Grabación de %1, guardada en Downloads\Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads\A3A</source>
+        <translation>Grabación de %1, guardada en Downloads\A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="376"/>
@@ -5910,13 +5910,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="377"/>
-        <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>Guardado %1 en Downloads/Nectarlink.</translation>
+        <source>Saved %1 to Downloads/A3A.</source>
+        <translation>Guardado %1 en Downloads/A3A.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="378"/>
-        <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>Guardado %1 en Downloads\Nectarlink.</translation>
+        <source>Saved %1 to Downloads\A3A.</source>
+        <translation>Guardado %1 en Downloads\A3A.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="379"/>
@@ -5925,13 +5925,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="380"/>
-        <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>Captura de pantalla de %1, guardada en Downloads/Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads/A3A</source>
+        <translation>Captura de pantalla de %1, guardada en Downloads/A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="381"/>
-        <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>Captura de pantalla de %1, guardada en Downloads\Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads\A3A</source>
+        <translation>Captura de pantalla de %1, guardada en Downloads\A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="382"/>
@@ -5945,8 +5945,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="384"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Configura la depuración inalámbrica en NectarLink en el teléfono para abrir sus aplicaciones aquí.</translation>
+        <source>Set up Wireless debugging in A&lt;3A on the phone to open its apps here.</source>
+        <translation>Configura la depuración inalámbrica en A&lt;3A en el teléfono para abrir sus aplicaciones aquí.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="385"/>
@@ -5955,8 +5955,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="386"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>La aplicación no se abrió en el teléfono. Inténtalo de nuevo o abre NectarLink en el teléfono para comprobar la depuración inalámbrica.</translation>
+        <source>The app didn&apos;t open on the phone. Try again, or open A&lt;3A on the phone to check Wireless debugging.</source>
+        <translation>La aplicación no se abrió en el teléfono. Inténtalo de nuevo o abre A&lt;3A en el teléfono para comprobar la depuración inalámbrica.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="387"/>
@@ -5985,8 +5985,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="392"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>La aplicación de este teléfono aún no comparte su pantalla. Actualiza NectarLink en el teléfono.</translation>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update A&lt;3A on the phone.</source>
+        <translation>La aplicación de este teléfono aún no comparte su pantalla. Actualiza A&lt;3A en el teléfono.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="393"/>
@@ -6003,13 +6003,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="27"/>
-        <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <source>%1 · A&lt;3A</source>
+        <translation>%1 · A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="27"/>
-        <source>Phone screen · NectarLink</source>
-        <translation>Pantalla del teléfono · NectarLink</translation>
+        <source>Phone screen · A&lt;3A</source>
+        <translation>Pantalla del teléfono · A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="697"/>
@@ -6124,8 +6124,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="927"/>
-        <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>Para controlar el teléfono, activa Control desde el PC en los ajustes de NectarLink del teléfono.</translation>
+        <source>To control the phone, turn on Control from your PC in A&lt;3A&apos;s settings on the phone.</source>
+        <translation>Para controlar el teléfono, activa Control desde el PC en los ajustes de A&lt;3A del teléfono.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="936"/>
@@ -6493,8 +6493,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="114"/>
-        <source>Install NectarLink</source>
-        <translation>Instalar NectarLink</translation>
+        <source>Install A&lt;3A</source>
+        <translation>Instalar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="114"/>
@@ -6526,8 +6526,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="196"/>
-        <source>Open NectarLink on your phone</source>
-        <translation>Abre NectarLink en tu teléfono</translation>
+        <source>Open A&lt;3A on your phone</source>
+        <translation>Abre A&lt;3A en tu teléfono</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="196"/>
@@ -6536,8 +6536,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="244"/>
-        <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here.</source>
-        <translation>En tu teléfono, abre NectarLink y elige “Emparejar cerca”. Aparecerá aquí.</translation>
+        <source>On your phone, open A&lt;3A and choose “Pair nearby”. It shows up here.</source>
+        <translation>En tu teléfono, abre A&lt;3A y elige “Emparejar cerca”. Aparecerá aquí.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="274"/>
@@ -6642,8 +6642,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
-        <source>Another build of NectarLink is on this phone</source>
-        <translation>Hay otra compilación de NectarLink en este teléfono</translation>
+        <source>Another build of A&lt;3A is on this phone</source>
+        <translation>Hay otra compilación de A&lt;3A en este teléfono</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
@@ -6682,8 +6682,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="417"/>
-        <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLink necesita Android 8.0 o posterior.</translation>
+        <source>A&lt;3A needs Android 8.0 or newer.</source>
+        <translation>A&lt;3A necesita Android 8.0 o posterior.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="418"/>
@@ -6727,8 +6727,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="426"/>
-        <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>No hay nada que instalar. Abre NectarLink en el teléfono para emparejarlo.</translation>
+        <source>There&apos;s nothing to install. Open A&lt;3A on the phone to pair it.</source>
+        <translation>No hay nada que instalar. Abre A&lt;3A en el teléfono para emparejarlo.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="427"/>
@@ -6740,13 +6740,13 @@ Qué necesitas
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="142"/>
-        <source>Put NectarLink on a phone over USB</source>
-        <translation>Instala NectarLink en un teléfono por USB</translation>
+        <source>Put A&lt;3A on a phone over USB</source>
+        <translation>Instala A&lt;3A en un teléfono por USB</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="150"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>Para teléfonos que bloquean la instalación desde el navegador, o cuando un cable es simplemente más fácil. NectarLink comprueba lo que hace falta y te guía en el resto.</translation>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. A&lt;3A checks what&apos;s needed and walks you through the rest.</source>
+        <translation>Para teléfonos que bloquean la instalación desde el navegador, o cuando un cable es simplemente más fácil. A&lt;3A comprueba lo que hace falta y te guía en el resto.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="168"/>
@@ -6755,8 +6755,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="177"/>
-        <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>El USB está desactivado en esta copia de NectarLink.</translation>
+        <source>USB is turned off for this copy of A&lt;3A.</source>
+        <translation>El USB está desactivado en esta copia de A&lt;3A.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="186"/>
@@ -6765,18 +6765,18 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="188"/>
-        <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>Listas. NectarLink usa la copia que descargó de Google.</translation>
+        <source>Ready. A&lt;3A uses the copy it downloaded from Google.</source>
+        <translation>Listas. A&lt;3A usa la copia que descargó de Google.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="189"/>
-        <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>Listas. NectarLink usa las que ya hay en este PC.</translation>
+        <source>Ready. A&lt;3A uses the ones already on this PC.</source>
+        <translation>Listas. A&lt;3A usa las que ya hay en este PC.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="200"/>
-        <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>Este PC aún no las tiene. NectarLink puede descargarlas de Google: unos 8 MB, guardadas en la carpeta de NectarLink y usadas también para conectar teléfonos por cable.</translation>
+        <source>This PC doesn&apos;t have them yet. A&lt;3A can get them from Google: about 8 MB, kept in A&lt;3A&apos;s own folder, and also used to connect phones over a cable.</source>
+        <translation>Este PC aún no las tiene. A&lt;3A puede descargarlas de Google: unos 8 MB, guardadas en la carpeta de A&lt;3A y usadas también para conectar teléfonos por cable.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="208"/>
@@ -6881,18 +6881,18 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="327"/>
-        <source>Install NectarLink</source>
-        <translation>Instalar NectarLink</translation>
+        <source>Install A&lt;3A</source>
+        <translation>Instalar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="337"/>
-        <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1 viene de sus propias versiones en GitHub y se comprueba antes de enviarlo al teléfono.</translation>
+        <source>A&lt;3A %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>A&lt;3A %1 viene de sus propias versiones en GitHub y se comprueba antes de enviarlo al teléfono.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="338"/>
-        <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink viene de sus propias versiones en GitHub y se comprueba antes de enviarlo al teléfono.</translation>
+        <source>A&lt;3A comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>A&lt;3A viene de sus propias versiones en GitHub y se comprueba antes de enviarlo al teléfono.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="608"/>
@@ -6906,18 +6906,18 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="613"/>
-        <source>NectarLink isn&apos;t on it yet</source>
-        <translation>aún no tiene NectarLink</translation>
+        <source>A&lt;3A isn&apos;t on it yet</source>
+        <translation>aún no tiene A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="615"/>
-        <source>has NectarLink %1, %2 is newer</source>
-        <translation>tiene NectarLink %1, %2 es más reciente</translation>
+        <source>has A&lt;3A %1, %2 is newer</source>
+        <translation>tiene A&lt;3A %1, %2 es más reciente</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="617"/>
-        <source>has NectarLink %1</source>
-        <translation>tiene NectarLink %1</translation>
+        <source>has A&lt;3A %1</source>
+        <translation>tiene A&lt;3A %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="632"/>
@@ -6937,13 +6937,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="653"/>
-        <source>Downloading NectarLink… %1%</source>
-        <translation>Descargando NectarLink… %1%</translation>
+        <source>Downloading A&lt;3A… %1%</source>
+        <translation>Descargando A&lt;3A… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="654"/>
-        <source>Getting NectarLink…</source>
-        <translation>Obteniendo NectarLink…</translation>
+        <source>Getting A&lt;3A…</source>
+        <translation>Obteniendo A&lt;3A…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="656"/>
@@ -6962,8 +6962,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="701"/>
-        <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 está instalado y abriéndose en el teléfono. Termina allí la configuración y luego emparéjalo con este PC desde Inicio.</translation>
+        <source>A&lt;3A %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <translation>A&lt;3A %1 está instalado y abriéndose en el teléfono. Termina allí la configuración y luego emparéjalo con este PC desde Inicio.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="714"/>
@@ -6982,8 +6982,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="763"/>
-        <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>¿Quitar el NectarLink de %1 con todo lo que guarda, incluidos los PC con los que está emparejado? No se puede deshacer.</translation>
+        <source>Remove the A&lt;3A on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <translation>¿Quitar el A&lt;3A de %1 con todo lo que guarda, incluidos los PC con los que está emparejado? No se puede deshacer.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="769"/>
@@ -7010,16 +7010,16 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="430"/>
-        <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>Actualiza NectarLink en %1 para usar su micrófono.</translation>
+        <source>Update A&lt;3A on %1 to use its microphone.</source>
+        <translation>Actualiza A&lt;3A en %1 para usar su micrófono.</translation>
     </message>
 </context>
 <context>
     <name>PhoneSound</name>
     <message>
         <location filename="rust_strings.h" line="431"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</source>
-        <translation>%1 no pudo pedir permiso para compartir su sonido. Comprueba que NectarLink pueda mostrar notificaciones en el teléfono.</translation>
+        <source>%1 couldn&apos;t ask to share its sound. Check that A&lt;3A can show notifications on the phone.</source>
+        <translation>%1 no pudo pedir permiso para compartir su sonido. Comprueba que A&lt;3A pueda mostrar notificaciones en el teléfono.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="432"/>
@@ -7033,8 +7033,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
-        <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>Actualiza NectarLink en %1 para reproducir su sonido aquí.</translation>
+        <source>Update A&lt;3A on %1 to play its sound here.</source>
+        <translation>Actualiza A&lt;3A en %1 para reproducir su sonido aquí.</translation>
     </message>
 </context>
 <context>
@@ -7086,8 +7086,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="444"/>
-        <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>Actualiza NectarLink en %1 para hacer una copia de seguridad de sus fotos.</translation>
+        <source>Update A&lt;3A on %1 to back up its photos.</source>
+        <translation>Actualiza A&lt;3A en %1 para hacer una copia de seguridad de sus fotos.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="445"/>
@@ -7104,8 +7104,8 @@ Qué necesitas
     <name>Photos</name>
     <message>
         <location filename="rust_strings.h" line="447"/>
-        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation>%1 de %2 no se pudieron mover a %3. Están en Downloads\Nectarlink.</translation>
+        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\A3A.</source>
+        <translation>%1 de %2 no se pudieron mover a %3. Están en Downloads\A3A.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="448"/>
@@ -7184,8 +7184,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="463"/>
-        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation>La foto no se pudo copiar. Está en Downloads\Nectarlink.</translation>
+        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\A3A.</source>
+        <translation>La foto no se pudo copiar. Está en Downloads\A3A.</translation>
     </message>
 </context>
 <context>
@@ -7510,8 +7510,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="469"/>
-        <source>Update NectarLink on %1 to play on it.</source>
-        <translation>Actualiza NectarLink en %1 para reproducir en él.</translation>
+        <source>Update A&lt;3A on %1 to play on it.</source>
+        <translation>Actualiza A&lt;3A en %1 para reproducir en él.</translation>
     </message>
 </context>
 <context>
@@ -7751,8 +7751,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="478"/>
-        <source>Send to %1 with NectarLink</source>
-        <translation>Enviar a %1 con NectarLink</translation>
+        <source>Send to %1 with A&lt;3A</source>
+        <translation>Enviar a %1 con A&lt;3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="479"/>
@@ -8230,13 +8230,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="971"/>
-        <source>NectarLink follows the system unless you pick one.</source>
-        <translation>NectarLink usa el idioma del sistema a menos que elijas uno.</translation>
+        <source>A&lt;3A follows the system unless you pick one.</source>
+        <translation>A&lt;3A usa el idioma del sistema a menos que elijas uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="972"/>
-        <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>NectarLink usa el idioma de Windows a menos que elijas uno.</translation>
+        <source>A&lt;3A follows Windows unless you pick one.</source>
+        <translation>A&lt;3A usa el idioma de Windows a menos que elijas uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="980"/>
@@ -8491,8 +8491,8 @@ Qué necesitas
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="29"/>
         <location filename="../qml/pages/SettingsPage.qml" line="3665"/>
-        <source>Support NectarLink</source>
-        <translation>Apoyar NectarLink</translation>
+        <source>Support A&lt;3A</source>
+        <translation>Apoyar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="29"/>
@@ -8526,8 +8526,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="594"/>
-        <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation>Hace que el texto y todo lo demás sea más grande. Se aplica cuando reinicias NectarLink.</translation>
+        <source>Makes text and everything else bigger. Applies when you restart A&lt;3A.</source>
+        <translation>Hace que el texto y todo lo demás sea más grande. Se aplica cuando reinicias A&lt;3A.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1233"/>
@@ -9418,8 +9418,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3519"/>
-        <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <source>A&lt;3A %1</source>
+        <translation>A&lt;3A %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3522"/>
@@ -9481,8 +9481,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3666"/>
-        <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLink es gratuito y de código abierto. Si te hace los días un poco más fáciles, puedes ayudar a que siga adelante. ¡Gracias!</translation>
+        <source>A&lt;3A is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <translation>A&lt;3A es gratuito y de código abierto. Si te hace los días un poco más fáciles, puedes ayudar a que siga adelante. ¡Gracias!</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3671"/>
@@ -9496,8 +9496,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3749"/>
-        <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>El teléfono pide permiso una vez para permitir el acceso a este PC. NectarLink también necesita acceso a todos los archivos o a esta carpeta en Solo carpetas seleccionadas.</translation>
+        <source>The phone asks once to let this PC in. A&lt;3A there also needs All files access, or this folder under Selected folders only.</source>
+        <translation>El teléfono pide permiso una vez para permitir el acceso a este PC. A&lt;3A también necesita acceso a todos los archivos o a esta carpeta en Solo carpetas seleccionadas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3752"/>
@@ -9579,8 +9579,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3928"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>Redes Wi-Fi a las que se ha conectado este PC. El sistema conserva sus contraseñas; NectarLink nunca las ve.</translation>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; A&lt;3A never sees them.</source>
+        <translation>Redes Wi-Fi a las que se ha conectado este PC. El sistema conserva sus contraseñas; A&lt;3A nunca las ve.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3929"/>
@@ -9589,8 +9589,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3931"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>Redes Wi-Fi a las que se ha conectado este PC. Windows conserva sus contraseñas; NectarLink nunca las ve.</translation>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; A&lt;3A never sees them.</source>
+        <translation>Redes Wi-Fi a las que se ha conectado este PC. Windows conserva sus contraseñas; A&lt;3A nunca las ve.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3932"/>
@@ -9744,8 +9744,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="486"/>
-        <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>No se pudo desinstalar NectarLink: %1</translation>
+        <source>Couldn&apos;t uninstall A&lt;3A: %1</source>
+        <translation>No se pudo desinstalar A&lt;3A: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="487"/>
@@ -9774,8 +9774,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="492"/>
-        <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>Falta el desinstalador. Reinstala NectarLink y luego desinstálalo.</translation>
+        <source>The uninstaller is missing. Reinstall A&lt;3A, then uninstall it.</source>
+        <translation>Falta el desinstalador. Reinstala A&lt;3A y luego desinstálalo.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="493"/>
@@ -9802,18 +9802,18 @@ Qué necesitas
     <name>SetupWindow</name>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="51"/>
-        <source>Uninstall NectarLink</source>
-        <translation>Desinstalar NectarLink</translation>
+        <source>Uninstall A&lt;3A</source>
+        <translation>Desinstalar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="51"/>
-        <source>NectarLink Setup</source>
-        <translation>Instalación de NectarLink</translation>
+        <source>A&lt;3A Setup</source>
+        <translation>Instalación de A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="67"/>
-        <source>Install NectarLink in</source>
-        <translation>Instalar NectarLink en</translation>
+        <source>Install A&lt;3A in</source>
+        <translation>Instalar A&lt;3A en</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="120"/>
@@ -9825,13 +9825,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="187"/>
-        <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <source>A&lt;3A</source>
+        <translation>A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="216"/>
-        <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>No se pudo desinstalar NectarLink</translation>
+        <source>Couldn&apos;t uninstall A&lt;3A</source>
+        <translation>No se pudo desinstalar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="216"/>
@@ -9840,28 +9840,28 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="218"/>
-        <source>Uninstalling NectarLink</source>
-        <translation>Desinstalando NectarLink</translation>
+        <source>Uninstalling A&lt;3A</source>
+        <translation>Desinstalando A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="219"/>
-        <source>Updating NectarLink</source>
-        <translation>Actualizando NectarLink</translation>
+        <source>Updating A&lt;3A</source>
+        <translation>Actualizando A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Installing NectarLink</source>
-        <translation>Instalando NectarLink</translation>
+        <source>Installing A&lt;3A</source>
+        <translation>Instalando A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="221"/>
-        <source>Uninstall NectarLink?</source>
-        <translation>¿Desinstalar NectarLink?</translation>
+        <source>Uninstall A&lt;3A?</source>
+        <translation>¿Desinstalar A&lt;3A?</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="236"/>
-        <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>Sentimos que te vayas. Se desinstalará NectarLink y se eliminarán sus ajustes y emparejamientos en este PC. Los archivos recibidos permanecerán en %1.</translation>
+        <source>Sorry to see you go. This uninstalls A&lt;3A and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <translation>Sentimos que te vayas. Se desinstalará A&lt;3A y se eliminarán sus ajustes y emparejamientos en este PC. Los archivos recibidos permanecerán en %1.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="238"/>
@@ -9910,8 +9910,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="298"/>
-        <source>Keep NectarLink</source>
-        <translation>Conservar NectarLink</translation>
+        <source>Keep A&lt;3A</source>
+        <translation>Conservar A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="356"/>
@@ -9941,18 +9941,18 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="469"/>
-        <source>NectarLink is uninstalled</source>
-        <translation>NectarLink se ha desinstalado</translation>
+        <source>A&lt;3A is uninstalled</source>
+        <translation>A&lt;3A se ha desinstalado</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="469"/>
-        <source>NectarLink is ready</source>
-        <translation>NectarLink está listo</translation>
+        <source>A&lt;3A is ready</source>
+        <translation>A&lt;3A está listo</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="481"/>
         <source>Your received files are still in %1. Thanks for giving it a try.</source>
-        <translation>Los archivos recibidos siguen en %1. Gracias por probar NectarLink.</translation>
+        <translation>Los archivos recibidos siguen en %1. Gracias por probar A&lt;3A.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="482"/>
@@ -9971,13 +9971,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="531"/>
-        <source>Open NectarLink</source>
-        <translation>Abrir NectarLink</translation>
+        <source>Open A&lt;3A</source>
+        <translation>Abrir A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="591"/>
-        <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLink se instala en Archivos de programa, o en la carpeta que elijas, para todos los usuarios de este PC. El instalador también:</translation>
+        <source>A&lt;3A goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <translation>A&lt;3A se instala en Archivos de programa, o en la carpeta que elijas, para todos los usuarios de este PC. El instalador también:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="593"/>
@@ -9992,7 +9992,7 @@ Qué necesitas
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="594"/>
         <source>adds a Start menu shortcut, and a desktop one if you leave that ticked, and starts it with Windows (turn this off in Settings)</source>
-        <translation>añade un acceso directo al menú Inicio y, si mantienes la opción marcada, otro al escritorio; además inicia NectarLink con Windows (puedes desactivarlo en Ajustes)</translation>
+        <translation>añade un acceso directo al menú Inicio y, si mantienes la opción marcada, otro al escritorio; además inicia A&lt;3A con Windows (puedes desactivarlo en Ajustes)</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="595"/>
@@ -10014,8 +10014,8 @@ Qué necesitas
     <name>ShelfWindow</name>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarLink Shelf</source>
-        <translation>NectarLink Shelf</translation>
+        <source>A&lt;3A Shelf</source>
+        <translation>A&lt;3A Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="53"/>
@@ -10210,8 +10210,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarLink?</source>
-        <translation>¿Estás disfrutando de NectarLink?</translation>
+        <source>Enjoying A&lt;3A?</source>
+        <translation>¿Estás disfrutando de A&lt;3A?</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="321"/>
@@ -10238,13 +10238,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="498"/>
-        <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>En el teléfono, permite a NectarLink acceder a todos los archivos.</translation>
+        <source>On the phone, allow All files access for A&lt;3A.</source>
+        <translation>En el teléfono, permite a A&lt;3A acceder a todos los archivos.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="499"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>En el teléfono, activa en NectarLink la opción para explorar su almacenamiento desde el Explorador de archivos.</translation>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in A&lt;3A.</source>
+        <translation>En el teléfono, activa en A&lt;3A la opción para explorar su almacenamiento desde el Explorador de archivos.</translation>
     </message>
 </context>
 <context>
@@ -10712,8 +10712,8 @@ Qué necesitas
     <name>Transfers</name>
     <message>
         <location filename="rust_strings.h" line="529"/>
-        <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation>Acepta en NectarLink para guardar en Downloads\Nectarlink</translation>
+        <source>Accept in A&lt;3A to save to Downloads\A3A</source>
+        <translation>Acepta en A&lt;3A para guardar en Downloads\A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="530"/>
@@ -10722,13 +10722,13 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="531"/>
-        <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation>De %1, abierto desde Downloads\Nectarlink</translation>
+        <source>From %1, opened from Downloads\A3A</source>
+        <translation>De %1, abierto desde Downloads\A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="532"/>
-        <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation>De %1, guardado en Downloads\Nectarlink</translation>
+        <source>From %1, saved in Downloads\A3A</source>
+        <translation>De %1, guardado en Downloads\A3A</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="533"/>
@@ -10755,28 +10755,28 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="537"/>
-        <source>NectarLink %1 is available</source>
-        <translation>NectarLink %1 está disponible</translation>
+        <source>A&lt;3A %1 is available</source>
+        <translation>A&lt;3A %1 está disponible</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="538"/>
-        <source>NectarLink %1 is available.</source>
-        <translation>NectarLink %1 está disponible.</translation>
+        <source>A&lt;3A %1 is available.</source>
+        <translation>A&lt;3A %1 está disponible.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="539"/>
-        <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLink sigue en la versión que tenías. Inténtalo de nuevo desde Ajustes.</translation>
+        <source>A&lt;3A is still on the version you had. Try again from Settings.</source>
+        <translation>A&lt;3A sigue en la versión que tenías. Inténtalo de nuevo desde Ajustes.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="540"/>
-        <source>NectarLink is up to date.</source>
-        <translation>NectarLink está actualizado.</translation>
+        <source>A&lt;3A is up to date.</source>
+        <translation>A&lt;3A está actualizado.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="541"/>
-        <source>NectarLink is updated to %1</source>
-        <translation>NectarLink se ha actualizado a %1</translation>
+        <source>A&lt;3A is updated to %1</source>
+        <translation>A&lt;3A se ha actualizado a %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="542"/>
@@ -10815,8 +10815,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="rust_strings.h" line="549"/>
-        <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>La actualización está instalada. Reinicia NectarLink para usarla.</translation>
+        <source>The update is installed. Restart A&lt;3A to use it.</source>
+        <translation>La actualización está instalada. Reinicia A&lt;3A para usarla.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="550"/>
@@ -11010,8 +11010,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1554"/>
-        <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>Mantén NectarLink disponible en la bandeja del sistema al iniciar sesión.</translation>
+        <source>Keep A&lt;3A ready in the system tray when you sign in.</source>
+        <translation>Mantén A&lt;3A disponible en la bandeja del sistema al iniciar sesión.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1612"/>
@@ -11055,8 +11055,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Te damos la bienvenida a NectarLink</translation>
+        <source>Welcome to A&lt;3A</source>
+        <translation>Te damos la bienvenida a A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -11065,8 +11065,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarLink on your phone</source>
-        <translation>Instala NectarLink en tu teléfono</translation>
+        <source>Install A&lt;3A on your phone</source>
+        <translation>Instala A&lt;3A en tu teléfono</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -11105,8 +11105,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>Escanea el código QR desde la aplicación NectarLink para Android o elige tu teléfono entre los dispositivos cercanos.</translation>
+        <source>Scan the QR code from the A&lt;3A Android app, or pick your phone from nearby devices.</source>
+        <translation>Escanea el código QR desde la aplicación A&lt;3A para Android o elige tu teléfono entre los dispositivos cercanos.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -11255,8 +11255,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1478"/>
-        <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Las notificaciones de NectarLink están desactivadas en la configuración de Windows.</translation>
+        <source>Notifications are off for A&lt;3A in Windows Settings.</source>
+        <translation>Las notificaciones de A&lt;3A están desactivadas en la configuración de Windows.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1493"/>
@@ -11290,8 +11290,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1654"/>
-        <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>Abre la aplicación NectarLink para Android cuando quieras escanear el código QR.</translation>
+        <source>Open the A&lt;3A Android app whenever you are ready to scan the QR code.</source>
+        <translation>Abre la aplicación A&lt;3A para Android cuando quieras escanear el código QR.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1659"/>
@@ -11300,8 +11300,8 @@ Qué necesitas
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1664"/>
-        <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>Explora todas las funciones de NectarLink, consulta los permisos que necesitan y accede directamente a ellas.</translation>
+        <source>Browse every feature in A&lt;3A, see what permissions it needs, and jump straight to it.</source>
+        <translation>Explora todas las funciones de A&lt;3A, consulta los permisos que necesitan y accede directamente a ellas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1741"/>
@@ -11346,13 +11346,13 @@ Qué necesitas
     <name>WelcomePage</name>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Te damos la bienvenida a NectarLink</translation>
+        <source>Welcome to A&lt;3A</source>
+        <translation>Te damos la bienvenida a A&lt;3A</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarLink couldn&apos;t start.</source>
-        <translation>No se pudo iniciar NectarLink.</translation>
+        <source>A&lt;3A couldn&apos;t start.</source>
+        <translation>No se pudo iniciar A&lt;3A.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>

@@ -320,10 +320,10 @@ NativeWindow {
                     : window.phase === "working" ? Setup.step
                     : window.phase === "done"
                     ? (window.removing
-                       ? qsTr("Your received files are still in %1. Thanks for giving it a try.").arg("Downloads\\Nectarlink")
+                       ? qsTr("Your received files are still in %1. Thanks for giving it a try.").arg("Downloads\\A3A")
                        : qsTr("Open it, then pair your phone or another PC."))
                     : window.removing
-                    ? qsTr("Sorry to see you go. This uninstalls %1 and deletes its settings and pairings on this PC. Files you received stay in %2.").arg(window.appName).arg("Downloads\\Nectarlink")
+                    ? qsTr("Sorry to see you go. This uninstalls %1 and deletes its settings and pairings on this PC. Files you received stay in %2.").arg(window.appName).arg("Downloads\\A3A")
                     : Setup.kind === "update"
                     ? qsTr("Update from %1 to %2. Your settings and pairings stay as they are.").arg(Setup.installedVersion).arg(Setup.version)
                     : Setup.kind === "reinstall"

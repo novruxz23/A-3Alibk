@@ -1,5 +1,5 @@
 {
-  description = "NectarLink - Android and Linux PC working as one";
+  description = "A<3A - Android and Linux PC working as one";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -140,13 +140,13 @@ EOF
         apps.default = {
           type = "app";
           program = "${self.packages.${system}.default}/bin/nectarlink-desktop";
-          meta.description = "NectarLink desktop application";
+          meta.description = "A<3A desktop application";
         };
 
         apps.cli = {
           type = "app";
           program = "${self.packages.${system}.default}/bin/nectarlink";
-          meta.description = "NectarLink command-line client";
+          meta.description = "A<3A command-line client";
         };
 
         devShells.default = pkgs.mkShell {

@@ -18,14 +18,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: 52; height: 52
             radius: Theme.radiusMd
-            color: Theme.graphite ? Theme.surfaceContent : Theme.primary
-            Icon {
-                anchors.centerIn: parent
-                width: 26; height: 26
-                path: Icons.mark
-                stroke: 2.4
-                color: Theme.graphite ? Theme.surface : Theme.primaryContent
-            }
+            color: "transparent"
+            Logo { anchors.fill: parent }
         }
         Column {
             width: parent.width
@@ -33,7 +27,7 @@ Item {
             Txt {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("Welcome to NectarLink")
+                text: qsTr("Welcome to A<3A")
                 role: "displaySmall"
             }
             Txt {
@@ -43,7 +37,7 @@ Item {
                 role: "body"
                 muted: true
                 text: page.status === "failed"
-                      ? qsTr("NectarLink couldn't start.")
+                      ? qsTr("A<3A couldn't start.")
                       : qsTr("Your phone and this PC, together. Pair once and they find each other from then on.")
             }
         }

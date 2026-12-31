@@ -824,10 +824,10 @@ mod imp {
                 };
                 match started {
                     Ok(capture) => return Ok((client, capture, 48_000, 2, 16)),
-                    Err(e) => tracing::info!(error = %e, "can't capture without NectarLink's own sound"),
+                    Err(e) => tracing::info!(error = %e, "can't capture without A<3A's own sound"),
                 }
             }
-            Err(e) => tracing::info!(error = %e, "can't capture without NectarLink's own sound"),
+            Err(e) => tracing::info!(error = %e, "can't capture without A<3A's own sound"),
         }
         // SAFETY: WASAPI loopback initialization on the default render endpoint.
         unsafe {
@@ -1026,7 +1026,7 @@ mod imp {
             };
 
             let (ours, ours_capture, _, _, ours_bits) = open_capture(true).expect("a capture");
-            assert_eq!(ours_bits, 16, "the capture without NectarLink's own sound opened");
+            assert_eq!(ours_bits, 16, "the capture without A<3A's own sound opened");
             // SAFETY: the whole output, as before this change.
             let (all, all_capture, all_bits) = unsafe {
                 let enumerator: IMMDeviceEnumerator =
@@ -1064,7 +1064,7 @@ mod imp {
                 let _ = ours.Stop();
                 let _ = all.Stop();
             }
-            eprintln!("whole output {everything}, without NectarLink {without_us}");
+            eprintln!("whole output {everything}, without A<3A {without_us}");
             assert!(everything > 0.001, "the whole output didn't pick the tone up: {everything}");
             assert!(without_us < everything / 10.0, "own sound got through: {without_us} vs {everything}");
         }

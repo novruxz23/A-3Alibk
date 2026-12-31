@@ -45,13 +45,13 @@ SetCompressor /SOLID zlib
 
 ; APP names the install folder, registry keys and the firewall rule; DISPLAY is
 ; the name people see.
-!define APP "Nectarlink"
+!define APP "A3A"
 ; "<" can't be in a shortcut's name, so the shortcuts say A3A Link.
-!define DISPLAY "A3A Link"
+!define DISPLAY "A3A"
 !define EXE "nectarlink-desktop.exe"
-!define SETUP_EXE "Nectarlink Setup.exe"
+!define SETUP_EXE "A3A Setup.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
-!define FIREWALL_RULE "Nectarlink"
+!define FIREWALL_RULE "A3A"
 
 Name "${DISPLAY}"
 OutFile "${OUTFILE}"
@@ -194,6 +194,7 @@ FunctionEnd
     ${If} $R0 >= 25
       ; Other users' copies, or one that's stuck.
       nsExec::Exec 'taskkill /F /IM ${EXE}'
+      nsExec::Exec 'taskkill /F /IM FilmGecesi.exe'
       Sleep 500
       ${Break}
     ${EndIf}
@@ -355,7 +356,7 @@ Section "Install"
       ${If} $INSTDIR != $PreviousDir
         Call CreateLockedInstallDir
         ${If} ${Errors}
-          !insertmacro Progress "error Setup couldn't make that folder safe for NectarLink. Choose another folder."
+          !insertmacro Progress "error Setup couldn't make that folder safe for A3A. Choose another folder."
           SetErrorLevel 2
           Quit
         ${EndIf}
@@ -389,7 +390,11 @@ Section "Install"
   ; Phones reach this PC over UDP (QUIC) and find it with mDNS.
   !insertmacro Progress "step firewall"
   nsExec::Exec 'netsh advfirewall firewall delete rule name="${FIREWALL_RULE}"'
-  nsExec::Exec 'netsh advfirewall firewall add rule name="${FIREWALL_RULE}" dir=in action=allow program="$INSTDIR\${EXE}" enable=yes profile=private,domain description="Lets paired phones connect to NectarLink."'
+  ; Windows keeps old icons cached: tell Explorer to draw them again.
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+  nsExec::Exec 'netsh advfirewall firewall add rule name="${FIREWALL_RULE}" dir=in action=allow program="$INSTDIR\${EXE}" enable=yes profile=any description="Lets paired phones connect to A3A."'
+  ; The chat site's calls (WebRTC) run in the web engine's own process.
+  nsExec::Exec 'netsh advfirewall firewall add rule name="${FIREWALL_RULE}" dir=in action=allow program="$INSTDIR\QtWebEngineProcess.exe" enable=yes profile=any description="Lets paired phones connect to A3A."'
 
   ; Updates without an administrator prompt: a task that runs this app as
   ; SYSTEM to install a newer release (desktop/app/src/updater.rs). Only
@@ -399,7 +404,7 @@ Section "Install"
   ; setup stuck at this step.
   !insertmacro Progress "step updates"
   ; Offline build: no update task. Removes one left by an earlier install.
-  nsExec::Exec 'schtasks /Delete /TN "Nectarlink Update" /F'
+  nsExec::Exec 'schtasks /Delete /TN "A3A Update" /F'
 
   !insertmacro Progress "step shortcuts"
   CreateShortCut "$SMPROGRAMS\${DISPLAY}.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 "" "" "Your phone, on your PC"
@@ -433,7 +438,7 @@ Section "Install"
 
   WriteRegStr HKLM "Software\${APP}" "InstallDir" "$INSTDIR"
   WriteRegDWORD HKLM "Software\${APP}" "AdminOnlyFolder" $AdminOnly
-  WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "${DISPLAY}"
+  WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "A<3A"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayVersion" "${DISPLAY_VERSION}"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "A3A Link"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\${EXE}"
@@ -468,9 +473,9 @@ Section "Uninstall"
   ${EndIf}
 
   !insertmacro Progress "step cleanup"
-  nsExec::Exec 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { Get-AppxPackage -Name \"Nectarlink.Desktop\" -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}"'
+  nsExec::Exec 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { Get-AppxPackage -Name \"A3A.Desktop\" -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}"'
   nsExec::Exec 'netsh advfirewall firewall delete rule name="${FIREWALL_RULE}"'
-  nsExec::Exec 'schtasks /Delete /TN "Nectarlink Update" /F'
+  nsExec::Exec 'schtasks /Delete /TN "A3A Update" /F'
   ; Users can write here, so only our own files go, and the folders only
   ; when empty: a recursive delete as administrator could follow a junction.
   Delete "$APPDATA\${APP}\updates\*.exe"
@@ -495,6 +500,7 @@ Section "Uninstall"
     RMDir /r "$INSTDIR\Assets"
     Delete "$INSTDIR\sparse-package.log"
     Delete "$INSTDIR\update.log"
+    RMDir /r "$INSTDIR\film"
     Delete "$INSTDIR\uninstall.exe"
   ${EndIf}
 

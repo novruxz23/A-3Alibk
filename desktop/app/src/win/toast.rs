@@ -36,7 +36,7 @@ use windows::{
 };
 
 /// The app's AppUserModelID: toasts are grouped and attributed by it.
-pub const AUMID: &str = "Nectarlink.Desktop";
+pub const AUMID: &str = "A3A.Desktop";
 
 /// What the user did with a toast.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -217,7 +217,7 @@ fn register(icon: &Path) -> windows::core::Result<()> {
         }
         .ok()
     };
-    let result = set("DisplayName", "NectarLink").and_then(|()| set("IconUri", &icon.to_string_lossy()));
+    let result = set("DisplayName", "A<3A").and_then(|()| set("IconUri", &icon.to_string_lossy()));
     // SAFETY: the key was opened above.
     unsafe {
         let _ = RegCloseKey(key);

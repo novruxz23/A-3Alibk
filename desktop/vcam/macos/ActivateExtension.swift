@@ -21,7 +21,7 @@ final class ExtensionDelegate: NSObject, OSSystemExtensionRequestDelegate {
 
     func requestNeedsUserApproval(_ request: OSSystemExtensionRequest) {
         fputs(
-            "NectarLink Camera Extension requires approval in System Settings -> General -> Login Items & Extensions -> Camera Extensions.\n",
+            "A<3A Camera Extension requires approval in System Settings -> General -> Login Items & Extensions -> Camera Extensions.\n",
             stderr
         )
     }

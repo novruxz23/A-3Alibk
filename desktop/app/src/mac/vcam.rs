@@ -110,7 +110,7 @@ pub fn register_hklm() -> Result<(), String> {
     };
     let Some(helper) = activation_helper_path() else {
         return Err(
-            "Camera Extension activation helper is missing; activate from a signed NectarLink.app bundle."
+            "Camera Extension activation helper is missing; activate from a signed A<3A.app bundle."
                 .into(),
         );
     };
@@ -141,7 +141,7 @@ pub fn unregister_hklm() -> Result<(), String> {
     }
     let Some(helper) = activation_helper_path() else {
         return Err(
-            "Camera Extension deactivation requires a signed NectarLink.app bundle or System Settings -> Login Items & Extensions."
+            "Camera Extension deactivation requires a signed A<3A.app bundle or System Settings -> Login Items & Extensions."
                 .into(),
         );
     };
@@ -266,9 +266,9 @@ enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
     fn find_extension_bundle_in_app_layout() {
         let root = std::env::temp_dir().join(format!("nl_vcam_bundle_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        let macos_dir = root.join("NectarLink.app/Contents/MacOS");
+        let macos_dir = root.join("A<3A.app/Contents/MacOS");
         let sysx_dir =
-            root.join("NectarLink.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
+            root.join("A<3A.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
         std::fs::create_dir_all(&macos_dir).unwrap();
         std::fs::create_dir_all(&sysx_dir).unwrap();
 

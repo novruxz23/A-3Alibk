@@ -497,7 +497,7 @@ impl Tray {
                 cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
                 lpfnWndProc: Some(window_proc),
                 hInstance: instance.into(),
-                lpszClassName: w!("Nectarlink.TrayWindow"),
+                lpszClassName: w!("A3A.TrayWindow"),
                 ..Default::default()
             };
             // Registering twice (a second Tray) fails harmlessly.
@@ -507,8 +507,8 @@ impl Tray {
             // power and setting broadcasts.
             let hwnd = CreateWindowExW(
                 WS_EX_TOOLWINDOW | WINDOW_EX_STYLE(0),
-                w!("Nectarlink.TrayWindow"),
-                w!("Nectarlink"),
+                w!("A3A.TrayWindow"),
+                w!("A3A"),
                 WS_POPUP,
                 0,
                 0,

@@ -78,7 +78,7 @@ pub fn start(device: DeviceId) {
             end(device);
             show_message(match e {
                 nectarlink_core::Error::Unsupported => {
-                    tr!("Calls", "This phone doesn't let NectarLink reach its calls' sound.")
+                    tr!("Calls", "This phone doesn't let A<3A reach its calls' sound.")
                 }
                 nectarlink_core::Error::NotFound => tr!("Calls", "That call is over."),
                 e => describe(&e),

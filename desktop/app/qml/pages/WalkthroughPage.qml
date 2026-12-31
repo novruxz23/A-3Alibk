@@ -18,7 +18,7 @@ FocusScope {
 
     readonly property int totalSteps: 7
     // Matches the APK name on the GitHub release (see .github/workflows/release.yml).
-    readonly property string adbCommand: "adb install -r Nectarlink-" + AppController.version + "-android.apk"
+    readonly property string adbCommand: "adb install -r A3A-" + AppController.version + "-android.apk"
     property int step: Math.max(0, Math.min(totalSteps - 1, Preferences.walkthroughStep))
     property alias currentStep: walkthrough.step
 
@@ -94,9 +94,9 @@ FocusScope {
     ]
 
     readonly property var stepTitles: [
-        qsTr("Welcome to NectarLink"),
+        qsTr("Welcome to A<3A"),
         qsTr("Your data stays on your devices"),
-        qsTr("Install NectarLink on your phone"),
+        qsTr("Install A<3A on your phone"),
         qsTr("Pair your phone and PC"),
         qsTr("Choose what to share"),
         qsTr("Optional setup"),
@@ -107,7 +107,7 @@ FocusScope {
         qsTr("Your Android phone and your PC, working together on your local network."),
         qsTr("No accounts, no cloud servers, and no telemetry."),
         qsTr("Get the Android app from GitHub Releases or install the APK over USB."),
-        qsTr("Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices."),
+        qsTr("Scan the QR code from the A<3A Android app, or pick your phone from nearby devices."),
         qsTr("Safe features are on by default. Higher-trust access stays off until you turn it on."),
         qsTr("Three quick checks so notifications and discovery work reliably on your PC."),
         qsTr("Reopen it from Settings or the Command Palette.")
@@ -962,47 +962,12 @@ FocusScope {
 
                                     Txt {
                                         Layout.fillWidth: true
-                                        text: qsTr("Open the latest GitHub Release on your phone or copy the release link.")
+                                        text: qsTr("Install the A<3A APK you built on your phone.")
                                         role: "caption"
                                         color: Theme.surfaceContentVariant
                                         wrapMode: Text.WordWrap
                                     }
 
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 8
-
-                                        Button {
-                                            text: qsTr("Open release page")
-                                            iconPath: Icons.openExternal
-                                            variant: "tonal"
-                                            size: "sm"
-                                            Accessible.name: qsTr("Open Android release page in browser")
-                                            onClicked: Qt.openUrlExternally("https://github.com/thtbee/nectarlink/releases/latest")
-                                        }
-
-                                        Button {
-                                            id: copyUrlBtn
-                                            property bool copied: false
-                                            text: copied ? qsTr("Copied link") : qsTr("Copy link")
-                                            iconPath: copied ? Icons.check : Icons.copy
-                                            variant: "outline"
-                                            size: "sm"
-                                            Accessible.name: qsTr("Copy Android release URL")
-                                            onClicked: {
-                                                AppController.copyText("https://github.com/thtbee/nectarlink/releases/latest")
-                                                copied = true
-                                                resetCopyUrlTimer.restart()
-                                            }
-                                            Timer {
-                                                id: resetCopyUrlTimer
-                                                interval: 2000
-                                                onTriggered: copyUrlBtn.copied = false
-                                            }
-                                        }
-
-                                        Item { Layout.fillWidth: true }
-                                    }
                                 }
                             }
 
@@ -1475,7 +1440,7 @@ FocusScope {
                                                     : qsTr("Enabled in Windows Settings."))
                                                 : (Qt.platform.os === "linux"
                                                     ? qsTr("Notifications are muted or Do Not Disturb is active.")
-                                                    : qsTr("Notifications are off for NectarLink in Windows Settings."))
+                                                    : qsTr("Notifications are off for A<3A in Windows Settings."))
                                             role: "caption"
                                             color: Theme.surfaceContentVariant
                                             wrapMode: Text.WordWrap
@@ -1551,7 +1516,7 @@ FocusScope {
 
                                         Txt {
                                             Layout.fillWidth: true
-                                            text: qsTr("Keep NectarLink ready in the system tray when you sign in.")
+                                            text: qsTr("Keep A<3A ready in the system tray when you sign in.")
                                             role: "caption"
                                             color: Theme.surfaceContentVariant
                                             wrapMode: Text.WordWrap
@@ -1651,7 +1616,7 @@ FocusScope {
                                             : qsTr("Pair a phone anytime from Home"),
                                         body: walkthrough.hasPairedDevice
                                             ? qsTr("Your phone is linked and ready on your local network.")
-                                            : qsTr("Open the NectarLink Android app whenever you are ready to scan the QR code.")
+                                            : qsTr("Open the A<3A Android app whenever you are ready to scan the QR code.")
                                     },
                                     {
                                         icon: Icons.search,
@@ -1661,7 +1626,7 @@ FocusScope {
                                     {
                                         icon: Icons.book,
                                         title: qsTr("Features guide"),
-                                        body: qsTr("Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.")
+                                        body: qsTr("Browse every feature in A<3A, see what permissions it needs, and jump straight to it.")
                                     }
                                 ]
 

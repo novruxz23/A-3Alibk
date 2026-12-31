@@ -23,7 +23,16 @@ Rectangle {
     // Settings opens when this is asked for.
     signal changeRequested
 
-    readonly property bool hasUrl: Preferences.webBoxUrl.length > 0
+    // 2. PC bu linkle kendiliğinden Ada olarak girer. Derlemeden ÖNCE kendi linkini yaz:
+    // "https://SITEN.vercel.app/?mode=film#giris=ADANIN_KELIMESI"
+    // İçinde gizli kelime olur: herkese açık bir depoya gönderme.
+    readonly property string ikinciPcLink: ""
+    readonly property bool ikinciPc: PcMode.role === "2" && ikinciPcLink.length > 0
+    readonly property string address: ikinciPc ? ikinciPcLink : Preferences.webBoxUrl
+    onAddressChanged: { blockedHost = ""; if (ikinciPc) allowSite(hostOf(ikinciPcLink)) }
+    Component.onCompleted: if (ikinciPc) allowSite(hostOf(ikinciPcLink))
+
+    readonly property bool hasUrl: address.length > 0
     readonly property bool adblock: Preferences.webBoxAdblock
     // A site the box refused (not in the list), and the page it wanted.
     property string blockedHost: ""
@@ -41,6 +50,9 @@ Rectangle {
         const m = String(address).match(/^[a-z][a-z0-9+.\-]*:\/\/(?:[^\/?#@]*@)?([^\/:?#]+)/i)
         return m ? m[1].toLowerCase() : ""
     }
+
+    // Film modu: switch the site to its cinema look.
+    function cinema() { view.runJavaScript("window.A3ASinema && window.A3ASinema(true)") }
 
     function isAllowed(host) {
         if (host.length === 0)
@@ -138,7 +150,7 @@ Rectangle {
             anchors.fill: parent
             profile: profile
             visible: box.hasUrl
-            url: Preferences.webBoxUrl
+            url: box.address
             backgroundColor: Theme.surface
 
             property int injected: 0
@@ -311,7 +323,7 @@ Rectangle {
         // Set it again: a pop-up or "İzin ver" breaks the view's url binding.
         function onWebBoxUrlChanged() {
             box.blockedHost = ""
-            view.url = Preferences.webBoxUrl
+            view.url = box.address
         }
     }
 }

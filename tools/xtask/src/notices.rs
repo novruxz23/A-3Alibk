@@ -51,7 +51,7 @@ pub fn run(args: &[&str]) -> Result<()> {
     let crates = shipped_crates(&metadata)?;
 
     let mut text = String::new();
-    writeln!(text, "NectarLink for Windows: third-party notices")?;
+    writeln!(text, "A<3A for Windows: third-party notices")?;
     writeln!(text, "{}", "=".repeat(43))?;
     writeln!(
         text,

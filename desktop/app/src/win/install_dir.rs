@@ -30,7 +30,7 @@ use windows::{
 use crate::{i18n::tr, setup::Placement};
 
 /// The folder the app goes into inside the one the user picks.
-pub const FOLDER_NAME: &str = "Nectarlink";
+pub const FOLDER_NAME: &str = "A3A";
 
 /// Longest install folder accepted: the app's deepest file adds about 90
 /// characters, and it has to stay under Windows' 260.
@@ -254,19 +254,19 @@ mod tests {
 
     #[test]
     fn the_app_goes_in_its_own_folder() {
-        assert_eq!(target_dir(Path::new(r"D:\")), Path::new(r"D:\Nectarlink"));
-        assert_eq!(target_dir(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\Nectarlink"));
+        assert_eq!(target_dir(Path::new(r"D:\")), Path::new(r"D:\A3A"));
+        assert_eq!(target_dir(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\A3A"));
         assert_eq!(target_dir(Path::new(r"D:\Apps\nectarlink")), Path::new(r"D:\Apps\nectarlink"));
         assert!(default_dir().ends_with(FOLDER_NAME));
     }
 
     #[test]
     fn only_local_drive_paths_have_a_letter() {
-        assert_eq!(drive_letter(Path::new(r"d:\Apps\Nectarlink")), Some('D'));
-        assert_eq!(drive_letter(Path::new(r"\\server\share\Nectarlink")), None);
-        assert_eq!(drive_letter(Path::new(r"\\?\D:\Nectarlink")), None);
-        assert_eq!(drive_letter(Path::new(r"D:Nectarlink")), None);
-        assert_eq!(drive_letter(Path::new(r"Apps\Nectarlink")), None);
+        assert_eq!(drive_letter(Path::new(r"d:\Apps\A3A")), Some('D'));
+        assert_eq!(drive_letter(Path::new(r"\\server\share\A3A")), None);
+        assert_eq!(drive_letter(Path::new(r"\\?\D:\A3A")), None);
+        assert_eq!(drive_letter(Path::new(r"D:A3A")), None);
+        assert_eq!(drive_letter(Path::new(r"Apps\A3A")), None);
     }
 
     #[test]

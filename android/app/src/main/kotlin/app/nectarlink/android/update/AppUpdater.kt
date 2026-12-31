@@ -686,7 +686,7 @@ class AppUpdater(context: Context) {
                 // A stalled connection fails soon, so the download resumes on a fresh one.
                 readTimeout = 20_000
                 instanceFollowRedirects = true
-                setRequestProperty("User-Agent", "Nectarlink/${BuildConfig.VERSION_NAME} (Android)")
+                setRequestProperty("User-Agent", "A3A/${BuildConfig.VERSION_NAME} (Android)")
                 setRequestProperty("Accept", "application/vnd.github+json, application/octet-stream")
                 if (from > 0) setRequestProperty("Range", "bytes=$from-")
                 if (etag != null && etag.length <= 200 && '\r' !in etag && '\n' !in etag) {
@@ -763,7 +763,7 @@ class AppUpdater(context: Context) {
             if (!isNewer(version, current)) return null
             val files = feed.getJSONArray("files")
             val apk = (0 until files.length()).map { files.getJSONObject(it) }
-                .firstOrNull { it.getString("name").endsWith("-android.apk") && it.getString("name").startsWith("Nectarlink-") }
+                .firstOrNull { it.getString("name").endsWith("-android.apk") && it.getString("name").startsWith("A3A-") }
                 ?: return null
             return Update(
                 version = version,

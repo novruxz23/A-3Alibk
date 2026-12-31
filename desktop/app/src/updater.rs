@@ -89,7 +89,7 @@ impl Update {
 }
 
 /// The scheduled task the installer registers (see the module docs).
-pub const TASK: &str = "Nectarlink Update";
+pub const TASK: &str = "A3A Update";
 /// What the task runs: `nectarlink-desktop.exe --update-service`.
 pub const SERVICE_ARG: &str = "--update-service";
 /// How long nobody may have used the PC before an update installs by itself.
@@ -289,7 +289,7 @@ pub fn check_now(told: bool) -> Option<String> {
             if new {
                 announce(&update);
             }
-            Some(tr!("Updater", "NectarLink %1 is available.", update.title()))
+            Some(tr!("Updater", "A<3A %1 is available.", update.title()))
         }
         Ok(None) => {
             // Nothing newer on this channel now (it may have just changed):
@@ -297,7 +297,7 @@ pub fn check_now(told: bool) -> Option<String> {
             if found().take().is_some() {
                 core_host::host().hub.update(|_| Changes::UPDATE);
             }
-            told.then(|| tr!("Updater", "NectarLink is up to date."))
+            told.then(|| tr!("Updater", "A<3A is up to date."))
         }
         Err(e) => {
             tracing::info!(error = %e, "couldn't check for updates");
@@ -310,9 +310,9 @@ fn announce(update: &Update) {
     toast::show(toast::Toast {
         device: TOAST_GROUP.into(),
         key: update.version.clone(),
-        title: tr!("Updater", "NectarLink %1 is available", update.title()),
+        title: tr!("Updater", "A<3A %1 is available", update.title()),
         body: tr!("Updater", "Update now, or later from Settings."),
-        attribution: "NectarLink".into(),
+        attribution: "A<3A".into(),
         icon: None,
         image: None,
         actions: vec![(ACTION_UPDATE.into(), "Update".into())],
@@ -414,7 +414,7 @@ fn feed_update(found: &feed::Feed, current: &str) -> Option<Update> {
 /// a file name under %TEMP%: a plain name only, never a path.
 fn is_installer_name(name: &str, suffix: &str) -> bool {
     name.ends_with(suffix)
-        && (name.starts_with("Nectarlink-")
+        && (name.starts_with("A3A-")
             || name.starts_with("nectarlink_")
             || name.starts_with("nectarlink-"))
         && feed::is_plain_name(name)
@@ -687,7 +687,7 @@ fn staging_dir() -> PathBuf {
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
         .unwrap_or_else(|| PathBuf::from(r"C:\ProgramData"))
-        .join("Nectarlink")
+        .join("A3A")
         .join("updates")
 }
 
@@ -869,14 +869,14 @@ fn relauncher_script(exe: &str, version: &str, arguments: &str) -> String {
         format!("Start-Process -FilePath '{exe}' -ArgumentList '{arguments}'")
     };
     format!(
-        "$key = 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Nectarlink'\n\
+        "$key = 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\A3A'\n\
          $log = Join-Path (Split-Path -Parent '{exe}') 'update.log'\n\
          $since = Get-Date\n\
          $deadline = $since.AddMinutes(10)\n\
          Start-Sleep -Seconds 3\n\
          while ((Get-Date) -lt $deadline) {{\n\
            $installed = (Get-ItemProperty -Path $key -Name DisplayVersion -ErrorAction SilentlyContinue).DisplayVersion\n\
-           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'Nectarlink-*-setup' }}\n\
+           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'A3A-*-setup' }}\n\
            if ($installed -and $installed -ne '{version}' -and -not $running) {{ break }}\n\
            $logged = Get-Item -LiteralPath $log -ErrorAction SilentlyContinue\n\
            if ($logged -and $logged.LastWriteTime -gt $since -and -not $running) {{\n\
@@ -970,7 +970,7 @@ pub fn run_service() -> ExitCode {
                 .args([
                     "-e",
                     "-c",
-                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Nectarlink-*/install.sh && [ -x \"$1\" ] && \"$1\"",
+                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/A3A-*/install.sh && [ -x \"$1\" ] && \"$1\"",
                     "sh",
                 ])
                 .arg(&path)
@@ -1084,7 +1084,7 @@ fn install_with_prompt(update: &Update, staged: &Path) -> Result<(), String> {
         tr!("Updater", "The update couldn't be started. Try again.")
     };
     let expected = expected_hash(update).map_err(|e| e.for_user())?;
-    let dir = std::env::temp_dir().join("Nectarlink update");
+    let dir = std::env::temp_dir().join("A3A update");
     let path: PathBuf = dir.join(&update.installer_name);
     std::fs::create_dir_all(&dir)
         .and_then(|()| match std::fs::remove_file(&path) {
@@ -1151,7 +1151,7 @@ dst=\"$dir/nectarlink-update.tar.gz\"\n\
 install -m 0600 -o 0 -g 0 \"$1\" \"$dst\"\n\
 printf '%s  %s\\n' \"$2\" \"$dst\" | sha256sum -c --status -\n\
 tar -C \"$dir\" -xzf \"$dst\"\n\
-set -- \"$dir\"/Nectarlink-*/install.sh\n\
+set -- \"$dir\"/A3A-*/install.sh\n\
 [ -x \"$1\" ] && \"$1\"\n";
 
 /// Starts the new version once this one has quit. If that can't be arranged
@@ -1161,7 +1161,7 @@ set -- \"$dir\"/Nectarlink-*/install.sh\n\
 fn relaunch_after_install(exe: &Path, version: &str) -> Result<(), String> {
     spawn_relauncher(exe, version, true).map_err(|e| {
         tracing::warn!(error = e, "installed, but can't start the new version");
-        tr!("Updater", "The update is installed. Restart NectarLink to use it.")
+        tr!("Updater", "The update is installed. Restart A<3A to use it.")
     })
 }
 
@@ -1259,7 +1259,7 @@ fn install_with_prompt(update: &Update, staged: &Path) -> Result<(), String> {
                 .args([
                     "-e",
                     "-c",
-                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Nectarlink-*/install.sh && [ -x \"$1\" ] && \"$1\"",
+                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/A3A-*/install.sh && [ -x \"$1\" ] && \"$1\"",
                     "sh",
                 ])
                 .arg(staged)
@@ -1319,7 +1319,7 @@ pub fn announce_update(previous: String, shown: bool) {
     tracing::info!(from = previous, to = current, "updated");
     after_start(
         shown,
-        tr!("Updater", "NectarLink is updated to %1", current),
+        tr!("Updater", "A<3A is updated to %1", current),
         tr!("Updater", "Your phone reconnects on its own."),
     );
 }
@@ -1331,7 +1331,7 @@ pub fn announce_update_failed(shown: bool) {
     after_start(
         shown,
         tr!("Updater", "The update didn't install"),
-        tr!("Updater", "NectarLink is still on the version you had. Try again from Settings."),
+        tr!("Updater", "A<3A is still on the version you had. Try again from Settings."),
     );
 }
 
@@ -1347,7 +1347,7 @@ fn after_start(shown: bool, title: String, body: String) {
             key: "updated".into(),
             title,
             body,
-            attribution: "NectarLink".into(),
+            attribution: "A<3A".into(),
             icon: None,
             image: None,
             actions: Vec::new(),
@@ -1388,17 +1388,17 @@ mod tests {
             prerelease: false,
             assets: vec![
                 Asset {
-                    name: "Nectarlink-9.0.0-x64-setup.exe".into(),
+                    name: "A3A-9.0.0-x64-setup.exe".into(),
                     browser_download_url: "https://github.com/thtbee/nectarlink/releases/download/v9/setup"
                         .into(),
                 },
                 Asset {
-                    name: "Nectarlink-9.0.0-arm64-setup.exe".into(),
+                    name: "A3A-9.0.0-arm64-setup.exe".into(),
                     browser_download_url:
                         "https://github.com/thtbee/nectarlink/releases/download/v9/setup-arm64".into(),
                 },
                 Asset {
-                    name: "Nectarlink-9.0.0-x86_64.AppImage".into(),
+                    name: "A3A-9.0.0-x86_64.AppImage".into(),
                     browser_download_url:
                         "https://github.com/thtbee/nectarlink/releases/download/v9/appimage-x64".into(),
                 },
@@ -1413,7 +1413,7 @@ mod tests {
                         "https://github.com/thtbee/nectarlink/releases/download/v9/rpm-x86_64".into(),
                 },
                 Asset {
-                    name: "Nectarlink-9.0.0-aarch64.AppImage".into(),
+                    name: "A3A-9.0.0-aarch64.AppImage".into(),
                     browser_download_url:
                         "https://github.com/thtbee/nectarlink/releases/download/v9/appimage-arm64".into(),
                 },
@@ -1428,12 +1428,12 @@ mod tests {
                         "https://github.com/thtbee/nectarlink/releases/download/v9/rpm-aarch64".into(),
                 },
                 Asset {
-                    name: "Nectarlink-9.0.0-linux-x86_64.tar.gz".into(),
+                    name: "A3A-9.0.0-linux-x86_64.tar.gz".into(),
                     browser_download_url:
                         "https://github.com/thtbee/nectarlink/releases/download/v9/tarball-x64".into(),
                 },
                 Asset {
-                    name: "Nectarlink-9.0.0-linux-aarch64.tar.gz".into(),
+                    name: "A3A-9.0.0-linux-aarch64.tar.gz".into(),
                     browser_download_url:
                         "https://github.com/thtbee/nectarlink/releases/download/v9/tarball-arm64".into(),
                 },
@@ -1461,17 +1461,17 @@ mod tests {
     #[test]
     fn the_relauncher_waits_for_another_version_then_opens_the_app() {
         let script = relauncher_script(
-            r"C:\Program Files\Nectarlink\nectarlink-desktop.exe",
+            r"C:\Program Files\A3A\nectarlink-desktop.exe",
             "0.2.0",
             "--minimized --updated",
         );
         // Any other version counts: the task installs the latest, not the one asked for.
         assert!(script.contains("$installed -and $installed -ne '0.2.0'"));
-        assert!(script.contains("Nectarlink-*-setup"));
+        assert!(script.contains("A3A-*-setup"));
         assert!(script.contains(
-            r"Start-Process -FilePath 'C:\Program Files\Nectarlink\nectarlink-desktop.exe' -ArgumentList '--minimized --updated'"
+            r"Start-Process -FilePath 'C:\Program Files\A3A\nectarlink-desktop.exe' -ArgumentList '--minimized --updated'"
         ));
-        let shown = relauncher_script(r"C:\Program Files\Nectarlink\nectarlink-desktop.exe", "0.2.0", "");
+        let shown = relauncher_script(r"C:\Program Files\A3A\nectarlink-desktop.exe", "0.2.0", "");
         assert!(!shown.contains("-ArgumentList"));
     }
 
@@ -1496,13 +1496,13 @@ mod tests {
     fn the_relauncher_refuses_paths_and_versions_that_could_break_its_quotes() {
         let odd = Path::new(r"C:\Program Files\it's\nectarlink-desktop.exe");
         assert!(spawn_relauncher(odd, "0.2.0", false).is_err());
-        let fine = Path::new(r"C:\Program Files\Nectarlink\nectarlink-desktop.exe");
+        let fine = Path::new(r"C:\Program Files\A3A\nectarlink-desktop.exe");
         assert!(spawn_relauncher(fine, "0.2.0'; Remove-Item x; '", false).is_err());
     }
 
     #[test]
     fn installer_names_that_are_not_plain_file_names_are_refused() {
-        for name in [r"..\..\evil-x64-setup.exe", "Nectarlink-9/../x-x64-setup.exe", "evil-x64-setup.exe"] {
+        for name in [r"..\..\evil-x64-setup.exe", "A3A-9/../x-x64-setup.exe", "evil-x64-setup.exe"] {
             let mut r = release("v9.0.0");
             r.assets[0].name = name.into();
             assert!(newer_release_for(r, "0.0.1", "-x64-setup.exe").is_none(), "{name}");
@@ -1520,7 +1520,7 @@ mod tests {
         assert_eq!(
             (arm64.installer_name.as_str(), arm64.installer_url.as_str()),
             (
-                "Nectarlink-9.0.0-arm64-setup.exe",
+                "A3A-9.0.0-arm64-setup.exe",
                 "https://github.com/thtbee/nectarlink/releases/download/v9/setup-arm64"
             )
         );
@@ -1550,7 +1550,7 @@ mod tests {
         assert_eq!(
             (appimage.installer_name.as_str(), appimage.installer_url.as_str()),
             (
-                "Nectarlink-9.0.0-x86_64.AppImage",
+                "A3A-9.0.0-x86_64.AppImage",
                 "https://github.com/thtbee/nectarlink/releases/download/v9/appimage-x64"
             )
         );
@@ -1566,17 +1566,17 @@ mod tests {
         {
             let (appimage_name, deb_name, rpm_name, tarball_name) = if cfg!(target_arch = "aarch64") {
                 (
-                    "Nectarlink-9.0.0-aarch64.AppImage",
+                    "A3A-9.0.0-aarch64.AppImage",
                     "nectarlink_9.0.0_arm64.deb",
                     "nectarlink-9.0.0-1.aarch64.rpm",
-                    "Nectarlink-9.0.0-linux-aarch64.tar.gz",
+                    "A3A-9.0.0-linux-aarch64.tar.gz",
                 )
             } else {
                 (
-                    "Nectarlink-9.0.0-x86_64.AppImage",
+                    "A3A-9.0.0-x86_64.AppImage",
                     "nectarlink_9.0.0_amd64.deb",
                     "nectarlink-9.0.0-1.x86_64.rpm",
-                    "Nectarlink-9.0.0-linux-x86_64.tar.gz",
+                    "A3A-9.0.0-linux-x86_64.tar.gz",
                 )
             };
             let picked_appimage = newer_release_linux(release("v9.0.0"), "0.0.1", true).unwrap();
@@ -1614,8 +1614,8 @@ mod tests {
     #[test]
     fn finds_the_installer_hash() {
         let hash = "a".repeat(64);
-        let sums = format!("{hash}  Nectarlink-9.0.0-x64-setup.exe\n{}  other.txt\n", "b".repeat(64));
-        assert_eq!(listed_hash(&sums, "Nectarlink-9.0.0-x64-setup.exe"), Some(hash));
+        let sums = format!("{hash}  A3A-9.0.0-x64-setup.exe\n{}  other.txt\n", "b".repeat(64));
+        assert_eq!(listed_hash(&sums, "A3A-9.0.0-x64-setup.exe"), Some(hash));
         assert_eq!(listed_hash(&sums, "missing.exe"), None);
         assert_eq!(listed_hash(&format!("{}  *x.exe", "C".repeat(64)), "x.exe"), Some("c".repeat(64)));
     }

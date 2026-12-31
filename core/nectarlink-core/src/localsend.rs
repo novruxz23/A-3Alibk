@@ -460,7 +460,7 @@ impl LocalSendState {
                 tracing::info!(
                     port = configured_port,
                     error = %e,
-                    "LocalSend TCP port is in use by another app; NectarLink will still discover and send to LocalSend peers"
+                    "LocalSend TCP port is in use by another app; A<3A will still discover and send to LocalSend peers"
                 );
                 None
             }
@@ -659,7 +659,7 @@ fn build_our_multicast_dto(shared: &Shared, port: u16, announce: bool) -> Multic
     MulticastDto {
         alias: device.name,
         version: LOCALSEND_PROTOCOL_VERSION.into(),
-        device_model: device.model.or_else(|| Some("NectarLink".into())),
+        device_model: device.model.or_else(|| Some("A<3A".into())),
         device_type: Some(device_kind_str(device.kind).into()),
         fingerprint: shared.localsend.identity.fingerprint.clone(),
         port,
@@ -676,7 +676,7 @@ fn build_our_info_dto(shared: &Shared) -> InfoDto {
     InfoDto {
         alias: device.name,
         version: LOCALSEND_PROTOCOL_VERSION.into(),
-        device_model: device.model.or_else(|| Some("NectarLink".into())),
+        device_model: device.model.or_else(|| Some("A<3A".into())),
         device_type: Some(device_kind_str(device.kind).into()),
         fingerprint: shared.localsend.identity.fingerprint.clone(),
         port: Some(port),
@@ -2162,7 +2162,7 @@ async fn write_http_request<S: AsyncWrite + Unpin>(
 ) -> Result<()> {
     let ct_header = content_type.map(|ct| format!("Content-Type: {ct}\r\n")).unwrap_or_default();
     let req = format!(
-        "{method} {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: Nectarlink/0.1\r\n{ct_header}Content-Length: {}\r\nConnection: close\r\n\r\n",
+        "{method} {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: A3A/0.1\r\n{ct_header}Content-Length: {}\r\nConnection: close\r\n\r\n",
         body.len()
     );
     stream.write_all(req.as_bytes()).await.map_err(|_| Error::Offline)?;

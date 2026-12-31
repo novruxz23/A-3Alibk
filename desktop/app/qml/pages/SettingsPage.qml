@@ -650,7 +650,7 @@ Item {
                             width: parent.width
                             iconPath: Icons.palette
                             title: qsTr("App size")
-                            description: qsTr("Makes text and everything else bigger. Applies when you restart NectarLink.")
+                            description: qsTr("Makes text and everything else bigger. Applies when you restart A<3A.")
                             Segmented {
                                 options: [
                                     { value: 100, label: "100%" },
@@ -1027,8 +1027,8 @@ Item {
                             iconPath: Icons.globe
                             title: qsTr("Language")
                             description: Qt.platform.os === "linux"
-                                ? qsTr("NectarLink follows the system unless you pick one.")
-                                : qsTr("NectarLink follows Windows unless you pick one.")
+                                ? qsTr("A<3A follows the system unless you pick one.")
+                                : qsTr("A<3A follows Windows unless you pick one.")
                             Segmented {
                                 readonly property var other: page.languages.find(
                                     (l) => l.code === Preferences.language && l.code !== "en")
@@ -3468,6 +3468,19 @@ Item {
                         Divider { width: parent.width }
                         ListRow {
                             width: parent.width
+                            visible: Qt.platform.os === "windows"
+                            iconPath: Icons.laptop
+                            title: qsTr("Film modu demo")
+                            description: qsTr("İkinci PC olmadan dene.")
+                            Button {
+                                text: qsTr("Aç")
+                                size: "sm"
+                                variant: "tonal"
+                                onClicked: AppController.openFilmDemo()
+                            }
+                        }
+                        ListRow {
+                            width: parent.width
                             iconPath: Icons.globe
                             title: qsTr("Kutunun adresi")
                             description: qsTr("Yazıp Enter'a bas. Boş bırakırsan adres silinir.")
@@ -3774,7 +3787,7 @@ Item {
                         ListRow {
                             width: parent.width
                             iconPath: Icons.desktop
-                            title: qsTr("NectarLink %1").arg(AppController.version)
+                            title: qsTr("A<3A %1").arg(AppController.version)
                             description: AppController.updateStatus.length > 0
                                          ? AppController.updateStatus
                                          : qsTr("This PC: %1").arg(AppController.deviceName)
@@ -3978,7 +3991,7 @@ Item {
                 wrapMode: Text.WordWrap
                 role: "body"
                 muted: true
-                text: qsTr("The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.")
+                text: qsTr("The phone asks once to let this PC in. A<3A there also needs All files access, or this folder under Selected folders only.")
             }
 
             Txt { text: qsTr("Folder on the phone"); role: "label" }
@@ -4157,10 +4170,10 @@ Item {
                 muted: true
                 text: Qt.platform.os === "linux"
                     ? (hotspotSheet.networks.length > 0
-                        ? qsTr("Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.")
+                        ? qsTr("Wi-Fi networks this PC has joined before. Your system keeps their passwords; A<3A never sees them.")
                         : qsTr("This PC hasn't saved any Wi-Fi networks yet. Join the phone's hotspot once from your system Wi-Fi list first."))
                     : (hotspotSheet.networks.length > 0
-                        ? qsTr("Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.")
+                        ? qsTr("Wi-Fi networks this PC has joined before. Windows keeps their passwords; A<3A never sees them.")
                         : qsTr("This PC hasn't saved any Wi-Fi networks yet. Join the phone's hotspot once from Windows' Wi-Fi list first."))
             }
             // A PC can have saved dozens of networks: the list scrolls.

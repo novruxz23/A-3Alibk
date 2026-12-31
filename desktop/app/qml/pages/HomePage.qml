@@ -247,7 +247,7 @@ Item {
     Flickable {
         id: homeFlick
         anchors.fill: parent
-        contentHeight: column.height + Theme.contentPadding * 2
+        contentHeight: column.height + Theme.contentPadding + 8
         boundsBehavior: Flickable.StopAtBounds
         clip: true
 
@@ -256,7 +256,7 @@ Item {
             readonly property real maxContentWidth: 1680
             width: Math.min(parent.width - Theme.contentPadding * 2, maxContentWidth)
             x: Math.round((parent.width - width) / 2)
-            y: Theme.contentPadding
+            y: 8
             spacing: Theme.gutter
 
             // Gentle "What's new" banner for returning or upgraded users.
@@ -351,12 +351,9 @@ Item {
                             glowColor: Theme.dark ? Qt.rgba(1.0, 0.62, 0.18, 0.70) : Qt.rgba(1.0, 0.72, 0.37, 0.75)
                             origin: Qt.point(width / 2, height / 2)
                         }
-                        Icon {
+                        Logo {
                             anchors.centerIn: parent
-                            width: 22; height: 22
-                            path: Icons.mark
-                            stroke: 2.2
-                            color: Theme.dark ? "#FFB95F" : "#8A5100"
+                            width: 32; height: 32
                         }
                     }
                     Column {
@@ -1663,9 +1660,59 @@ Item {
                 visible: AppController.localsendEnabled && page.localsendPeers.length > 0
             }
 
+            // Pano and Film side by side; stacked when the column is narrow.
+            Grid {
+                id: modeRow
+                width: parent.width
+                visible: PcMode.role === "1" && home.peerIsPc
+                readonly property bool pair: width >= 400 && Qt.platform.os === "windows"
+                readonly property real cell: pair ? (width - spacing) / 2 : width
+                columns: pair ? 2 : 1
+                spacing: Theme.gutter
+
+                // ---- Pano modu: while it is on, what you copy on this PC goes to the 2nd PC. ----
+                Card {
+                    id: panoCard
+                    width: modeRow.cell
+                    padding: 8
+                    visible: PcMode.role === "1" && home.peerIsPc
+                    ActionTile {
+                        compact: true
+                        width: parent.width
+                        deviceOnline: home.online
+                        title: qsTr("Pano modu")
+                        subtitle: Preferences.autoClipboard ? qsTr("Açık · kopyaladığın 2. PC'ye gider") : qsTr("Açınca kopyaladıkların 2. PC'ye gider")
+                        iconPath: Icons.clipboard
+                        feature: home.feature("pair.clipboard")
+                        active: Preferences.autoClipboard
+                        onClicked: Preferences.autoClipboard = !Preferences.autoClipboard
+                    }
+                }
+
+                // ---- Film modu: opens Film Gecesi (the separate film app) as the 1st PC.
+                // The 2nd PC's copy is already waiting and pops up by itself. ----
+                Card {
+                    id: filmCard
+                    width: modeRow.cell
+                    padding: 8
+                    visible: PcMode.role === "1" && home.peerIsPc && Qt.platform.os === "windows"
+                    ActionTile {
+                        compact: true
+                        width: parent.width
+                        deviceOnline: true
+                        title: qsTr("Film modu")
+                        subtitle: qsTr("Film Gecesi'ni açar")
+                        iconPath: Icons.laptop
+                        feature: ({ state: "available" })
+                        onClicked: { page.Window.window.siteCinema(); AppController.openFilm(false) }
+                    }
+                }
+            }
+
             // ---- Notifications ----
             Card {
                 id: feed
+                padding: 12
                 visible: PcMode.role !== "2"
                 width: parent.width
                 readonly property var state: home.feature("notifications.mirror")
@@ -1863,48 +1910,6 @@ Item {
                             }
                         }
                     }
-                }
-            }
-
-            // ---- Pano modu: while it is on, what you copy on this PC goes to the 2nd PC. ----
-            Card {
-                id: panoCard
-                width: parent.width
-                visible: PcMode.role === "1" && home.peerIsPc
-                ActionTile {
-                    width: parent.width
-                    deviceOnline: home.online
-                    title: qsTr("Pano modu")
-                    subtitle: Preferences.autoClipboard ? qsTr("Açık · kopyaladığın 2. PC'ye gider") : qsTr("Açınca kopyaladıkların 2. PC'ye gider")
-                    iconPath: Icons.clipboard
-                    feature: home.feature("pair.clipboard")
-                    active: Preferences.autoClipboard
-                    onClicked: Preferences.autoClipboard = !Preferences.autoClipboard
-                }
-            }
-
-            // ---- Film modu: this PC's mouse is copied to the 2nd PC, whose screen shows in a
-            // small window on top. Ends with the window's X, this button, or Ctrl+F+G. ----
-            Card {
-                id: filmCard
-                width: parent.width
-                visible: PcMode.role === "1" && home.peerIsPc && Qt.platform.os === "windows"
-                readonly property bool on: {
-                    try {
-                        return JSON.parse(Mirror.windows).some(w => w.device === home.deviceId && w.sync === true)
-                    } catch (e) {
-                        return false
-                    }
-                }
-                ActionTile {
-                    width: parent.width
-                    deviceOnline: home.online
-                    title: qsTr("Film modu")
-                    subtitle: filmCard.on ? qsTr("Açık · Ctrl+F+G ile kapat") : qsTr("2. PC, fareni aynı yerde taklit eder")
-                    iconPath: Icons.laptop
-                    feature: ({ state: home.online ? "available" : "unavailable" })
-                    active: filmCard.on
-                    onClicked: Mirror.toggleSync(home.deviceId)
                 }
             }
         }
@@ -2582,31 +2587,6 @@ Item {
             // Site box (where Type on phone was): one web page in a rounded frame.
             // The address and the allowed sites are in Settings. It's loaded on its own, so a missing Qt WebEngine only
             // takes this box with it.
-            Loader {
-                id: siteBoxLoader
-                width: parent.width
-                // Reaches the bottom of the window, never shorter than 380.
-                readonly property real topInPage: {
-                    let y = 0
-                    for (let it = siteBoxLoader; it && it !== homeFlick.contentItem; it = it.parent)
-                        y += it.y
-                    return y
-                }
-                height: item ? Math.max(380, homeFlick.height - topInPage - Theme.contentPadding) : 0
-                source: "qrc:/qt/qml/app/nectarlink/qml/components/WebBox.qml"
-                onLoaded: item.changeRequested.connect(() => page.Window.window.applyHighlightNavigation("settings:site_box"))
-            }
-            Card {
-                width: parent.width
-                visible: siteBoxLoader.status === Loader.Error
-                Txt {
-                    width: parent.width
-                    wrapMode: Text.WordWrap
-                    role: "bodySmall"
-                    muted: true
-                    text: qsTr("Site kutusu açılamadı: bu kurulumda Qt WebEngine yok.")
-                }
-            }
 
         }
     }
@@ -3115,6 +3095,7 @@ Item {
         property bool sideAlwaysAvailable: false
         property bool playableWhenAddonMissing: false
         property bool queueableWhenOffline: false
+        property bool compact: false
         signal clicked
         signal sideClicked
 
@@ -3123,7 +3104,7 @@ Item {
                                            || (playableWhenAddonMissing && feature.state === "locked" && feature.action === "enableAddon")
                                            || (queueableWhenOffline && (!tile.deviceOnline || feature.state === "unknown") && feature.state !== "locked" && feature.state !== "unsupported"))
 
-        height: (tile.subtitle.length > 0 || !tile.available) ? 96 : 82
+        height: tile.compact ? 64 : (tile.subtitle.length > 0 || !tile.available) ? 96 : 82
         activeFocusOnTab: available
         radius: Theme.radiusLg
         color: tile.active
@@ -3160,10 +3141,12 @@ Item {
             color: tile.ink
             opacity: tap.pressed && tile.available ? 0.08 : 0
         }
-        Column {
+        Grid {
             anchors.fill: parent
-            anchors.margins: 12
+            anchors.margins: tile.compact ? 8 : 12
             spacing: 8
+            columns: tile.compact ? 2 : 1
+            verticalItemAlignment: tile.compact ? Grid.AlignVCenter : Grid.AlignTop
             Rectangle {
                 width: 32; height: 32
                 radius: Theme.graphite ? Theme.radiusSm : Theme.radiusMd
@@ -3183,10 +3166,10 @@ Item {
                 }
             }
             Column {
-                width: parent.width
-                spacing: 2
+                width: tile.compact ? parent.width - 40 : parent.width
+                spacing: tile.compact ? 0 : 2
                 Txt { width: parent.width; text: tile.title; role: "title"; size: 13; elide: Text.ElideRight; color: tile.ink; opacity: tile.available ? 1 : 0.6 }
-                Txt { width: parent.width; visible: tile.available && tile.subtitle.length > 0; text: tile.subtitle; role: "caption"; elide: Text.ElideRight; color: tile.ink; opacity: tile.active ? 0.82 : 0.78 }
+                Txt { width: parent.width; visible: tile.available && tile.subtitle.length > 0; text: tile.subtitle; role: "caption"; elide: Text.ElideRight; wrapMode: tile.compact ? Text.WordWrap : Text.NoWrap; maximumLineCount: tile.compact ? 2 : 1; color: tile.ink; opacity: tile.active ? 0.82 : 0.78 }
                 // Capabilities unknown until the device has connected once.
                 Txt {
                     width: parent.width

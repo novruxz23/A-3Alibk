@@ -24,7 +24,7 @@ Window {
     // Recording and a dark phone screen show in the title, where they cover
     // nothing of the app (#340).
     title: [info.app ? qsTr("%1 · %2").arg(info.title).arg(deviceName)
-                     : deviceName.length > 0 ? qsTr("%1 · NectarLink").arg(deviceName) : qsTr("Phone screen · NectarLink"),
+                     : deviceName.length > 0 ? qsTr("%1 · A<3A").arg(deviceName) : qsTr("Phone screen · A<3A"),
             info.recording === true ? qsTr("Recording") : "",
             info.screenOff === true ? qsTr("Phone screen off") : ""].filter(t => t.length > 0).join(" · ")
     color: "black"
@@ -362,7 +362,7 @@ Window {
         fillsNearShape: win.info.app === true
         windowIcon: win.info.icon || ""
         windowAppId: win.info.app && (win.info.pkg || "").length > 0
-            ? "Nectarlink.App." + (win.info.device || "").slice(0, 8) + "." + win.info.pkg
+            ? "A3A.App." + (win.info.device || "").slice(0, 8) + "." + win.info.pkg
             : ""
         focus: true
         acceptsText: win.phase === "showing" && win.canControl
@@ -946,7 +946,7 @@ Window {
             wrapMode: Text.WordWrap
             role: "bodySmall"
             color: "white"
-            text: qsTr("To control the phone, turn on Control from your PC in NectarLink's settings on the phone.")
+            text: qsTr("To control the phone, turn on Control from your PC in A<3A's settings on the phone.")
         }
         Button {
             id: notifyPhoneBtn

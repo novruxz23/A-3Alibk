@@ -5069,7 +5069,7 @@ pub fn init_logging(filter: String) {
     use tracing_subscriber::{EnvFilter, prelude::*};
     let filter = EnvFilter::try_new(&filter).unwrap_or_else(|_| EnvFilter::new("info"));
     #[cfg(target_os = "android")]
-    let layer = paranoid_android::layer("Nectarlink").with_ansi(false);
+    let layer = paranoid_android::layer("A3A").with_ansi(false);
     #[cfg(not(target_os = "android"))]
     let layer = tracing_subscriber::fmt::layer();
     let _ = tracing_subscriber::registry().with(filter).with(layer).try_init();

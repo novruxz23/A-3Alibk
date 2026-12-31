@@ -1810,11 +1810,11 @@ fn sample_storage_tree(root: &std::path::Path) {
         ("Documents/notes.txt", b"Shopping list:\n- Coffee beans\n- Oats\n- Sparkling water\n"),
         (
             "Documents/project-plan.md",
-            b"# NectarLink Storage\n\nBrowse phone files directly in File Explorer.\n",
+            b"# A<3A Storage\n\nBrowse phone files directly in File Explorer.\n",
         ),
         (
             "Download/guide.txt",
-            b"Welcome to NectarLink Phone Storage.\nOpen any file to stream it on demand.\n",
+            b"Welcome to A<3A Phone Storage.\nOpen any file to stream it on demand.\n",
         ),
         (
             "DCIM/Camera/IMG_20260406_184210.jpg",
@@ -2590,10 +2590,10 @@ fn main() -> Result<()> {
 async fn start_node(cli: &Cli) -> Result<Node> {
     let data_dir = match &cli.data_dir {
         Some(dir) => dir.clone(),
-        None => dirs::data_local_dir().context("no local data directory")?.join("Nectarlink").join("cli"),
+        None => dirs::data_local_dir().context("no local data directory")?.join("A3A").join("cli"),
     };
     let name = cli.name.clone().unwrap_or_else(|| {
-        hostname::get().ok().and_then(|h| h.into_string().ok()).unwrap_or_else(|| "NectarLink CLI".into())
+        hostname::get().ok().and_then(|h| h.into_string().ok()).unwrap_or_else(|| "A<3A CLI".into())
     });
     let (kind, os, os_ver) = if cli.as_phone {
         (DeviceKind::Phone, "android".into(), "16".into())
@@ -4321,7 +4321,7 @@ async fn pair(node: &Node) -> Result<()> {
     let link = node.pairing_start_qr().await?;
     let uri = link.to_uri();
     print_qr(&uri);
-    println!("\nScan this code in the NectarLink app, or run on another machine:");
+    println!("\nScan this code in the A<3A app, or run on another machine:");
     println!("  nectarlink join \"{uri}\"\n");
     println!("Waiting for a device (pairing mode ends in 5 minutes)…");
     loop {
@@ -4709,7 +4709,7 @@ async fn play(
         app: app.into(),
         title: Some(if track == 1 { title.to_owned() } else { format!("{title} ({track})") }),
         artist: Some(artist.into()),
-        album: Some("NectarLink Test Album".into()),
+        album: Some("A<3A Test Album".into()),
         playing,
         duration: Some(length),
         position: Some(position),
@@ -5634,7 +5634,7 @@ async fn connect_task_transport(cli: &Cli, device_query: Option<&str>) -> Result
     {
         let desktop_dir = match &cli.data_dir {
             Some(dir) => Some(dir.clone()),
-            None => dirs::data_local_dir().map(|d| d.join("Nectarlink")),
+            None => dirs::data_local_dir().map(|d| d.join("A3A")),
         };
         #[cfg(windows)]
         if let Some(dir) = desktop_dir
@@ -5911,7 +5911,7 @@ mod win_watch {
         let mut hasher = DefaultHasher::new();
         data_dir.to_string_lossy().to_lowercase().hash(&mut hasher);
         let tag = format!("{:016x}", hasher.finish());
-        HSTRING::from(format!(r"Local\Nectarlink.Desktop.Activate.{tag}"))
+        HSTRING::from(format!(r"Local\A3A.Desktop.Activate.{tag}"))
     }
 
     pub fn is_desktop_running(data_dir: &Path) -> bool {

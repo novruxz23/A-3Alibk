@@ -37,9 +37,9 @@ pub const ANDROID_URL: &str = "https://github.com/thtbee/nectarlink/releases/lat
 
 const APP_EXE: &str = if cfg!(windows) { "nectarlink-desktop.exe" } else { "nectarlink-desktop" };
 #[cfg(windows)]
-const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectarlink";
+const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\A3A";
 #[cfg(windows)]
-const SETUP_COPY_NAME: &str = "Nectarlink Uninstall.exe";
+const SETUP_COPY_NAME: &str = "A3A Uninstall.exe";
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -192,7 +192,7 @@ impl Step {
     /// What the window says while this step runs.
     pub fn label(self) -> &'static str {
         match self {
-            Step::Closing => "Closing NectarLink",
+            Step::Closing => "Closing A<3A",
             Step::Files => "Copying files",
             #[cfg(not(target_os = "linux"))]
             Step::Firewall => "Allowing through Windows Firewall",
@@ -259,7 +259,7 @@ pub enum Outcome {
 /// asked to (#102).
 #[cfg(windows)]
 pub fn has_desktop_shortcut() -> bool {
-    crate::win::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("NectarLink.lnk").is_file())
+    crate::win::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("A<3A.lnk").is_file())
 }
 
 #[cfg(not(windows))]
@@ -336,7 +336,7 @@ pub fn install(
             &[
                 "-e",
                 "-c",
-                "dir=$(mktemp -d) && trap 'rm -rf \"$dir\"' EXIT && tar -C \"$dir\" -xzf \"$1\" && set -- \"$dir\"/Nectarlink-*/install.sh && [ -x \"$1\" ] && \"$1\"",
+                "dir=$(mktemp -d) && trap 'rm -rf \"$dir\"' EXIT && tar -C \"$dir\" -xzf \"$1\" && set -- \"$dir\"/A3A-*/install.sh && [ -x \"$1\" ] && \"$1\"",
                 "sh",
                 &path_str,
             ],
@@ -376,7 +376,7 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
     if !uninstaller.is_file() {
         return Outcome::Failed(tr!(
             "Setup",
-            "The uninstaller is missing. Reinstall NectarLink, then uninstall it."
+            "The uninstaller is missing. Reinstall A<3A, then uninstall it."
         ));
     }
     let progress = progress_file("remove");
@@ -443,7 +443,7 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
         }
         Ok(126 | 127) => Outcome::Declined,
         Ok(code) => Outcome::Failed(tr!("Setup", "Uninstall stopped with code %1.", code)),
-        Err(e) => Outcome::Failed(tr!("Setup", "Couldn't uninstall NectarLink: %1", e)),
+        Err(e) => Outcome::Failed(tr!("Setup", "Couldn't uninstall A<3A: %1", e)),
     }
 }
 
@@ -463,7 +463,7 @@ pub fn remove_user_data() {
     if let Err(e) = std::fs::remove_dir_all(&data)
         && e.kind() != std::io::ErrorKind::NotFound
     {
-        tracing::warn!(error = %e, "can't remove all of NectarLink's data");
+        tracing::warn!(error = %e, "can't remove all of A<3A's data");
     }
 }
 
@@ -471,12 +471,12 @@ pub fn remove_user_data() {
 #[cfg(windows)]
 fn user_data_dir() -> Option<PathBuf> {
     let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from)?;
-    local.is_absolute().then(|| local.join("Nectarlink"))
+    local.is_absolute().then(|| local.join("A3A"))
 }
 
 #[cfg(not(windows))]
 fn user_data_dir() -> Option<PathBuf> {
-    dirs::data_local_dir().map(|d| d.join("Nectarlink"))
+    dirs::data_local_dir().map(|d| d.join("A3A"))
 }
 
 /// Runs `program` elevated with `params` and follows `progress` until it
@@ -625,7 +625,7 @@ pub fn hand_over_removal(installed: &Path) -> Result<bool, String> {
     {
         return Ok(false);
     }
-    let copy = temp.join(format!("Nectarlink-uninstall-{}", std::process::id()));
+    let copy = temp.join(format!("A3A-uninstall-{}", std::process::id()));
     copy_tree(installed, &copy).map_err(|e| format!("can't prepare removal: {e}"))?;
     let app = copy.join(APP_EXE);
     let renamed = copy.join(SETUP_COPY_NAME);
@@ -655,7 +655,7 @@ pub fn delete_own_copy_later() {
     let temp = std::env::temp_dir();
     // Only ever a folder this module made under %TEMP%.
     let ours = dir.starts_with(&temp)
-        && dir.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("Nectarlink-uninstall-"));
+        && dir.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("A3A-uninstall-"));
     if !ours {
         return;
     }
@@ -672,7 +672,7 @@ pub fn delete_own_copy_later() {
     let Some(dir) = exe.parent() else { return };
     let temp = std::env::temp_dir();
     let ours = dir.starts_with(&temp)
-        && dir.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("Nectarlink-uninstall-"));
+        && dir.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("A3A-uninstall-"));
     if !ours {
         return;
     }
@@ -740,10 +740,10 @@ mod tests {
     fn a_chosen_folder_goes_last_for_nsis() {
         let progress = Path::new("p.txt");
         assert_eq!(install_params(true, None, progress), "/S /DESKTOP=1 /PROGRESS=p.txt");
-        let placement = Placement { dir: PathBuf::from(r"D:\My Apps\Nectarlink"), admin_only: false };
+        let placement = Placement { dir: PathBuf::from(r"D:\My Apps\A3A"), admin_only: false };
         assert_eq!(
             install_params(false, Some(&placement), progress),
-            r"/S /DESKTOP=0 /PROGRESS=p.txt /ADMINONLY=0 /D=D:\My Apps\Nectarlink"
+            r"/S /DESKTOP=0 /PROGRESS=p.txt /ADMINONLY=0 /D=D:\My Apps\A3A"
         );
     }
 

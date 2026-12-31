@@ -12,7 +12,7 @@ import app.nectarlink
 Window {
     id: zone
 
-    title: qsTr("NectarLink Phone")
+    title: qsTr("A<3A Phone")
     flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
         | Qt.WindowTransparentForInput
     color: "transparent"

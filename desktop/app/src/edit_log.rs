@@ -16,7 +16,7 @@ use std::{
 
 use serde_json::Value;
 
-const LOG_NAME: &str = "NectarLink-degisiklik-kaydi.txt";
+const LOG_NAME: &str = "A<3A-degisiklik-kaydi.txt";
 const OVERRIDES_NAME: &str = "edit-overrides.json";
 
 static ACTIVE: AtomicBool = AtomicBool::new(false);

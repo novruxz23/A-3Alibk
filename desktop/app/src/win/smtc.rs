@@ -118,14 +118,14 @@ fn run(updates: mpsc::Receiver<Option<Shown>>) -> windows::core::Result<()> {
             cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
             lpfnWndProc: Some(window_proc),
             hInstance: instance.into(),
-            lpszClassName: w!("Nectarlink.Media"),
+            lpszClassName: w!("A3A.Media"),
             ..Default::default()
         };
         RegisterClassExW(&class);
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
-            w!("Nectarlink.Media"),
-            w!("NectarLink media"),
+            w!("A3A.Media"),
+            w!("A<3A media"),
             WS_OVERLAPPED,
             0,
             0,

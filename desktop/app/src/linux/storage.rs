@@ -426,7 +426,7 @@ pub fn format_file_uri(path: &Path) -> String {
 pub fn format_gtk_bookmark_line(mount_path: &Path, device_name: &str) -> String {
     let uri = format_file_uri(mount_path);
     let label = sanitize_folder_name(device_name);
-    format!("{uri} {label} (NectarLink)")
+    format!("{uri} {label} (A<3A)")
 }
 
 /// Upserts a NectarLink device bookmark line in the contents of `~/.config/gtk-3.0/bookmarks`.
@@ -487,7 +487,7 @@ fn escape_xml(s: &str) -> String {
 pub fn upsert_xbel_bookmarks_content(existing: &str, mount_path: &Path, device_name: &str) -> String {
     let cleaned = remove_xbel_bookmarks_content(existing, mount_path);
     let uri = escape_xml(&format_file_uri(mount_path));
-    let label = escape_xml(&format!("{} (NectarLink)", sanitize_folder_name(device_name)));
+    let label = escape_xml(&format!("{} (A<3A)", sanitize_folder_name(device_name)));
     let entry = format!(
         " <bookmark href=\"{uri}\" id=\"nectarlink\"><title>{label}</title><info><metadata owner=\"http://freedesktop.org\"><bookmark:icon name=\"smartphone\"/></metadata></info></bookmark>"
     );
@@ -2155,7 +2155,7 @@ pub fn unregister_all() {
         let filtered: Vec<&str> = existing
             .lines()
             .map(str::trim_end)
-            .filter(|line| !line.is_empty() && !line.ends_with(" (NectarLink)"))
+            .filter(|line| !line.is_empty() && !line.ends_with(" (A<3A)"))
             .collect();
         let updated = if filtered.is_empty() { String::new() } else { format!("{}\n", filtered.join("\n")) };
         let _ = fs::write(&bookmarks_file, updated);
@@ -2164,7 +2164,7 @@ pub fn unregister_all() {
         && let Ok(existing) = fs::read_to_string(&xbel_file)
     {
         let updated = remove_xbel_blocks_matching(&existing, |b| {
-            b.contains("id=\"nectarlink\"") || b.contains("(NectarLink)</title>")
+            b.contains("id=\"nectarlink\"") || b.contains("(A<3A)</title>")
         });
         let _ = fs::write(&xbel_file, updated);
     }
@@ -2191,9 +2191,9 @@ mod tests {
 
     #[test]
     fn gtk_bookmark_formatting_upsert_and_removal_preserve_unrelated_entries() {
-        let mount = Path::new("/home/alice/Nectarlink/Pixel 9 Pro");
+        let mount = Path::new("/home/alice/A3A/Pixel 9 Pro");
         let line = format_gtk_bookmark_line(mount, "Pixel 9 Pro");
-        assert_eq!(line, "file:///home/alice/Nectarlink/Pixel%209%20Pro Pixel 9 Pro (NectarLink)");
+        assert_eq!(line, "file:///home/alice/A3A/Pixel%209%20Pro Pixel 9 Pro (A<3A)");
 
         let initial = "file:///home/alice/Documents Documents\nfile:///home/alice/Downloads Downloads\n";
         let with_phone = upsert_gtk_bookmarks_content(initial, mount, "Pixel 9 Pro");
@@ -2206,11 +2206,11 @@ mod tests {
         assert_eq!(
             updated_phone
                 .lines()
-                .filter(|l| l.starts_with("file:///home/alice/Nectarlink/Pixel%209%20Pro"))
+                .filter(|l| l.starts_with("file:///home/alice/A3A/Pixel%209%20Pro"))
                 .count(),
             1
         );
-        assert!(updated_phone.contains("Pixel 9 Pro Renamed (NectarLink)"));
+        assert!(updated_phone.contains("Pixel 9 Pro Renamed (A<3A)"));
 
         let cleaned = remove_gtk_bookmarks_content(&updated_phone, mount);
         assert_eq!(cleaned, initial);
@@ -2218,16 +2218,16 @@ mod tests {
 
     #[test]
     fn xbel_bookmark_upsert_and_removal_preserve_user_places() {
-        let mount = Path::new("/home/alice/Nectarlink/Pixel 9 Pro");
+        let mount = Path::new("/home/alice/A3A/Pixel 9 Pro");
         let initial = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE xbel>\n<xbel xmlns:bookmark=\"http://www.freedesktop.org/standards/desktop-bookmarks\">\n <bookmark href=\"file:///home/alice/Downloads\"><title>Downloads</title></bookmark>\n</xbel>\n";
         let with_phone = upsert_xbel_bookmarks_content(initial, mount, "Pixel 9 Pro");
         assert!(with_phone.contains("href=\"file:///home/alice/Downloads\""));
-        assert!(with_phone.contains("href=\"file:///home/alice/Nectarlink/Pixel%209%20Pro\""));
+        assert!(with_phone.contains("href=\"file:///home/alice/A3A/Pixel%209%20Pro\""));
         assert!(with_phone.contains("<bookmark:icon name=\"smartphone\"/>"));
 
         // Upsert is idempotent.
         let again = upsert_xbel_bookmarks_content(&with_phone, mount, "Pixel 9 Pro");
-        assert_eq!(again.matches("href=\"file:///home/alice/Nectarlink/Pixel%209%20Pro\"").count(), 1);
+        assert_eq!(again.matches("href=\"file:///home/alice/A3A/Pixel%209%20Pro\"").count(), 1);
 
         let cleaned = remove_xbel_bookmarks_content(&again, mount);
         assert!(cleaned.contains("href=\"file:///home/alice/Downloads\""));
@@ -2261,23 +2261,23 @@ mod tests {
 
     #[test]
     fn to_remote_rel_path_converts_linux_mount_paths_to_slash_relative_paths() {
-        let root = Path::new("/home/alice/Nectarlink/Pixel 9");
+        let root = Path::new("/home/alice/A3A/Pixel 9");
         assert_eq!(to_remote_rel_path(root, root), Some(String::new()));
         assert_eq!(
-            to_remote_rel_path(root, Path::new("/home/alice/Nectarlink/Pixel 9/DCIM/Camera/IMG_001.jpg")),
+            to_remote_rel_path(root, Path::new("/home/alice/A3A/Pixel 9/DCIM/Camera/IMG_001.jpg")),
             Some("DCIM/Camera/IMG_001.jpg".to_owned())
         );
-        assert_eq!(to_remote_rel_path(root, Path::new("/home/alice/Nectarlink/OtherPhone/DCIM")), None);
+        assert_eq!(to_remote_rel_path(root, Path::new("/home/alice/A3A/OtherPhone/DCIM")), None);
     }
 
     #[test]
     fn finds_a_mount_left_by_an_earlier_run() {
         let mounts = "sysfs /sys sysfs rw 0 0\n\
-                      nectarlink /home/bee/Nectarlink/Pixel\\0409 fuse.nectarlink rw,nosuid,nodev 0 0\n\
+                      nectarlink /home/bee/A3A/Pixel\\0409 fuse.nectarlink rw,nosuid,nodev 0 0\n\
                       portal /run/user/1000/doc fuse.portal rw 0 0\n";
-        assert!(is_listed_mount(mounts, Path::new("/home/bee/Nectarlink/Pixel 9")));
-        assert!(!is_listed_mount(mounts, Path::new("/home/bee/Nectarlink/Galaxy")));
-        assert!(!is_listed_mount(mounts, Path::new("/run/user/1000/doc")), "only NectarLink's own mounts");
+        assert!(is_listed_mount(mounts, Path::new("/home/bee/A3A/Pixel 9")));
+        assert!(!is_listed_mount(mounts, Path::new("/home/bee/A3A/Galaxy")));
+        assert!(!is_listed_mount(mounts, Path::new("/run/user/1000/doc")), "only A<3A's own mounts");
     }
 
     fn test_spool_dir(name: &str) -> PathBuf {
@@ -2384,7 +2384,7 @@ mod tests {
 
     #[test]
     fn maintains_gtk_bookmarks_idempotently_and_preserves_user_entries() {
-        let mount = Path::new("/home/alice/Nectarlink/Galaxy S24");
+        let mount = Path::new("/home/alice/A3A/Galaxy S24");
         let existing = "file:///home/alice/Music Music\n";
         let once = upsert_gtk_bookmarks_content(existing, mount, "Galaxy S24");
         let twice = upsert_gtk_bookmarks_content(&once, mount, "Galaxy S24");
@@ -2394,8 +2394,8 @@ mod tests {
 
     #[test]
     fn normalize_rel_path_rejects_parent_traversal() {
-        let root = Path::new("/home/alice/Nectarlink/Pixel 9");
-        assert_eq!(to_remote_rel_path(root, Path::new("/home/alice/Nectarlink/Pixel 9/../secret")), None);
+        let root = Path::new("/home/alice/A3A/Pixel 9");
+        assert_eq!(to_remote_rel_path(root, Path::new("/home/alice/A3A/Pixel 9/../secret")), None);
         assert_eq!(parse_cstr(b"..\0"), None);
         assert_eq!(parse_cstr(b".\0"), None);
         assert_eq!(parse_cstr(b"sub/dir\0"), None);

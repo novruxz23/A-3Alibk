@@ -634,13 +634,13 @@ mod imp {
         match runtime.block_on(node.mirror_window_open(peer, open)) {
             Ok(()) => {}
             Err(nectarlink_core::Error::Unsupported) => {
-                show_message(tr!("PcWindow", "Update NectarLink on the phone to show PC windows."));
+                show_message(tr!("PcWindow", "Update A<3A on the phone to show PC windows."));
                 return;
             }
             Err(nectarlink_core::Error::Denied) => {
                 show_message(tr!(
                     "PcWindow",
-                    "The phone can't show the window. Allow \"Display over other apps\" for NectarLink on it."
+                    "The phone can't show the window. Allow \"Display over other apps\" for A<3A on it."
                 ));
                 return;
             }

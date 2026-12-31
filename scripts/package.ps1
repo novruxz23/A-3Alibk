@@ -7,7 +7,7 @@
   1. Builds the release app (unless -SkipBuild).
   2. Stages it with the Qt libraries, plugins, QML modules and translations it
      uses (windeployqt), the Microsoft C++ runtime, and the license notices.
-  3. Packs the folder into target\package\Nectarlink-<version>-x64-setup.exe
+  3. Packs the folder into target\package\A3A-<version>-x64-setup.exe
      with NSIS (unless -StageOnly).
 
   Needs Qt (qmake on PATH, or QT_ROOT_DIR / -QtRoot) and, for the
@@ -82,7 +82,7 @@ if (-not (Test-Path $windeployqt)) {
 }
 if (-not (Test-Path $windeployqt)) { throw "windeployqt not found under $hostKit or $QtRoot; pass -QtRoot" }
 
-$arm64ToolDir = Join-Path $env:LOCALAPPDATA "Nectarlink\dev\qmake-arm64"
+$arm64ToolDir = Join-Path $env:LOCALAPPDATA "A3A\dev\qmake-arm64"
 if ($isArm64) {
     & (Join-Path $PSScriptRoot "qmake-arm64.ps1") -QtRoot $qtBase -OutDir $arm64ToolDir | Out-Null
     $qtpaths = Join-Path $arm64ToolDir 'qtpaths.exe'
@@ -116,7 +116,7 @@ if (-not (Test-Path $vcamDll)) { throw "no release build at $vcamDll" }
 # ---- Stage ----
 Step "Stage"
 $package = Join-Path $root 'target\package'
-$stage = Join-Path $package 'Nectarlink'
+$stage = Join-Path $package 'A3A'
 if (Test-Path $stage) {
     $stagedVcam = Join-Path $stage 'nectarlink_vcam.dll'
     if (Test-Path $stagedVcam) {
@@ -218,6 +218,8 @@ if (-not $crt) { throw "can't find the Visual C++ runtime ($crtArch) to ship" }
 Copy-Item (Join-Path $crt.FullName '*.dll') $stage
 
 # Licenses.
+# Film Gecesi (C#), in its own folder next to the app.
+Invoke-Native "building Film Gecesi" { dotnet publish (Join-Path $root 'desktop\film\FilmTarayici.csproj') -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o (Join-Path $stage 'film') }
 Copy-Item (Join-Path $root 'LICENSE') (Join-Path $stage 'LICENSE.txt')
 Invoke-Native "writing the notices" { cargo xtask notices (Join-Path $stage 'THIRD-PARTY-NOTICES.txt') }
 
@@ -275,7 +277,7 @@ Step "Installer ($Arch)"
 $makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
 if (-not $makensis) { $makensis = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe' }
 if (-not (Test-Path $makensis)) { throw "NSIS (makensis) not found" }
-$out = Join-Path $package "Nectarlink-$version-$Arch-setup.exe"
+$out = Join-Path $package "A3A-$version-$Arch-setup.exe"
 Invoke-Native "makensis" {
     & $makensis /V2 "/DVERSION=$numeric" "/DBUILD=$build" "/DDISPLAY_VERSION=$version" "/DARCH=$Arch" "/DSTAGE=$stage" `
         "/DICON=$($icon.FullName)" "/DOUTFILE=$out" (Join-Path $root 'desktop\installer\nectarlink.nsi')

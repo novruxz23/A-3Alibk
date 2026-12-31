@@ -230,8 +230,8 @@ pub fn fix_firewall(exe: &Path) -> windows::core::Result<bool> {
     let clean_exe = raw_exe.strip_prefix(r"\\?\").unwrap_or(&raw_exe);
     let script = format!(
         "/c netsh advfirewall firewall delete rule name=all dir=in program=\"{clean_exe}\" & \
-         netsh advfirewall firewall delete rule name=\"Nectarlink\" dir=in & \
-         netsh advfirewall firewall add rule name=\"Nectarlink\" dir=in action=allow program=\"{clean_exe}\" \
+         netsh advfirewall firewall delete rule name=\"A3A\" dir=in & \
+         netsh advfirewall firewall add rule name=\"A3A\" dir=in action=allow program=\"{clean_exe}\" \
          enable=yes profile=any"
     );
     let parameters = HSTRING::from(script);

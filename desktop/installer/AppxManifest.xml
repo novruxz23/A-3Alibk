@@ -8,13 +8,13 @@
   IgnorableNamespaces="uap uap10 desktop rescap">
 
   <Identity
-    Name="Nectarlink.Desktop"
+    Name="A3A.Desktop"
     Publisher="CN=The Nectarlink contributors"
     Version="0.0.1.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Nectarlink</DisplayName>
+    <DisplayName>A3A</DisplayName>
     <PublisherDisplayName>The Nectarlink contributors</PublisherDisplayName>
     <Logo>Assets\Square150x150Logo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
@@ -30,19 +30,19 @@
 
   <Applications>
     <Application
-      Id="Nectarlink"
+      Id="A3A"
       Executable="nectarlink-desktop.exe"
       uap10:TrustLevel="mediumIL"
       uap10:RuntimeBehavior="win32App">
       <uap:VisualElements
-        DisplayName="Nectarlink"
+        DisplayName="A3A"
         Description="Your phone, on your PC"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png"
         BackgroundColor="transparent" />
       <Extensions>
         <uap:Extension Category="windows.shareTarget">
-          <uap:ShareTarget Description="Send to your phone with Nectarlink">
+          <uap:ShareTarget Description="Send to your phone with A3A">
             <uap:SupportedFileTypes>
               <uap:SupportsAnyFileType />
             </uap:SupportedFileTypes>

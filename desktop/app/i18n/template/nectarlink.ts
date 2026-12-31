@@ -55,27 +55,27 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="17"/>
-        <source>NectarLink · %1</source>
+        <source>A&lt;3A · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="18"/>
-        <source>NectarLink · %1 devices connected</source>
+        <source>A&lt;3A · %1 devices connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="19"/>
-        <source>NectarLink · 1 device connected</source>
+        <source>A&lt;3A · 1 device connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="20"/>
-        <source>NectarLink · no devices paired</source>
+        <source>A&lt;3A · no devices paired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="21"/>
-        <source>NectarLink · not connected</source>
+        <source>A&lt;3A · not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -85,7 +85,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="23"/>
-        <source>Open NectarLink</source>
+        <source>Open A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -100,7 +100,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="26"/>
-        <source>Quit NectarLink</source>
+        <source>Quit A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -208,7 +208,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/AppsPage.qml" line="94"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
+        <source>Set up Wireless debugging in A&lt;3A on the phone to open its apps here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -454,7 +454,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="54"/>
-        <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
+        <source>This phone doesn&apos;t let A&lt;3A reach its calls&apos; sound.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -834,7 +834,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="67"/>
-        <source>Update NectarLink on %1 to send it images.</source>
+        <source>Update A&lt;3A on %1 to send it images.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1092,7 +1092,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="109"/>
-        <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
+        <source>Opened Recordings folder. Start a voice note in A&lt;3A on %1 to send it here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1267,7 +1267,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="144"/>
-        <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
+        <source>Stream %1&apos;s camera into the A&lt;3A virtual webcam</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1938,12 +1938,12 @@
     <name>Doctor</name>
     <message>
         <location filename="../rust_strings.h" line="194"/>
-        <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <source>%1 Open A&lt;3A on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="195"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. A&lt;3A connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2003,7 +2003,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="207"/>
-        <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
+        <source>A firewall rule blocks incoming A&lt;3A connections. Allow it, and your phone can connect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2073,47 +2073,47 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="221"/>
-        <source>NectarLink can&apos;t show its icon in the top bar</source>
+        <source>A&lt;3A can&apos;t show its icon in the top bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="222"/>
-        <source>NectarLink is in the top bar</source>
+        <source>A&lt;3A is in the top bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="223"/>
-        <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
+        <source>A&lt;3A isn&apos;t allowed through Windows Firewall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="224"/>
-        <source>NectarLink isn&apos;t allowed through the firewall</source>
+        <source>A&lt;3A isn&apos;t allowed through the firewall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="225"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for A&lt;3A, and keep Auto-launch, Secondary launch, and Run in background on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="226"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → A&lt;3A → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="227"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <source>On Oppo / Realme: open Settings → Apps → App management → A&lt;3A → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="228"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <source>On Pixel: open Settings → Apps → See all apps → A&lt;3A → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="229"/>
-        <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
+        <source>On Samsung: open Settings → Apps → A&lt;3A → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure A&lt;3A is never put to sleep.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2123,12 +2123,12 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="231"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → A&lt;3A and choose Unrestricted, and allow Autostart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="232"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → A&lt;3A, turn on Autostart, and set Battery saver to No restrictions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2168,7 +2168,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="240"/>
-        <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <source>Phones on a USB cable connect through adb. A&lt;3A starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2193,7 +2193,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="245"/>
-        <source>The firewall blocks NectarLink</source>
+        <source>The firewall blocks A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2233,7 +2233,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="253"/>
-        <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <source>To connect over a cable, A&lt;3A can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2248,7 +2248,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="256"/>
-        <source>Windows Firewall blocks NectarLink</source>
+        <source>Windows Firewall blocks A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2550,7 +2550,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/FeaturesGuidePage.qml" line="586"/>
-        <source>Every feature in NectarLink, what it needs, and where to find it.</source>
+        <source>Every feature in A&lt;3A, what it needs, and where to find it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2845,7 +2845,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/FeaturesGuidePage.qml" line="260"/>
-        <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <source>Use your phone camera as the A&lt;3A Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3202,10 +3202,10 @@
     <name>Guide</name>
     <message>
         <location filename="../rust_strings.h" line="279"/>
-        <source>1. Install NectarLink on your PC (Windows 11 or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install A&lt;3A on your PC (Windows 11 or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the A&lt;3A Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3279,9 +3279,9 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarLink through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow A&lt;3A through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarLink automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; A&lt;3A automatically sets up a local tunnel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3318,7 +3318,7 @@ Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC sc
     </message>
     <message>
         <location filename="../rust_strings.h" line="299"/>
-        <source>Most NectarLink features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most A&lt;3A features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -3327,7 +3327,7 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
+- A&lt;3A never reads screen text or logs keystrokes through the Accessibility service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3337,7 +3337,7 @@ Assist mode (Android Accessibility Service)
     </message>
     <message>
         <location filename="../rust_strings.h" line="301"/>
-        <source>NectarLink links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>A&lt;3A links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -3352,7 +3352,7 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="../rust_strings.h" line="302"/>
-        <source>NectarLink never asks for every permission up front. Each feature works independently:
+        <source>A&lt;3A never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
@@ -3363,7 +3363,7 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="../rust_strings.h" line="303"/>
-        <source>NectarLink overview</source>
+        <source>A&lt;3A overview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3505,7 +3505,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="325"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarLink actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger A&lt;3A actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -3524,7 +3524,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarLink input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the A&lt;3A input method, or Elevated mode on your phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3604,7 +3604,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarLink on your Android phone.
+- Notification Access permission enabled for A&lt;3A on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3614,7 +3614,7 @@ What it needs
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarLink window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the A&lt;3A window).
 - Commands in the top bar.
 
 What it needs
@@ -3676,7 +3676,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="338"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarLink places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, A&lt;3A places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -3709,7 +3709,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarLink quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the A&lt;3A quick tile, or Elevated mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3745,7 +3745,7 @@ What it needs
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarLink app on your phone.
+- Started from the A&lt;3A app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -3755,7 +3755,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="344"/>
         <source>What it does
-Streams your phone camera into the NectarLink Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the A&lt;3A Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -4890,7 +4890,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/IslandWindow.qml" line="387"/>
-        <source>Click to view in NectarLink</source>
+        <source>Click to view in A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4968,7 +4968,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="362"/>
-        <source>Update NectarLink on %1.</source>
+        <source>Update A&lt;3A on %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5031,42 +5031,42 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="46"/>
-        <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <source>On your phone, open A&lt;3A › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="48"/>
-        <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <source>Needs Elevated: set it up in A&lt;3A › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="50"/>
-        <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
+        <source>On your phone, set A&lt;3A as the default SMS/Caller ID app when prompted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="53"/>
-        <source>On your phone, open NectarLink and allow Notification access.</source>
+        <source>On your phone, open A&lt;3A and allow Notification access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="55"/>
-        <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
+        <source>On your phone, open A&lt;3A and allow Do Not Disturb access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="57"/>
-        <source>On your phone, open NectarLink and allow Modify system settings.</source>
+        <source>On your phone, open A&lt;3A and allow Modify system settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="58"/>
-        <source>Open NectarLink on your phone and grant this permission in Settings.</source>
+        <source>Open A&lt;3A on your phone and grant this permission in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="60"/>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
+        <source>Open Settings › Camera &amp; Audio to set up the A&lt;3A virtual camera add-on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5661,12 +5661,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="374"/>
-        <source>Recording from %1, saved in Downloads/Nectarlink</source>
+        <source>Recording from %1, saved in Downloads/A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="375"/>
-        <source>Recording from %1, saved in Downloads\Nectarlink</source>
+        <source>Recording from %1, saved in Downloads\A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5676,12 +5676,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="377"/>
-        <source>Saved %1 to Downloads/Nectarlink.</source>
+        <source>Saved %1 to Downloads/A3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="378"/>
-        <source>Saved %1 to Downloads\Nectarlink.</source>
+        <source>Saved %1 to Downloads\A3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5691,12 +5691,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="380"/>
-        <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
+        <source>Screenshot from %1, saved in Downloads/A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="381"/>
-        <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
+        <source>Screenshot from %1, saved in Downloads\A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5711,7 +5711,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="384"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
+        <source>Set up Wireless debugging in A&lt;3A on the phone to open its apps here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5721,7 +5721,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="386"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
+        <source>The app didn&apos;t open on the phone. Try again, or open A&lt;3A on the phone to check Wireless debugging.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5751,7 +5751,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="392"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update A&lt;3A on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5769,12 +5769,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="27"/>
-        <source>%1 · NectarLink</source>
+        <source>%1 · A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="27"/>
-        <source>Phone screen · NectarLink</source>
+        <source>Phone screen · A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5890,7 +5890,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="927"/>
-        <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
+        <source>To control the phone, turn on Control from your PC in A&lt;3A&apos;s settings on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6258,7 +6258,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="114"/>
-        <source>Install NectarLink</source>
+        <source>Install A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6291,7 +6291,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="196"/>
-        <source>Open NectarLink on your phone</source>
+        <source>Open A&lt;3A on your phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6301,7 +6301,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="244"/>
-        <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here.</source>
+        <source>On your phone, open A&lt;3A and choose “Pair nearby”. It shows up here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6407,7 +6407,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="409"/>
-        <source>Another build of NectarLink is on this phone</source>
+        <source>Another build of A&lt;3A is on this phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6447,7 +6447,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="417"/>
-        <source>NectarLink needs Android 8.0 or newer.</source>
+        <source>A&lt;3A needs Android 8.0 or newer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6492,7 +6492,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="426"/>
-        <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
+        <source>There&apos;s nothing to install. Open A&lt;3A on the phone to pair it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6505,12 +6505,12 @@ What it needs
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="142"/>
-        <source>Put NectarLink on a phone over USB</source>
+        <source>Put A&lt;3A on a phone over USB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="150"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. A&lt;3A checks what&apos;s needed and walks you through the rest.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6520,7 +6520,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="177"/>
-        <source>USB is turned off for this copy of NectarLink.</source>
+        <source>USB is turned off for this copy of A&lt;3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6530,17 +6530,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="188"/>
-        <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
+        <source>Ready. A&lt;3A uses the copy it downloaded from Google.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="189"/>
-        <source>Ready. NectarLink uses the ones already on this PC.</source>
+        <source>Ready. A&lt;3A uses the ones already on this PC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="200"/>
-        <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
+        <source>This PC doesn&apos;t have them yet. A&lt;3A can get them from Google: about 8 MB, kept in A&lt;3A&apos;s own folder, and also used to connect phones over a cable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6646,17 +6646,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="327"/>
-        <source>Install NectarLink</source>
+        <source>Install A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="337"/>
-        <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <source>A&lt;3A %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="338"/>
-        <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <source>A&lt;3A comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6671,17 +6671,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="613"/>
-        <source>NectarLink isn&apos;t on it yet</source>
+        <source>A&lt;3A isn&apos;t on it yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="615"/>
-        <source>has NectarLink %1, %2 is newer</source>
+        <source>has A&lt;3A %1, %2 is newer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="617"/>
-        <source>has NectarLink %1</source>
+        <source>has A&lt;3A %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6702,12 +6702,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="653"/>
-        <source>Downloading NectarLink… %1%</source>
+        <source>Downloading A&lt;3A… %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="654"/>
-        <source>Getting NectarLink…</source>
+        <source>Getting A&lt;3A…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6727,7 +6727,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="701"/>
-        <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <source>A&lt;3A %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6747,7 +6747,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="763"/>
-        <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <source>Remove the A&lt;3A on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6775,7 +6775,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="430"/>
-        <source>Update NectarLink on %1 to use its microphone.</source>
+        <source>Update A&lt;3A on %1 to use its microphone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6783,7 +6783,7 @@ What it needs
     <name>PhoneSound</name>
     <message>
         <location filename="../rust_strings.h" line="431"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</source>
+        <source>%1 couldn&apos;t ask to share its sound. Check that A&lt;3A can show notifications on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6798,7 +6798,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="434"/>
-        <source>Update NectarLink on %1 to play its sound here.</source>
+        <source>Update A&lt;3A on %1 to play its sound here.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6851,7 +6851,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="444"/>
-        <source>Update NectarLink on %1 to back up its photos.</source>
+        <source>Update A&lt;3A on %1 to back up its photos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6869,7 +6869,7 @@ What it needs
     <name>Photos</name>
     <message>
         <location filename="../rust_strings.h" line="447"/>
-        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
+        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\A3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6949,7 +6949,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="463"/>
-        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
+        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\A3A.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7275,7 +7275,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="469"/>
-        <source>Update NectarLink on %1 to play on it.</source>
+        <source>Update A&lt;3A on %1 to play on it.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7516,7 +7516,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="478"/>
-        <source>Send to %1 with NectarLink</source>
+        <source>Send to %1 with A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7995,12 +7995,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="971"/>
-        <source>NectarLink follows the system unless you pick one.</source>
+        <source>A&lt;3A follows the system unless you pick one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="972"/>
-        <source>NectarLink follows Windows unless you pick one.</source>
+        <source>A&lt;3A follows Windows unless you pick one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8256,7 +8256,7 @@ What it needs
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="29"/>
         <location filename="../../qml/pages/SettingsPage.qml" line="3665"/>
-        <source>Support NectarLink</source>
+        <source>Support A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8291,7 +8291,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="594"/>
-        <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
+        <source>Makes text and everything else bigger. Applies when you restart A&lt;3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9183,7 +9183,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3519"/>
-        <source>NectarLink %1</source>
+        <source>A&lt;3A %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9246,7 +9246,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3666"/>
-        <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <source>A&lt;3A is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9261,7 +9261,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3749"/>
-        <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
+        <source>The phone asks once to let this PC in. A&lt;3A there also needs All files access, or this folder under Selected folders only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9344,7 +9344,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3928"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; A&lt;3A never sees them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9354,7 +9354,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3931"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; A&lt;3A never sees them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9509,7 +9509,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="486"/>
-        <source>Couldn&apos;t uninstall NectarLink: %1</source>
+        <source>Couldn&apos;t uninstall A&lt;3A: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9539,7 +9539,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="492"/>
-        <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
+        <source>The uninstaller is missing. Reinstall A&lt;3A, then uninstall it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9567,17 +9567,17 @@ What it needs
     <name>SetupWindow</name>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="51"/>
-        <source>Uninstall NectarLink</source>
+        <source>Uninstall A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="51"/>
-        <source>NectarLink Setup</source>
+        <source>A&lt;3A Setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="67"/>
-        <source>Install NectarLink in</source>
+        <source>Install A&lt;3A in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9590,12 +9590,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="187"/>
-        <source>NectarLink</source>
+        <source>A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="216"/>
-        <source>Couldn&apos;t uninstall NectarLink</source>
+        <source>Couldn&apos;t uninstall A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9605,27 +9605,27 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="218"/>
-        <source>Uninstalling NectarLink</source>
+        <source>Uninstalling A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="219"/>
-        <source>Updating NectarLink</source>
+        <source>Updating A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Installing NectarLink</source>
+        <source>Installing A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="221"/>
-        <source>Uninstall NectarLink?</source>
+        <source>Uninstall A&lt;3A?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="236"/>
-        <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <source>Sorry to see you go. This uninstalls A&lt;3A and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9675,7 +9675,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="298"/>
-        <source>Keep NectarLink</source>
+        <source>Keep A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9706,12 +9706,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="469"/>
-        <source>NectarLink is uninstalled</source>
+        <source>A&lt;3A is uninstalled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="469"/>
-        <source>NectarLink is ready</source>
+        <source>A&lt;3A is ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9736,12 +9736,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="531"/>
-        <source>Open NectarLink</source>
+        <source>Open A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="591"/>
-        <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <source>A&lt;3A goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9779,7 +9779,7 @@ What it needs
     <name>ShelfWindow</name>
     <message>
         <location filename="../../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarLink Shelf</source>
+        <source>A&lt;3A Shelf</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9975,7 +9975,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarLink?</source>
+        <source>Enjoying A&lt;3A?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10003,12 +10003,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="498"/>
-        <source>On the phone, allow All files access for NectarLink.</source>
+        <source>On the phone, allow All files access for A&lt;3A.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="499"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in A&lt;3A.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10477,7 +10477,7 @@ What it needs
     <name>Transfers</name>
     <message>
         <location filename="../rust_strings.h" line="529"/>
-        <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
+        <source>Accept in A&lt;3A to save to Downloads\A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10487,12 +10487,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="531"/>
-        <source>From %1, opened from Downloads\Nectarlink</source>
+        <source>From %1, opened from Downloads\A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="532"/>
-        <source>From %1, saved in Downloads\Nectarlink</source>
+        <source>From %1, saved in Downloads\A3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10520,27 +10520,27 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="537"/>
-        <source>NectarLink %1 is available</source>
+        <source>A&lt;3A %1 is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="538"/>
-        <source>NectarLink %1 is available.</source>
+        <source>A&lt;3A %1 is available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="539"/>
-        <source>NectarLink is still on the version you had. Try again from Settings.</source>
+        <source>A&lt;3A is still on the version you had. Try again from Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="540"/>
-        <source>NectarLink is up to date.</source>
+        <source>A&lt;3A is up to date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="541"/>
-        <source>NectarLink is updated to %1</source>
+        <source>A&lt;3A is updated to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10580,7 +10580,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="549"/>
-        <source>The update is installed. Restart NectarLink to use it.</source>
+        <source>The update is installed. Restart A&lt;3A to use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10775,7 +10775,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1554"/>
-        <source>Keep NectarLink ready in the system tray when you sign in.</source>
+        <source>Keep A&lt;3A ready in the system tray when you sign in.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10820,7 +10820,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarLink</source>
+        <source>Welcome to A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10830,7 +10830,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarLink on your phone</source>
+        <source>Install A&lt;3A on your phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10870,7 +10870,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
+        <source>Scan the QR code from the A&lt;3A Android app, or pick your phone from nearby devices.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11020,7 +11020,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1478"/>
-        <source>Notifications are off for NectarLink in Windows Settings.</source>
+        <source>Notifications are off for A&lt;3A in Windows Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11055,7 +11055,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1654"/>
-        <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
+        <source>Open the A&lt;3A Android app whenever you are ready to scan the QR code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11065,7 +11065,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1664"/>
-        <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
+        <source>Browse every feature in A&lt;3A, see what permissions it needs, and jump straight to it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11111,12 +11111,12 @@ What it needs
     <name>WelcomePage</name>
     <message>
         <location filename="../../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarLink</source>
+        <source>Welcome to A&lt;3A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarLink couldn&apos;t start.</source>
+        <source>A&lt;3A couldn&apos;t start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11149,12 +11149,12 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="1"/>
-        <source>Update NectarLink on the phone to show PC windows.</source>
+        <source>Update A&lt;3A on the phone to show PC windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1"/>
-        <source>The phone can't show the window. Allow "Display over other apps" for NectarLink on it.</source>
+        <source>The phone can't show the window. Allow "Display over other apps" for A&lt;3A on it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11175,7 +11175,7 @@ What it needs
     <name>PhoneDropZone</name>
     <message>
         <location filename="../../qml/PhoneDropZone.qml" line="1"/>
-        <source>NectarLink Phone</source>
+        <source>A&lt;3A Phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

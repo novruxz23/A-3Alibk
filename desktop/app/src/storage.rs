@@ -87,7 +87,7 @@ mod imp {
 
     /// Provider prefix for sync root IDs (`NectarLink!<device_id>`).
     #[cfg(windows)]
-    const PROVIDER_PREFIX: &str = "Nectarlink!";
+    const PROVIDER_PREFIX: &str = "A3A!";
 
     /// Difference between Windows FILETIME epoch (1601-01-01) and Unix epoch
     /// (1970-01-01) in 100-nanosecond intervals.
@@ -418,7 +418,7 @@ mod imp {
     }
 
     pub(crate) fn base_sync_dir() -> Option<PathBuf> {
-        dirs::home_dir().map(|h| h.join("Nectarlink"))
+        dirs::home_dir().map(|h| h.join("A3A"))
     }
 
     #[cfg(windows)]
@@ -951,11 +951,11 @@ mod imp {
         }
         let name = core_host::host().hub.read(|s| s.name_of(&device)).unwrap_or_else(|| "your phone".into());
         let body = if no_all_files_access {
-            tr!("Storage", "On the phone, allow All files access for NectarLink.")
+            tr!("Storage", "On the phone, allow All files access for A<3A.")
         } else {
             tr!(
                 "Storage",
-                "On the phone, turn on Browse this phone's storage in File Explorer in NectarLink."
+                "On the phone, turn on Browse this phone's storage in File Explorer in A<3A."
             )
         };
         crate::win::toast::show(crate::win::toast::Toast {
@@ -963,7 +963,7 @@ mod imp {
             key: format!("storage-refused-{device}"),
             title: tr!("Storage", "%1's files aren't shared with this PC", name),
             body,
-            attribution: "NectarLink".into(),
+            attribution: "A<3A".into(),
             icon: None,
             image: None,
             actions: Vec::new(),
@@ -1849,25 +1849,25 @@ mod imp {
 
         #[test]
         fn normalizes_relative_paths_and_sanitizes_folder_names() {
-            let root = Path::new(r"C:\Users\alice\Nectarlink\Pixel 9");
+            let root = Path::new(r"C:\Users\alice\A3A\Pixel 9");
             assert_eq!(relative_path_under_root(root, root), Some(String::new()));
             assert_eq!(
                 relative_path_under_root(
                     root,
-                    Path::new(r"C:\Users\alice\Nectarlink\Pixel 9\DCIM\Camera\a.jpg")
+                    Path::new(r"C:\Users\alice\A3A\Pixel 9\DCIM\Camera\a.jpg")
                 ),
                 Some("DCIM/Camera/a.jpg".into())
             );
             assert_eq!(
-                relative_path_under_root(root, Path::new(r"C:\Users\alice\Nectarlink\Pixel 9 Pro\DCIM")),
+                relative_path_under_root(root, Path::new(r"C:\Users\alice\A3A\Pixel 9 Pro\DCIM")),
                 None
             );
             // "İ" lowercases to two characters: the path still splits in the right place.
-            let turkish = Path::new(r"C:\Users\alice\Nectarlink\İpek's Phone");
+            let turkish = Path::new(r"C:\Users\alice\A3A\İpek's Phone");
             assert_eq!(
                 relative_path_under_root(
                     turkish,
-                    Path::new(r"C:\Users\alice\Nectarlink\İpek's Phone\DCIM\a.jpg")
+                    Path::new(r"C:\Users\alice\A3A\İpek's Phone\DCIM\a.jpg")
                 ),
                 Some("DCIM/a.jpg".into())
             );

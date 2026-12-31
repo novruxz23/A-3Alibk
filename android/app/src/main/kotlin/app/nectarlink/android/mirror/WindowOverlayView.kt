@@ -78,7 +78,7 @@ internal class WindowOverlayView(
         gravity = Gravity.TOP or Gravity.START
         x = placement.x
         y = placement.y
-        title = "NectarLink window"
+        title = "A<3A window"
     }
 
     private var quarterTurns = 0

@@ -19,7 +19,7 @@ fn main() {
     let mut app = QGuiApplication::new();
     let mut engine = QQmlApplicationEngine::new();
     if let Some(app) = app.as_mut() {
-        app.set_application_name(&QString::from("NectarLink S1"));
+        app.set_application_name(&QString::from("A<3A S1"));
     }
     // The tray test closes the main window and keeps running, like tray mode.
     if std::env::args().any(|a| a == "--tray-test") {

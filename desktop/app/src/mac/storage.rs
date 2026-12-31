@@ -652,7 +652,7 @@ fn handle_connection(
             }
             AuthHostCheck::Unauthorized => {
                 let resp = "HTTP/1.1 401 Unauthorized\r\n\
-                            WWW-Authenticate: Basic realm=\"Nectarlink\"\r\n\
+                            WWW-Authenticate: Basic realm=\"A3A\"\r\n\
                             Content-Length: 0\r\n\r\n";
                 let _ = stream.write_all(resp.as_bytes());
                 break;

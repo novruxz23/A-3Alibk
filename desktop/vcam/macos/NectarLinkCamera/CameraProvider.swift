@@ -270,7 +270,7 @@ final class NectarLinkDeviceSource: NSObject, CMIOExtensionDeviceSource {
             source: self
         )
         self.streamSource = NectarLinkStreamSource(
-            localizedName: "NectarLink Video",
+            localizedName: "A<3A Video",
             streamID: kStreamUUID,
             device: self.device
         )
@@ -292,7 +292,7 @@ final class NectarLinkDeviceSource: NSObject, CMIOExtensionDeviceSource {
             props.transportType = 0x7669_7274
         }
         if properties.contains(.deviceModel) {
-            props.model = "NectarLink Virtual Camera"
+            props.model = "A<3A Virtual Camera"
         }
         return props
     }
@@ -307,7 +307,7 @@ final class NectarLinkProviderSource: NSObject, CMIOExtensionProviderSource {
     init(clientQueue: DispatchQueue?) {
         super.init()
         self.provider = CMIOExtensionProvider(source: self, clientQueue: clientQueue)
-        self.deviceSource = NectarLinkDeviceSource(localizedName: "NectarLink Webcam")
+        self.deviceSource = NectarLinkDeviceSource(localizedName: "A<3A Webcam")
         do {
             try self.provider.addDevice(self.deviceSource.device)
         } catch {
@@ -325,7 +325,7 @@ final class NectarLinkProviderSource: NSObject, CMIOExtensionProviderSource {
     func providerProperties(forProperties properties: Set<CMIOExtensionProperty>) throws -> CMIOExtensionProviderProperties {
         let props = CMIOExtensionProviderProperties(dictionary: [:])
         if properties.contains(.providerManufacturer) {
-            props.manufacturer = "NectarLink"
+            props.manufacturer = "A<3A"
         }
         return props
     }
