@@ -615,6 +615,9 @@ NativeWindow {
             anchors.topMargin: 31
             spacing: 6
             NavItem {
+                navId: "demo"; iconPath: Icons.laptop; text: "Demo"; onClicked: AppController.openFilmDemo()
+            }
+            NavItem {
                 navId: "home"
                 iconPath: Icons.home
                 text: qsTr("Home")
