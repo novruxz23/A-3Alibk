@@ -20,16 +20,21 @@ partial class MainForm
     readonly Stopwatch giris = new();
     Rectangle sonYer;
 
+    static IntPtr NectarPenceresi() =>
+        Process.GetProcessesByName("nectarlink-desktop").Select(x => x.MainWindowHandle).FirstOrDefault(h => h != IntPtr.Zero);
+
     bool Gom()
     {
         if (govde != IntPtr.Zero) { giris.Restart(); sonYer = default; yerTimer.Interval = 15; Show(); Yerlestir(); return true; }
-        var p = Process.GetProcessesByName("nectarlink-desktop").FirstOrDefault(x => x.MainWindowHandle != IntPtr.Zero);
-        if (p == null) return false;                // A<3A gizliyse ayri pencere olarak kalir
+        var hedef = NectarPenceresi();
+        if (hedef == IntPtr.Zero) return false;                // A<3A gizliyse ayri pencere olarak kalir
         WindowState = FormWindowState.Normal;
         MinimumSize = Size.Empty;
         Padding = Padding.Empty;
         Region = null;
-        govde = p.MainWindowHandle;
+        govde = hedef;
+        // Iceride yalnizca kapat dugmesi kalsin.
+        _ = ui.CoreWebView2?.ExecuteScriptAsync("document.documentElement.classList.add('gomulu')");
         // WS_POPUP, WS_CAPTION, WS_THICKFRAME, WS_MAXIMIZE, WS_MINIMIZE cikar; WS_CHILD ekle
         long stil = Stil(Handle, -16).ToInt64() & ~(0x80000000L | 0x00C00000L | 0x00040000L | 0x01000000L | 0x20000000L);
         StilYaz(Handle, -16, new IntPtr(stil | 0x40000000L));

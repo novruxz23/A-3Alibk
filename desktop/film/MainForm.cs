@@ -109,6 +109,8 @@ partial class MainForm : Form
         Controls.Add(cam);
         Controls.Add(ui);
         LayoutLanding();
+        // NectarLink aciksa pencere ekran DISINDA hazirlanir: ayri pencere gorunmeden dogrudan iceride belirir.
+        if (!Ayar.Ikinci && NectarPenceresi() != IntPtr.Zero) { StartPosition = FormStartPosition.Manual; Location = new Point(-32000, -32000); }
         if (Ayar.Ikinci) WindowState = FormWindowState.Minimized;    // 1. PC baslayana kadar gorev cubugunda bekler
         yenidenTimer.Tick += (_, _) => { if (!Ayar.Demo && role != 0 && !connecting && !net.Connected) _ = ConnectAsync(Ayar.Oda); };
         yenidenTimer.Start();
@@ -187,7 +189,7 @@ partial class MainForm : Form
     /// <summary>Normal pencerede ince kenar boşluğu (boyutlandırma tutamağı) ve yuvarlak köşe; tam ekranda ikisi de kapanır.</summary>
     void UpdateChrome()
     {
-        bool full = fullscreen || WindowState == FormWindowState.Maximized;
+        bool full = govde != IntPtr.Zero || fullscreen || WindowState == FormWindowState.Maximized;   // gomuluyken cerceve yok
         Padding = full ? Padding.Empty : new Padding(LogicalToDeviceUnits(5));
         if (roundByDwm) return;
         var old = Region;
@@ -377,7 +379,11 @@ partial class MainForm : Form
                 case "ready":
                     uiReady = true;
                     if (role == 0) Basla(); else PushState();
-                    if (!Ayar.Ikinci) { Gom(); _ = ui.CoreWebView2?.ExecuteScriptAsync("gulGecisi()"); }
+                    if (!Ayar.Ikinci)
+                    {
+                        if (!Gom()) CenterToScreen();
+                        _ = ui.CoreWebView2?.ExecuteScriptAsync("gulGecisi()");
+                    }
                     break;
 
                 case "role":
